@@ -45,11 +45,30 @@ public enum AuthRenrenScope implements AuthScope {
     CREATE_ALBUM("create_album", "以用户身份发布相册时需要用户授予的权限。", false),
     PUBLISH_COMMENT("publish_comment", "以用户身份发布评论时需要用户授予的权限。", false),
     OPERATE_LIKE("operate_like", "以用户身份执行喜欢操作时需要用户授予的权限。", false),
-    ADMIN_PAGE("admin_page", "以用户的身份，管理其可以管理的公共主页的权限。", false),
-    ;
+    ADMIN_PAGE("admin_page", "以用户的身份，管理其可以管理的公共主页的权限。", false);
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthRenrenScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

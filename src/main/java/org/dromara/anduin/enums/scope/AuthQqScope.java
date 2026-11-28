@@ -1,8 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
 /**
  * QQ 平台 OAuth 授权范围
  *
@@ -10,8 +7,6 @@ import lombok.Getter;
  * @version 1.0.0
  * @since 1.0.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthQqScope implements AuthScope {
 
     /**
@@ -19,7 +14,7 @@ public enum AuthQqScope implements AuthScope {
      */
     GET_USER_INFO("get_user_info", "获取登录用户的昵称、头像、性别", true),
     /**
-     * 以下 scope 需要申请：http://wiki.connect.qq.com/openapi%e6%9d%83%e9%99%90%e7%94%b3%e8%af%b7
+     * 以下 scope 需要申请：<a href="http://wiki.connect.qq.com/openapi%e6%9d%83%e9%99%90%e7%94%b3%e8%af%b7">...</a>
      */
     GET_VIP_INFO("get_vip_info", "获取QQ会员的基本信息", false),
     GET_VIP_RICH_INFO("get_vip_rich_info", "获取QQ会员的高级信息", false),
@@ -30,6 +25,26 @@ public enum AuthQqScope implements AuthScope {
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthQqScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

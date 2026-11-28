@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.dromara.anduin.constant.Keys;
 
 /**
@@ -11,8 +9,6 @@ import org.dromara.anduin.constant.Keys;
  * @version 1.0.0
  * @since 1.16.7
  */
-@Getter
-@AllArgsConstructor
 public enum AuthHuaweiV3Scope implements AuthScope {
 
     /**
@@ -34,18 +30,35 @@ public enum AuthHuaweiV3Scope implements AuthScope {
     /**
      * 以下四个 scope 使用前需要向drivekit@huawei.com提交申请
      * <p>
-     * 参考：https://developer.huawei.com/consumer/cn/doc/development/HMSCore-Guides-V5/server-dev-0000001050039664-V5#ZH-CN_TOPIC_0000001050039664__section1618418855716
+     * 参考：<a href="https://developer.huawei.com/consumer/cn/doc/development/HMSCore-Guides-V5/server-dev-0000001050039664-V5#ZH-CN_TOPIC_0000001050039664__section1618418855716">...</a>
      */
     SCOPE_DRIVE("https://www.huawei.com/auth/drive", "只允许访问由应用程序创建或打开的文件", false),
     SCOPE_DRIVE_READONLY("https://www.huawei.com/auth/drive.readonly", "只允许访问由应用程序创建或打开的文件", false),
     SCOPE_DRIVE_METADATA("https://www.huawei.com/auth/drive.metadata", "只允许访问由应用程序创建或打开的文件", false),
-    SCOPE_DRIVE_METADATA_READONLY("https://www.huawei.com/auth/drive.metadata.readonly", "只允许访问由应用程序创建或打开的文件", false),
-
-
-    ;;
+    SCOPE_DRIVE_METADATA_READONLY("https://www.huawei.com/auth/drive.metadata.readonly", "只允许访问由应用程序创建或打开的文件", false);
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthHuaweiV3Scope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.dromara.anduin.constant.Keys;
 
 /**
@@ -11,8 +9,6 @@ import org.dromara.anduin.constant.Keys;
  * @version 1.0.0
  * @since 1.0.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthGithubScope implements AuthScope {
 
     /**
@@ -46,10 +42,30 @@ public enum AuthGithubScope implements AuthScope {
     ADMIN_GPG_KEY("admin:gpg_key", "Fully manage GPG keys.", false),
     WRITE_GPG_KEY("write:gpg_key", "Create, list, and view details for GPG keys.", false),
     READ_GPG_KEY("read:gpg_key", "List and view details for GPG keys.", false),
-    WORKFLOW("workflow", "Grants the ability to add and update GitHub Actions workflow files. Workflow files can be committed without this scope if the same file (with both the same path and contents) exists on another branch in the same repository.", false),
-    ;
+    WORKFLOW("workflow", "Grants the ability to add and update GitHub Actions workflow files. Workflow files can be committed without this scope if the same file (with both the same path and contents) exists on another branch in the same repository.", false);
+
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthGithubScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

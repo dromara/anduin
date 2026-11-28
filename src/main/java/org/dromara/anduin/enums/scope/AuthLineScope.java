@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.dromara.anduin.constant.Keys;
 
 /**
@@ -10,8 +8,6 @@ import org.dromara.anduin.constant.Keys;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.16.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthLineScope implements AuthScope {
 
     /**
@@ -24,6 +20,26 @@ public enum AuthLineScope implements AuthScope {
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthLineScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.dromara.anduin.constant.Keys;
 
 /**
@@ -11,8 +9,6 @@ import org.dromara.anduin.constant.Keys;
  * @version 1.0.0
  * @since 1.0.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthCodingScope implements AuthScope {
 
     /**
@@ -23,10 +19,30 @@ public enum AuthCodingScope implements AuthScope {
     USER_PHONE("user:phone", "读取用户的手机号", false),
     PROJECT("project", "授权项目信息、项目列表，仓库信息，公钥列表、成员", false),
     PROJECT_DEPOT("project:depot", "完整的仓库控制权限", false),
-    PROJECT_WIKI("project:wiki", "授权读取与操作 wiki", false),
-    ;
+    PROJECT_WIKI("project:wiki", "授权读取与操作 wiki", false);
+
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthCodingScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

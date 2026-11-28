@@ -17,6 +17,13 @@ public interface AuthScope {
     String getScope();
 
     /**
+     * 各个平台范围功能描述
+     *
+     * @return String
+     */
+    String getDescription();
+
+    /**
      * 判断当前 {@code scope} 是否为各平台默认启用的
      *
      * @return boolean

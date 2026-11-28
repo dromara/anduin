@@ -1,8 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
 /**
  * Figma OAuth 授权范围
  * <a href="https://www.figma.com/developers/api#authentication-scopes">...</a>
@@ -10,8 +7,6 @@ import lombok.Getter;
  * @author xiangqian
  * @since 1.16.6
  */
-@Getter
-@AllArgsConstructor
 public enum AuthFigmaScope implements AuthScope {
 
     FILE_CONTENT("files:read", "Read files, projects, users, versions, comments, components & styles, and webhooks", true),
@@ -23,7 +18,26 @@ public enum AuthFigmaScope implements AuthScope {
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthFigmaScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
 
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

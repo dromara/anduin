@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.dromara.anduin.constant.Keys;
 
 /**
@@ -11,8 +9,6 @@ import org.dromara.anduin.constant.Keys;
  * @version 1.0.0
  * @since 1.0.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthMicrosoftScope implements AuthScope {
 
     /**
@@ -58,11 +54,30 @@ public enum AuthMicrosoftScope implements AuthScope {
     NOTES_CREATE("Notes.Create", "允许应用代创建用户 OneNote 笔记本", false),
     NOTES_READWRITE("Notes.ReadWrite", "允许应用代表已登录用户读取、共享和修改 OneNote 笔记本", false),
     NOTES_READ_ALL("Notes.Read.All", "允许应用读取登录用户在组织中有权访问的 OneNote 笔记本", false),
-    NOTES_READWRITE_ALL("Notes.ReadWrite.All", "允许应用读取、共享和修改已登录用户在组织中有权访问的 OneNote 笔记本", false),
-    ;
+    NOTES_READWRITE_ALL("Notes.ReadWrite.All", "允许应用读取、共享和修改已登录用户在组织中有权访问的 OneNote 笔记本", false);
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthMicrosoftScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

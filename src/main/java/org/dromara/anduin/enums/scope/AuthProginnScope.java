@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.dromara.anduin.constant.Keys;
 
 /**
@@ -11,8 +9,6 @@ import org.dromara.anduin.constant.Keys;
  * @version 1.0.0
  * @since 1.0.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthProginnScope implements AuthScope {
 
     /**
@@ -24,11 +20,30 @@ public enum AuthProginnScope implements AuthScope {
      */
     email(Keys.OAUTH2.SCOPES.EMAIL, "获取用户的邮箱", false),
     realname("realname", "获取用户的真实姓名", false),
-    cellphone("cellphone", "获取用户的手机号码", false),
-    ;
+    cellphone("cellphone", "获取用户的手机号码", false);
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthProginnScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

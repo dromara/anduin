@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.dromara.anduin.constant.Keys;
 
 /**
@@ -11,8 +9,6 @@ import org.dromara.anduin.constant.Keys;
  * @version 1.0.0
  * @since 1.0.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthGitlabScope implements AuthScope {
 
     /**
@@ -28,11 +24,30 @@ public enum AuthGitlabScope implements AuthScope {
     READ_REGISTRY("read_registry", "Grants read-only access to container registry images on private projects.", false),
     WRITE_REGISTRY("write_registry", "<span title=\"translation missing: en.doorkeeper.scope_desc.write_registry\">Write Registry</span>", false),
     SUDO("sudo", "Grants permission to perform API actions as any user in the system, when authenticated as an admin user.", false),
-    API("api", "Grants complete read/write access to the API, including all groups and projects, the container registry, and the package registry.", false),
-    ;
+    API("api", "Grants complete read/write access to the API, including all groups and projects, the container registry, and the package registry.", false);
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthGitlabScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

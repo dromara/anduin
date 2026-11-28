@@ -1,19 +1,14 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
 /**
  * 抖音平台 OAuth 授权范围
  * <p>
- * https://open.douyin.com/platform/doc/6855240178122983437
+ * <a href="https://open.douyin.com/platform/doc/6855240178122983437">...</a>
  *
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @version 1.0.0
  * @since 1.16.1
  */
-@Getter
-@AllArgsConstructor
 public enum AuthDouyinScope implements AuthScope {
 
     /**
@@ -58,11 +53,30 @@ public enum AuthDouyinScope implements AuthScope {
     /**
      * 定向开通	默认关闭	定向开通
      */
-    DISCOVERY_ENT("discovery.ent", "查询抖音电影榜、抖音剧集榜、抖音综艺榜数据", false),
-    ;
+    DISCOVERY_ENT("discovery.ent", "查询抖音电影榜、抖音剧集榜、抖音综艺榜数据", false);
 
     private final String scope;
     private final String description;
-    private final boolean isDefault;
+    private final boolean defaulted;
 
+    AuthDouyinScope(String scope, String description, boolean isDefault) {
+        this.scope = scope;
+        this.description = description;
+        this.defaulted = isDefault;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return defaulted;
+    }
 }

@@ -125,7 +125,7 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
      */
     private void checkResponse(JsonNode object) {
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERROR_CODE)) {
-            throw new AuthException(AuthToutiaoErrorCode.getErrorCode(getIntValue(object, Keys.RESPONSE_FIELDS.ERROR_CODE)).getDesc());
+            throw new AuthException(AuthToutiaoErrorCode.getErrorCode(getIntValue(object, Keys.RESPONSE_FIELDS.ERROR_CODE)).getDescription());
         }
     }
 }

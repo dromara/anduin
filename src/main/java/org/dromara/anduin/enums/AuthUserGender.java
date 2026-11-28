@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;
@@ -12,8 +10,6 @@ import java.util.Arrays;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Getter
-@AllArgsConstructor
 public enum AuthUserGender {
     /**
      * MALE/FAMALE为正常值，通过{@link AuthUserGender#getRealGender(String)}方法获取真实的性别
@@ -23,8 +19,21 @@ public enum AuthUserGender {
     FEMALE("0", "女"),
     UNKNOWN("-1", "未知");
 
-    private String code;
-    private String desc;
+    private final String code;
+    private final String description;
+
+    AuthUserGender(String code, String description) {
+        this.code = code;
+        this.description = description;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 
     /**
      * 获取用户的实际性别，常规网站

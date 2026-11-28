@@ -1,16 +1,11 @@
 package org.dromara.anduin.enums;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
 /**
  * 今日头条授权登录时的异常状态码
  *
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Getter
-@AllArgsConstructor
 public enum AuthToutiaoErrorCode {
     /**
      * 0：正常；
@@ -31,11 +26,23 @@ public enum AuthToutiaoErrorCode {
     EC12(12, "参数缺失"),
     EC13(13, "url错误"),
     EC21(21, "域名与登记域名不匹配"),
-    EC999(999, "未知错误，请联系头条技术"),
-    ;
+    EC999(999, "未知错误，请联系头条技术");
 
-    private int code;
-    private String desc;
+    private final int code;
+    private final String description;
+
+    AuthToutiaoErrorCode(int code, String description) {
+        this.code = code;
+        this.description = description;
+    }
+
+    public int getCode() {
+        return code;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 
     public static AuthToutiaoErrorCode getErrorCode(int errorCode) {
         AuthToutiaoErrorCode[] errorCodes = AuthToutiaoErrorCode.values();

@@ -1,7 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.dromara.anduin.constant.Keys;
 
 import java.util.Arrays;
@@ -15,8 +13,6 @@ import java.util.stream.Collectors;
  * @version 1.0.0
  * @since 1.0.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthGoogleScope implements AuthScope {
 
     /**
@@ -279,13 +275,32 @@ public enum AuthGoogleScope implements AuthScope {
     ADMIN_DIRECTORY_CUSTOMER("https://www.googleapis.com/auth/admin.directory.customer", "View and manage customer related information", false),
     ADMIN_DATATRANSFER_READONLY("https://www.googleapis.com/auth/admin.datatransfer.readonly", "View data transfers between users in your organization", false),
     ADMIN_DATATRANSFER("https://www.googleapis.com/auth/admin.datatransfer", "View and manage data transfers between users in your organization", false),
-    ADEXCHANGE_BUYER("https://www.googleapis.com/auth/adexchange.buyer", "Manage your Ad Exchange buyer account configuration", false),
-    ;
+    ADEXCHANGE_BUYER("https://www.googleapis.com/auth/adexchange.buyer", "Manage your Ad Exchange buyer account configuration", false);
 
     private final String scope;
     private final String description;
     private final boolean isDefault;
 
+    AuthGoogleScope(String scope, String description, boolean defaulted) {
+        this.scope = scope;
+        this.description = description;
+        this.isDefault = defaulted;
+    }
+
+    @Override
+    public String getScope() {
+        return scope;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean isDefault() {
+        return isDefault;
+    }
 
     public static List<String> getAdminDirectoryScopes() {
         return Arrays.stream(new AuthGoogleScope[]{
