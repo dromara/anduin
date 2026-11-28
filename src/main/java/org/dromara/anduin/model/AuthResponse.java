@@ -1,6 +1,8 @@
 package org.dromara.anduin.model;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 import org.dromara.anduin.enums.AuthResponseStatus;
 
 import java.io.Serializable;
@@ -11,8 +13,6 @@ import java.io.Serializable;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Getter
-@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -40,5 +40,29 @@ public class AuthResponse<T> implements Serializable {
      */
     public boolean ok() {
         return this.code == AuthResponseStatus.SUCCESS.getCode();
+    }
+
+    public int getCode() {
+        return code;
+    }
+
+    public void setCode(int code) {
+        this.code = code;
+    }
+
+    public String getMsg() {
+        return msg;
+    }
+
+    public void setMsg(String msg) {
+        this.msg = msg;
+    }
+
+    public T getData() {
+        return data;
+    }
+
+    public void setData(T data) {
+        this.data = data;
     }
 }

@@ -1,8 +1,5 @@
 package org.dromara.anduin.enums.scope;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
 /**
  * 人人平台 OAuth 授权范围
  *
@@ -10,8 +7,6 @@ import lombok.Getter;
  * @version 1.0.0
  * @since 1.0.0
  */
-@Getter
-@AllArgsConstructor
 public enum AuthRenrenScope implements AuthScope {
 
     /**

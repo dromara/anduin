@@ -1,8 +1,5 @@
 package org.dromara.anduin.log;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
 import java.io.PrintStream;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -112,8 +109,6 @@ public class Log {
      * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
      * @since 1.10.0
      */
-    @Getter
-    @AllArgsConstructor
     public enum Level {
         /**
          * DEBUG: 普通级别
@@ -129,6 +124,14 @@ public class Log {
         ERROR(40);
 
         private int levelNum;
+
+        Level(int levelNum) {
+            this.levelNum = levelNum;
+        }
+
+        public int getLevelNum() {
+            return levelNum;
+        }
     }
 
     /**

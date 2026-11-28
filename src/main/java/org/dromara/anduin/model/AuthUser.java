@@ -12,8 +12,6 @@ import java.io.Serializable;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Getter
-@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -84,4 +82,115 @@ public class AuthUser implements Serializable {
      */
     private boolean snapshotUser;
 
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getNickname() {
+        return nickname;
+    }
+
+    public void setNickname(String nickname) {
+        this.nickname = nickname;
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
+    }
+
+    public String getBlog() {
+        return blog;
+    }
+
+    public void setBlog(String blog) {
+        this.blog = blog;
+    }
+
+    public String getCompany() {
+        return company;
+    }
+
+    public void setCompany(String company) {
+        this.company = company;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+
+    public AuthUserGender getGender() {
+        return gender;
+    }
+
+    public void setGender(AuthUserGender gender) {
+        this.gender = gender;
+    }
+
+    public String getSource() {
+        return source;
+    }
+
+    public void setSource(String source) {
+        this.source = source;
+    }
+
+    public AuthToken getToken() {
+        return token;
+    }
+
+    public void setToken(AuthToken token) {
+        this.token = token;
+    }
+
+    public JsonNode getRawUserInfo() {
+        return rawUserInfo;
+    }
+
+    public void setRawUserInfo(JsonNode rawUserInfo) {
+        this.rawUserInfo = rawUserInfo;
+    }
+
+    public boolean isSnapshotUser() {
+        return snapshotUser;
+    }
+
+    public void setSnapshotUser(boolean snapshotUser) {
+        this.snapshotUser = snapshotUser;
+    }
 }

@@ -1,6 +1,5 @@
 package org.dromara.anduin.exception;
 
-import lombok.Getter;
 import org.dromara.anduin.config.AuthSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 
@@ -12,7 +11,6 @@ import java.io.Serial;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Getter
 public class AuthException extends RuntimeException {
 
     @Serial
@@ -112,4 +110,11 @@ public class AuthException extends RuntimeException {
         this.errorMsg = getMessage();
     }
 
+    public int getErrorCode() {
+        return errorCode;
+    }
+
+    public String getErrorMsg() {
+        return errorMsg;
+    }
 }

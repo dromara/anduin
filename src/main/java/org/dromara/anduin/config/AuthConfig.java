@@ -1,6 +1,8 @@
 package org.dromara.anduin.config;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.dromara.anduin.http.HttpConfig;
 import org.dromara.anduin.model.AuthCallback;
@@ -15,8 +17,6 @@ import java.util.List;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Getter
-@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -286,5 +286,225 @@ public class AuthConfig {
                 authServerId, ignoreCheckRedirectUri, tenantId, kid, teamId,
                 loginType, lang, dingTalkOrgType, dingTalkCorpId,
                 dingTalkExclusiveLogin, dingTalkExclusiveCorpId);
+    }
+
+    public String getClientId() {
+        return clientId;
+    }
+
+    public void setClientId(String clientId) {
+        this.clientId = clientId;
+    }
+
+    public String getClientSecret() {
+        return clientSecret;
+    }
+
+    public void setClientSecret(String clientSecret) {
+        this.clientSecret = clientSecret;
+    }
+
+    public String getRedirectUri() {
+        return redirectUri;
+    }
+
+    public void setRedirectUri(String redirectUri) {
+        this.redirectUri = redirectUri;
+    }
+
+    public String getServerUrl() {
+        return serverUrl;
+    }
+
+    public void setServerUrl(String serverUrl) {
+        this.serverUrl = serverUrl;
+    }
+
+    public String getAlipayPublicKey() {
+        return alipayPublicKey;
+    }
+
+    public void setAlipayPublicKey(String alipayPublicKey) {
+        this.alipayPublicKey = alipayPublicKey;
+    }
+
+    public boolean isUnionId() {
+        return unionId;
+    }
+
+    public void setUnionId(boolean unionId) {
+        this.unionId = unionId;
+    }
+
+    public String getStackOverflowKey() {
+        return stackOverflowKey;
+    }
+
+    public void setStackOverflowKey(String stackOverflowKey) {
+        this.stackOverflowKey = stackOverflowKey;
+    }
+
+    public String getAgentId() {
+        return agentId;
+    }
+
+    public void setAgentId(String agentId) {
+        this.agentId = agentId;
+    }
+
+    public String getUsertype() {
+        return usertype;
+    }
+
+    public void setUsertype(String usertype) {
+        this.usertype = usertype;
+    }
+
+    public String getDomainPrefix() {
+        return domainPrefix;
+    }
+
+    public void setDomainPrefix(String domainPrefix) {
+        this.domainPrefix = domainPrefix;
+    }
+
+    public HttpConfig getHttpConfig() {
+        return httpConfig;
+    }
+
+    public void setHttpConfig(HttpConfig httpConfig) {
+        this.httpConfig = httpConfig;
+    }
+
+    public boolean isIgnoreCheckState() {
+        return ignoreCheckState;
+    }
+
+    public void setIgnoreCheckState(boolean ignoreCheckState) {
+        this.ignoreCheckState = ignoreCheckState;
+    }
+
+    public List<String> getScopes() {
+        return scopes;
+    }
+
+    public void setScopes(List<String> scopes) {
+        this.scopes = scopes;
+    }
+
+    public String getDeviceId() {
+        return deviceId;
+    }
+
+    public void setDeviceId(String deviceId) {
+        this.deviceId = deviceId;
+    }
+
+    public Integer getClientOsType() {
+        return clientOsType;
+    }
+
+    public void setClientOsType(Integer clientOsType) {
+        this.clientOsType = clientOsType;
+    }
+
+    public String getPackId() {
+        return packId;
+    }
+
+    public void setPackId(String packId) {
+        this.packId = packId;
+    }
+
+    public boolean isPkce() {
+        return pkce;
+    }
+
+    public void setPkce(boolean pkce) {
+        this.pkce = pkce;
+    }
+
+    public void setAuthServerId(String authServerId) {
+        this.authServerId = authServerId;
+    }
+
+    public boolean isIgnoreCheckRedirectUri() {
+        return ignoreCheckRedirectUri;
+    }
+
+    public void setIgnoreCheckRedirectUri(boolean ignoreCheckRedirectUri) {
+        this.ignoreCheckRedirectUri = ignoreCheckRedirectUri;
+    }
+
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
+    }
+
+    public String getKid() {
+        return kid;
+    }
+
+    public void setKid(String kid) {
+        this.kid = kid;
+    }
+
+    public String getTeamId() {
+        return teamId;
+    }
+
+    public void setTeamId(String teamId) {
+        this.teamId = teamId;
+    }
+
+    public String getLoginType() {
+        return loginType;
+    }
+
+    public void setLoginType(String loginType) {
+        this.loginType = loginType;
+    }
+
+    public String getLang() {
+        return lang;
+    }
+
+    public void setLang(String lang) {
+        this.lang = lang;
+    }
+
+    public String getDingTalkOrgType() {
+        return dingTalkOrgType;
+    }
+
+    public void setDingTalkOrgType(String dingTalkOrgType) {
+        this.dingTalkOrgType = dingTalkOrgType;
+    }
+
+    public String getDingTalkCorpId() {
+        return dingTalkCorpId;
+    }
+
+    public void setDingTalkCorpId(String dingTalkCorpId) {
+        this.dingTalkCorpId = dingTalkCorpId;
+    }
+
+    public boolean isDingTalkExclusiveLogin() {
+        return dingTalkExclusiveLogin;
+    }
+
+    public void setDingTalkExclusiveLogin(boolean dingTalkExclusiveLogin) {
+        this.dingTalkExclusiveLogin = dingTalkExclusiveLogin;
+    }
+
+    public String getDingTalkExclusiveCorpId() {
+        return dingTalkExclusiveCorpId;
+    }
+
+    public void setDingTalkExclusiveCorpId(String dingTalkExclusiveCorpId) {
+        this.dingTalkExclusiveCorpId = dingTalkExclusiveCorpId;
     }
 }

@@ -3,6 +3,7 @@
 - [重构] Scope 枚举类中 isDefault 属性名统一修改为 defaulted，避免枚举类中同时出现 isDefault 属性和 isDefault() 方法
 - [重构] 将所有 Scope 枚举类中出现 ";" 独占一行代码，修改为规范写法
 - [重构] 将所有 Scope 枚举类中使用 lombok 注解删除，修改为常规写法，避免 JDK 25 中出现反射告警
+- [重构] 删除所有 lombok @Getter 和 @Setter 注解删除，修改为常规写法。避免 JDK 25 中出现反射告警
 
 ## 2.3.0
 

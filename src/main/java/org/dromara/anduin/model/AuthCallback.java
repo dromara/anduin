@@ -1,6 +1,8 @@
 package org.dromara.anduin.model;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.Serializable;
@@ -11,8 +13,6 @@ import java.io.Serializable;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8.0
  */
-@Getter
-@Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -70,5 +70,65 @@ public class AuthCallback implements Serializable {
 
     public String getCode() {
         return StringUtils.isEmpty(code) ? auth_code : code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getAuth_code() {
+        return auth_code;
+    }
+
+    public void setAuth_code(String auth_code) {
+        this.auth_code = auth_code;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public String getAuthorization_code() {
+        return authorization_code;
+    }
+
+    public void setAuthorization_code(String authorization_code) {
+        this.authorization_code = authorization_code;
+    }
+
+    public String getOauth_token() {
+        return oauth_token;
+    }
+
+    public void setOauth_token(String oauth_token) {
+        this.oauth_token = oauth_token;
+    }
+
+    public String getOauth_verifier() {
+        return oauth_verifier;
+    }
+
+    public void setOauth_verifier(String oauth_verifier) {
+        this.oauth_verifier = oauth_verifier;
+    }
+
+    public String getUser() {
+        return user;
+    }
+
+    public void setUser(String user) {
+        this.user = user;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public void setError(String error) {
+        this.error = error;
     }
 }
