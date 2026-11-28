@@ -1,8 +1,9 @@
 package org.dromara.anduin.request;
 
+import com.google.common.base.MoreObjects;
+import com.google.common.base.Objects;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.impl.security.AbstractJwk;
-import lombok.Data;
 import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.openssl.PEMParser;
@@ -147,15 +148,105 @@ public class AuthAppleRequest extends AuthDefaultRequest {
         return this.privateKey;
     }
 
-    @Data
     static class AppleUserInfo {
         private AppleUsername name;
         private String email;
+
+        public AppleUserInfo() {
+        }
+
+        public AppleUserInfo(AppleUsername name, String email) {
+            this.name = name;
+            this.email = email;
+        }
+
+        public AppleUsername getName() {
+            return name;
+        }
+
+        public void setName(AppleUsername name) {
+            this.name = name;
+        }
+
+        public String getEmail() {
+            return email;
+        }
+
+        public void setEmail(String email) {
+            this.email = email;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            AppleUserInfo that = (AppleUserInfo) o;
+            return Objects.equal(name, that.name) && Objects.equal(email, that.email);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(name, email);
+        }
+
+        @Override
+        public String toString() {
+            return MoreObjects.toStringHelper(this)
+                    .add("name", name)
+                    .add("email", email)
+                    .toString();
+        }
     }
 
-    @Data
     static class AppleUsername {
         private String firstName;
         private String lastName;
+
+        public AppleUsername() {
+        }
+
+        public AppleUsername(String firstName, String lastName) {
+            this.firstName = firstName;
+            this.lastName = lastName;
+        }
+
+        public String getFirstName() {
+            return firstName;
+        }
+
+        public void setFirstName(String firstName) {
+            this.firstName = firstName;
+        }
+
+        public String getLastName() {
+            return lastName;
+        }
+
+        public void setLastName(String lastName) {
+            this.lastName = lastName;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            AppleUsername that = (AppleUsername) o;
+            return Objects.equal(firstName, that.firstName) && Objects.equal(lastName, that.lastName);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(firstName, lastName);
+        }
+
+        @Override
+        public String toString() {
+            return MoreObjects.toStringHelper(this)
+                    .add("firstName", firstName)
+                    .add("lastName", lastName)
+                    .toString();
+        }
     }
 }

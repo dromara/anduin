@@ -1,9 +1,8 @@
 package org.dromara.anduin.model;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.NoArgsConstructor;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -13,13 +12,9 @@ import java.io.Serializable;
  * @since 1.8
  */
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
 public class AuthToken implements Serializable {
 
-    /**
-     *
-     */
+    @Serial
     private static final long serialVersionUID = -6369956181409868606L;
     private String accessToken;
     private int expireIn;
@@ -78,6 +73,34 @@ public class AuthToken implements Serializable {
      * @since 1.16.7
      */
     private String corpId;
+
+    public AuthToken() {
+    }
+
+    public AuthToken(String accessToken, int expireIn, String refreshToken, int refreshTokenExpireIn, String uid, String openId, String accessCode, String unionId, String scope, String tokenType, String idToken, String macAlgorithm, String macKey, String code, boolean snapshotUser, String oauthToken, String oauthTokenSecret, String userId, String screenName, Boolean oauthCallbackConfirmed, String username, String corpId) {
+        this.accessToken = accessToken;
+        this.expireIn = expireIn;
+        this.refreshToken = refreshToken;
+        this.refreshTokenExpireIn = refreshTokenExpireIn;
+        this.uid = uid;
+        this.openId = openId;
+        this.accessCode = accessCode;
+        this.unionId = unionId;
+        this.scope = scope;
+        this.tokenType = tokenType;
+        this.idToken = idToken;
+        this.macAlgorithm = macAlgorithm;
+        this.macKey = macKey;
+        this.code = code;
+        this.snapshotUser = snapshotUser;
+        this.oauthToken = oauthToken;
+        this.oauthTokenSecret = oauthTokenSecret;
+        this.userId = userId;
+        this.screenName = screenName;
+        this.oauthCallbackConfirmed = oauthCallbackConfirmed;
+        this.username = username;
+        this.corpId = corpId;
+    }
 
     public String getAccessToken() {
         return accessToken;
@@ -254,4 +277,5 @@ public class AuthToken implements Serializable {
     public void setCorpId(String corpId) {
         this.corpId = corpId;
     }
+
 }

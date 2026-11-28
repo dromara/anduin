@@ -1,8 +1,6 @@
 package org.dromara.anduin.config;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.dromara.anduin.http.HttpConfig;
 import org.dromara.anduin.model.AuthCallback;
@@ -18,8 +16,6 @@ import java.util.List;
  * @since 1.8
  */
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
 public class AuthConfig {
 
     /**
@@ -267,6 +263,40 @@ public class AuthConfig {
      * @since 1.16.7
      */
     private String dingTalkExclusiveCorpId;
+
+    public AuthConfig() {
+    }
+
+    public AuthConfig(String clientId, String clientSecret, String redirectUri, String serverUrl, String alipayPublicKey, boolean unionId, String stackOverflowKey, String agentId, String usertype, String domainPrefix, HttpConfig httpConfig, boolean ignoreCheckState, List<String> scopes, String deviceId, Integer clientOsType, String packId, boolean pkce, String authServerId, boolean ignoreCheckRedirectUri, String tenantId, String kid, String teamId, String loginType, String lang, String dingTalkOrgType, String dingTalkCorpId, boolean dingTalkExclusiveLogin, String dingTalkExclusiveCorpId) {
+        this.clientId = clientId;
+        this.clientSecret = clientSecret;
+        this.redirectUri = redirectUri;
+        this.serverUrl = serverUrl;
+        this.alipayPublicKey = alipayPublicKey;
+        this.unionId = unionId;
+        this.stackOverflowKey = stackOverflowKey;
+        this.agentId = agentId;
+        this.usertype = usertype;
+        this.domainPrefix = domainPrefix;
+        this.httpConfig = httpConfig;
+        this.ignoreCheckState = ignoreCheckState;
+        this.scopes = scopes;
+        this.deviceId = deviceId;
+        this.clientOsType = clientOsType;
+        this.packId = packId;
+        this.pkce = pkce;
+        this.authServerId = authServerId;
+        this.ignoreCheckRedirectUri = ignoreCheckRedirectUri;
+        this.tenantId = tenantId;
+        this.kid = kid;
+        this.teamId = teamId;
+        this.loginType = loginType;
+        this.lang = lang;
+        this.dingTalkOrgType = dingTalkOrgType;
+        this.dingTalkCorpId = dingTalkCorpId;
+        this.dingTalkExclusiveLogin = dingTalkExclusiveLogin;
+        this.dingTalkExclusiveCorpId = dingTalkExclusiveCorpId;
+    }
 
     /**
      * 保留新增 {@code serverUrl} 前的全参构造器签名，避免旧版本调用方升级后出现

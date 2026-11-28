@@ -1,7 +1,5 @@
 package org.dromara.anduin.request;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
 import org.dromara.anduin.cache.AuthStateCache;
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.config.AuthDefaultSource;
@@ -11,6 +9,7 @@ import org.dromara.anduin.http.UrlBuilder;
 import org.dromara.anduin.model.AuthCallback;
 import org.dromara.anduin.model.AuthToken;
 import org.dromara.anduin.model.AuthUser;
+import org.dromara.anduin.model.tencent.JSCode2SessionResponse;
 import org.dromara.anduin.utils.JsonUtils;
 
 /**
@@ -81,20 +80,4 @@ public class AuthQQMiniProgramRequest extends AuthDefaultRequest {
                 .queryParam(Keys.OAUTH2.GRANT_TYPE, Keys.OAUTH2.GRANT_TYPES.AUTHORIZATION_CODE)
                 .build();
     }
-
-    @Data
-    private static class JSCode2SessionResponse {
-
-        @JsonProperty(Keys.RESPONSE_FIELDS.ERRCODE)
-        private int errorCode;
-        @JsonProperty(Keys.RESPONSE_FIELDS.ERRMSG)
-        private String errorMsg;
-        @JsonProperty("session_key")
-        private String sessionKey;
-        private String openid;
-        @JsonProperty(Keys.USERINFO.UNIONID)
-        private String unionId;
-
-    }
-
 }

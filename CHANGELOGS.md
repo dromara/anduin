@@ -4,6 +4,8 @@
 - [重构] 将所有 Scope 枚举类中出现 ";" 独占一行代码，修改为规范写法
 - [重构] 将所有 Scope 枚举类中使用 lombok 注解删除，修改为常规写法，避免 JDK 25 中出现反射告警
 - [重构] 删除所有 lombok @Getter 和 @Setter 注解删除，修改为常规写法。避免 JDK 25 中出现反射告警
+- [重构] 删除所有 lombok @Data @NoArgsConstructor 和 @AllArgsConstructor 注解删除，修改为常规写法。避免 JDK 25 中出现反射告警
+- [重构] 将 AuthQQMiniProgramRequest 和 JSCode2SessionResponse 中都在使用的 JSCode2SessionResponse 提取为单独实体，减少重复代码避免重复维护
 
 ## 2.3.0
 

@@ -1,8 +1,6 @@
 package org.dromara.anduin.model;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.Serializable;
@@ -14,8 +12,6 @@ import java.io.Serializable;
  * @since 1.8.0
  */
 @Builder
-@AllArgsConstructor
-@NoArgsConstructor
 public class AuthCallback implements Serializable {
 
     /**
@@ -67,6 +63,20 @@ public class AuthCallback implements Serializable {
      * @see <a href="https://developer.apple.com/documentation/sign_in_with_apple/sign_in_with_apple_js/incorporating_sign_in_with_apple_into_other_platforms">error response</a>
      */
     private String error;
+
+    public AuthCallback() {
+    }
+
+    public AuthCallback(String code, String auth_code, String state, String authorization_code, String oauth_token, String oauth_verifier, String user, String error) {
+        this.code = code;
+        this.auth_code = auth_code;
+        this.state = state;
+        this.authorization_code = authorization_code;
+        this.oauth_token = oauth_token;
+        this.oauth_verifier = oauth_verifier;
+        this.user = user;
+        this.error = error;
+    }
 
     public String getCode() {
         return StringUtils.isEmpty(code) ? auth_code : code;

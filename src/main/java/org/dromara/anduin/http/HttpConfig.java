@@ -1,22 +1,48 @@
 package org.dromara.anduin.http;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.google.common.base.MoreObjects;
+import com.google.common.base.Objects;
 
 import java.net.Proxy;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class HttpConfig {
     /**
      * 超时时长，单位毫秒
      */
-    int timeout = 3000;
+    private int timeout = 3000;
 
     /**
      * 代理配置
      */
     private Proxy proxy;
+
+    public HttpConfig() {
+    }
+
+    public HttpConfig(int timeout, Proxy proxy) {
+        this.timeout = timeout;
+        this.proxy = proxy;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        HttpConfig that = (HttpConfig) o;
+        return timeout == that.timeout && Objects.equal(proxy, that.proxy);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(timeout, proxy);
+    }
+
+    @Override
+    public String toString() {
+        return MoreObjects.toStringHelper(this)
+                .add("timeout", timeout)
+                .add("proxy", proxy)
+                .toString();
+    }
 }
