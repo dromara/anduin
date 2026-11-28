@@ -104,7 +104,7 @@ public class AuthChecker {
         }
         String code = callback.getCode();
         if (StringUtils.isEmpty(code) && source == AuthDefaultSource.HUAWEI) {
-            code = callback.getAuthorization_code();
+            code = callback.getAuthorizationCode();
         }
         if (StringUtils.isEmpty(code)) {
             throw new AuthException(AuthResponseStatus.ILLEGAL_CODE, source);

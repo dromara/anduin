@@ -95,10 +95,10 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
     public AuthToken getAccessToken(AuthCallback authCallback) {
 
         Map<String, String> oauthParams = buildOauthParams();
-        oauthParams.put("oauth_token", authCallback.getOauth_token());
-        oauthParams.put("oauth_verifier", authCallback.getOauth_verifier());
+        oauthParams.put("oauth_token", authCallback.getOauthToken());
+        oauthParams.put("oauth_verifier", authCallback.getOauthVerifier());
         oauthParams.put(OAUTH_SIGNATURE, generateTwitterSignature(oauthParams, "POST", source.accessToken(), config.getClientSecret(), authCallback
-                .getOauth_token()));
+                .getOauthToken()));
         String headerString = buildHeader(oauthParams);
 
         HttpHeader header = new HttpHeader();
@@ -106,7 +106,7 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
         header.add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_FORM_URLENCODED);
 
         Map<String, String> params = new HashMap<>(3);
-        params.put("oauth_verifier", authCallback.getOauth_verifier());
+        params.put("oauth_verifier", authCallback.getOauthVerifier());
 
         String response = UnifiedHttpClient.getAdapter().post(source.accessToken(), params, header, false).getBody();
 

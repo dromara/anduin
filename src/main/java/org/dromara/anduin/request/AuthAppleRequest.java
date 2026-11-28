@@ -62,7 +62,7 @@ public class AuthAppleRequest extends AuthDefaultRequest {
         String response = doPostAuthorizationCode(authCallback.getCode());
         JsonNode accessTokenObject = toNode(response);
         // https://developer.apple.com/documentation/sign_in_with_apple/tokenresponse
-        AuthToken.AuthTokenBuilder builder = AuthToken.builder()
+        AuthToken.Builder builder = AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))
                 .expireIn(getIntValue(accessTokenObject, Keys.OAUTH2.EXPIRES_IN))
                 .refreshToken(getStringValue(accessTokenObject, Keys.OAUTH2.REFRESH_TOKEN))

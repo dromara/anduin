@@ -1,7 +1,5 @@
 package org.dromara.anduin.model;
 
-import lombok.Builder;
-
 import java.io.Serial;
 import java.io.Serializable;
 
@@ -11,7 +9,6 @@ import java.io.Serializable;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Builder
 public class AuthToken implements Serializable {
 
     @Serial
@@ -278,4 +275,172 @@ public class AuthToken implements Serializable {
         this.corpId = corpId;
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private String accessToken;
+        private int expireIn;
+        private String refreshToken;
+        private int refreshTokenExpireIn;
+        private String uid;
+        private String openId;
+        private String accessCode;
+        private String unionId;
+        private String scope;
+        private String tokenType;
+        private String idToken;
+        private String macAlgorithm;
+        private String macKey;
+        private String code;
+        private boolean snapshotUser;
+        private String oauthToken;
+        private String oauthTokenSecret;
+        private String userId;
+        private String screenName;
+        private Boolean oauthCallbackConfirmed;
+        private String username;
+        private String corpId;
+
+        protected Builder() {
+        }
+
+        public Builder accessToken(String accessToken) {
+            this.accessToken = accessToken;
+            return this;
+        }
+
+        public Builder expireIn(int expireIn) {
+            this.expireIn = expireIn;
+            return this;
+        }
+
+        public Builder refreshToken(String refreshToken) {
+            this.refreshToken = refreshToken;
+            return this;
+        }
+
+        public Builder refreshTokenExpireIn(int refreshTokenExpireIn) {
+            this.refreshTokenExpireIn = refreshTokenExpireIn;
+            return this;
+        }
+
+        public Builder uid(String uid) {
+            this.uid = uid;
+            return this;
+        }
+
+        public Builder openId(String openId) {
+            this.openId = openId;
+            return this;
+        }
+
+        public Builder accessCode(String accessCode) {
+            this.accessCode = accessCode;
+            return this;
+        }
+
+        public Builder unionId(String unionId) {
+            this.unionId = unionId;
+            return this;
+        }
+
+        public Builder scope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+
+        public Builder tokenType(String tokenType) {
+            this.tokenType = tokenType;
+            return this;
+        }
+
+        public Builder idToken(String idToken) {
+            this.idToken = idToken;
+            return this;
+        }
+
+        public Builder macAlgorithm(String macAlgorithm) {
+            this.macAlgorithm = macAlgorithm;
+            return this;
+        }
+
+        public Builder macKey(String macKey) {
+            this.macKey = macKey;
+            return this;
+        }
+
+        public Builder code(String code) {
+            this.code = code;
+            return this;
+        }
+
+        public Builder snapshotUser(boolean snapshotUser) {
+            this.snapshotUser = snapshotUser;
+            return this;
+        }
+
+        public Builder oauthToken(String oauthToken) {
+            this.oauthToken = oauthToken;
+            return this;
+        }
+
+        public Builder oauthTokenSecret(String oauthTokenSecret) {
+            this.oauthTokenSecret = oauthTokenSecret;
+            return this;
+        }
+
+        public Builder userId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+
+        public Builder screenName(String screenName) {
+            this.screenName = screenName;
+            return this;
+        }
+
+        public Builder oauthCallbackConfirmed(Boolean oauthCallbackConfirmed) {
+            this.oauthCallbackConfirmed = oauthCallbackConfirmed;
+            return this;
+        }
+
+        public Builder username(String username) {
+            this.username = username;
+            return this;
+        }
+
+        public Builder corpId(String corpId) {
+            this.corpId = corpId;
+            return this;
+        }
+
+        public AuthToken build() {
+            AuthToken authToken = new AuthToken();
+            authToken.setAccessToken(this.accessToken);
+            authToken.setExpireIn(this.expireIn);
+            authToken.setRefreshToken(this.refreshToken);
+            authToken.setRefreshTokenExpireIn(this.refreshTokenExpireIn);
+            authToken.setUid(this.uid);
+            authToken.setOpenId(this.openId);
+            authToken.setAccessCode(this.accessCode);
+            authToken.setUnionId(this.unionId);
+            authToken.setScope(this.scope);
+            authToken.setTokenType(this.tokenType);
+            authToken.setIdToken(this.idToken);
+            authToken.setMacAlgorithm(this.macAlgorithm);
+            authToken.setMacKey(this.macKey);
+            authToken.setCode(this.code);
+            authToken.setSnapshotUser(this.snapshotUser);
+            authToken.setOauthToken(this.oauthToken);
+            authToken.setOauthTokenSecret(this.oauthTokenSecret);
+            authToken.setUserId(this.userId);
+            authToken.setScreenName(this.screenName);
+            authToken.setOauthCallbackConfirmed(this.oauthCallbackConfirmed);
+            authToken.setUsername(this.username);
+            authToken.setCorpId(this.corpId);
+            return authToken;
+        }
+    }
 }

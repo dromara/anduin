@@ -140,7 +140,7 @@ class AuthClientTest {
         try (LocalGitea provider = new LocalGitea()) {
             provider.config.setIgnoreCheckState(true);
             AuthClient client = provider.client();
-            AuthCallback callback = AuthCallback.builder().auth_code("special-code").build();
+            AuthCallback callback = AuthCallback.builder().authCode("special-code").build();
             assertTrue(client.login("gitea", callback).ok());
             assertTrue(provider.tokenForm.contains("code=special-code"));
             provider.tokenResponse = "{\"error\":\"invalid_grant\",\"error_description\":\"authorization code expired\"}";

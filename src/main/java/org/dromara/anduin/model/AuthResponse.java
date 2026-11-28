@@ -1,6 +1,5 @@
 package org.dromara.anduin.model;
 
-import lombok.Builder;
 import org.dromara.anduin.enums.AuthResponseStatus;
 
 import java.io.Serializable;
@@ -11,7 +10,6 @@ import java.io.Serializable;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Builder
 public class AuthResponse<T> implements Serializable {
 
     /**
@@ -38,15 +36,6 @@ public class AuthResponse<T> implements Serializable {
         return this.code == AuthResponseStatus.SUCCESS.getCode();
     }
 
-    public AuthResponse() {
-    }
-
-    public AuthResponse(int code, String msg, T data) {
-        this.code = code;
-        this.msg = msg;
-        this.data = data;
-    }
-
     public int getCode() {
         return code;
     }
@@ -69,5 +58,42 @@ public class AuthResponse<T> implements Serializable {
 
     public void setData(T data) {
         this.data = data;
+    }
+
+    public static <T> Builder<T> builder() {
+        return new Builder<>();
+    }
+
+    public static class Builder<T> {
+        private int code;
+        private String msg;
+        private T data;
+
+        protected Builder() {
+
+        }
+
+        public Builder<T> code(int code) {
+            this.code = code;
+            return this;
+        }
+
+        public Builder<T> msg(String msg) {
+            this.msg = msg;
+            return this;
+        }
+
+        public Builder<T> data(T data) {
+            this.data = data;
+            return this;
+        }
+
+        public AuthResponse<T> build() {
+            AuthResponse<T> authResponse = new AuthResponse<>();
+            authResponse.setCode(this.code);
+            authResponse.setMsg(this.msg);
+            authResponse.setData(this.data);
+            return authResponse;
+        }
     }
 }

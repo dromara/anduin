@@ -1,6 +1,5 @@
 package org.dromara.anduin.config;
 
-import lombok.Builder;
 import org.apache.commons.lang3.StringUtils;
 import org.dromara.anduin.http.HttpConfig;
 import org.dromara.anduin.model.AuthCallback;
@@ -15,7 +14,6 @@ import java.util.List;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-@Builder
 public class AuthConfig {
 
     /**
@@ -180,15 +178,6 @@ public class AuthConfig {
     private boolean ignoreCheckRedirectUri;
 
     /**
-     * 适配 builder 模式 set 值的情况
-     *
-     * @return authServerId
-     */
-    public String getAuthServerId() {
-        return StringUtils.isEmpty(authServerId) ? "default" : authServerId;
-    }
-
-    /**
      * Microsoft Entra ID（原微软 AAD）中的租户 ID
      */
     private String tenantId;
@@ -215,7 +204,6 @@ public class AuthConfig {
      * @see <a href="https://developer.work.weixin.qq.com/document/path/98152">https://developer.work.weixin.qq.com/document/path/98152</a>
      * @since 1.16.7
      */
-    @Builder.Default
     private String loginType = "CorpApp";
 
     /**
@@ -223,7 +211,6 @@ public class AuthConfig {
      *
      * @since 1.16.7
      */
-    @Builder.Default
     private String lang = "zh";
 
     /**
@@ -454,6 +441,10 @@ public class AuthConfig {
         this.pkce = pkce;
     }
 
+    public String getAuthServerId() {
+        return authServerId;
+    }
+
     public void setAuthServerId(String authServerId) {
         this.authServerId = authServerId;
     }
@@ -536,5 +527,218 @@ public class AuthConfig {
 
     public void setDingTalkExclusiveCorpId(String dingTalkExclusiveCorpId) {
         this.dingTalkExclusiveCorpId = dingTalkExclusiveCorpId;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private String clientId;
+        private String clientSecret;
+        private String redirectUri;
+        private String serverUrl;
+        @Deprecated
+        private String alipayPublicKey;
+        private boolean unionId;
+        private String stackOverflowKey;
+        private String agentId;
+        private String usertype;
+        private String domainPrefix;
+        private HttpConfig httpConfig;
+        private boolean ignoreCheckState;
+        private List<String> scopes;
+        private String deviceId;
+        private Integer clientOsType;
+        private String packId;
+        private boolean pkce;
+        private String authServerId;
+        private boolean ignoreCheckRedirectUri;
+        private String tenantId;
+        private String kid;
+        private String teamId;
+        private String loginType = "CorpApp";
+        private String lang = "zh";
+        private String dingTalkOrgType;
+        private String dingTalkCorpId;
+        private boolean dingTalkExclusiveLogin;
+        private String dingTalkExclusiveCorpId;
+
+        protected Builder() {
+
+        }
+
+        public Builder clientId(String clientId) {
+            this.clientId = clientId;
+            return this;
+        }
+
+        public Builder clientSecret(String clientSecret) {
+            this.clientSecret = clientSecret;
+            return this;
+        }
+
+        public Builder redirectUri(String redirectUri) {
+            this.redirectUri = redirectUri;
+            return this;
+        }
+
+        public Builder serverUrl(String serverUrl) {
+            this.serverUrl = serverUrl;
+            return this;
+        }
+
+        public Builder alipayPublicKey(String alipayPublicKey) {
+            this.alipayPublicKey = alipayPublicKey;
+            return this;
+        }
+
+        public Builder unionId(boolean unionId) {
+            this.unionId = unionId;
+            return this;
+        }
+
+        public Builder stackOverflowKey(String stackOverflowKey) {
+            this.stackOverflowKey = stackOverflowKey;
+            return this;
+        }
+
+        public Builder agentId(String agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+
+        public Builder usertype(String usertype) {
+            this.usertype = usertype;
+            return this;
+        }
+
+        public Builder domainPrefix(String domainPrefix) {
+            this.domainPrefix = domainPrefix;
+            return this;
+        }
+
+        public Builder httpConfig(HttpConfig httpConfig) {
+            this.httpConfig = httpConfig;
+            return this;
+        }
+
+        public Builder ignoreCheckState(boolean ignoreCheckState) {
+            this.ignoreCheckState = ignoreCheckState;
+            return this;
+        }
+
+        public Builder scopes(List<String> scopes) {
+            this.scopes = scopes;
+            return this;
+        }
+
+        public Builder deviceId(String deviceId) {
+            this.deviceId = deviceId;
+            return this;
+        }
+
+        public Builder clientOsType(Integer clientOsType) {
+            this.clientOsType = clientOsType;
+            return this;
+        }
+
+        public Builder packId(String packId) {
+            this.packId = packId;
+            return this;
+        }
+
+        public Builder authServerId(String authServerId) {
+            this.authServerId = authServerId;
+            return this;
+        }
+
+        public Builder pkce(boolean pkce) {
+            this.pkce = pkce;
+            return this;
+        }
+
+        public Builder ignoreCheckRedirectUri(boolean ignoreCheckRedirectUri) {
+            this.ignoreCheckRedirectUri = ignoreCheckRedirectUri;
+            return this;
+        }
+
+        public Builder tenantId(String tenantId) {
+            this.tenantId = tenantId;
+            return this;
+        }
+
+        public Builder kid(String kid) {
+            this.kid = kid;
+            return this;
+        }
+
+        public Builder teamId(String teamId) {
+            this.teamId = teamId;
+            return this;
+        }
+
+        public Builder loginType(String loginType) {
+            this.loginType = loginType;
+            return this;
+        }
+
+        public Builder lang(String lang) {
+            this.loginType = lang;
+            return this;
+        }
+
+        public Builder dingTalkOrgType(String dingTalkOrgType) {
+            this.dingTalkOrgType = dingTalkOrgType;
+            return this;
+        }
+
+        public Builder dingTalkCorpId(String dingTalkCorpId) {
+            this.dingTalkCorpId = dingTalkCorpId;
+            return this;
+        }
+
+        public Builder dingTalkExclusiveLogin(boolean dingTalkExclusiveLogin) {
+            this.dingTalkExclusiveLogin = dingTalkExclusiveLogin;
+            return this;
+        }
+
+        public Builder dingTalkExclusiveCorpId(String dingTalkExclusiveCorpId) {
+            this.dingTalkExclusiveCorpId = dingTalkExclusiveCorpId;
+            return this;
+        }
+
+        public AuthConfig build() {
+            AuthConfig authConfig = new AuthConfig();
+            authConfig.setClientId(this.clientId);
+            authConfig.setClientSecret(this.clientSecret);
+            authConfig.setRedirectUri(this.redirectUri);
+            authConfig.setServerUrl(this.serverUrl);
+            authConfig.setAlipayPublicKey(this.alipayPublicKey);
+            authConfig.setUnionId(this.unionId);
+            authConfig.setStackOverflowKey(this.stackOverflowKey);
+            authConfig.setAgentId(this.agentId);
+            authConfig.setUsertype(this.usertype);
+            authConfig.setDomainPrefix(this.domainPrefix);
+            authConfig.setHttpConfig(this.httpConfig);
+            authConfig.setIgnoreCheckState(this.ignoreCheckState);
+            authConfig.setScopes(this.scopes);
+            authConfig.setDeviceId(this.deviceId);
+            authConfig.setClientOsType(this.clientOsType);
+            authConfig.setPackId(this.packId);
+            authConfig.setPkce(this.pkce);
+            authConfig.setAuthServerId(StringUtils.isEmpty(authServerId) ? "default" : authServerId);
+            authConfig.setIgnoreCheckRedirectUri(this.ignoreCheckRedirectUri);
+            authConfig.setTenantId(this.tenantId);
+            authConfig.setKid(this.teamId);
+            authConfig.setTeamId(this.teamId);
+            authConfig.setLoginType(this.loginType);
+            authConfig.setLang(this.lang);
+            authConfig.setDingTalkOrgType(this.dingTalkOrgType);
+            authConfig.setDingTalkCorpId(this.dingTalkCorpId);
+            authConfig.setDingTalkExclusiveLogin(this.dingTalkExclusiveLogin);
+            authConfig.setDingTalkExclusiveCorpId(teamId);
+            return authConfig;
+        }
     }
 }

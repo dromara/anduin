@@ -1,6 +1,5 @@
 package org.dromara.anduin.model;
 
-import lombok.Builder;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.Serializable;
@@ -11,7 +10,6 @@ import java.io.Serializable;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8.0
  */
-@Builder
 public class AuthCallback implements Serializable {
 
     /**
@@ -22,7 +20,7 @@ public class AuthCallback implements Serializable {
     /**
      * 访问AuthorizeUrl后回调时带的参数auth_code，该参数目前只使用于支付宝登录
      */
-    private String auth_code;
+    private String authCode;
 
     /**
      * 访问AuthorizeUrl后回调时带的参数state，用于和请求AuthorizeUrl前的state比较，防止CSRF攻击
@@ -34,21 +32,21 @@ public class AuthCallback implements Serializable {
      *
      * @since 1.10.0
      */
-    private String authorization_code;
+    private String authorizationCode;
 
     /**
      * Twitter回调后返回的oauth_token
      *
      * @since 1.13.0
      */
-    private String oauth_token;
+    private String oauthToken;
 
     /**
      * Twitter回调后返回的oauth_verifier
      *
      * @since 1.13.0
      */
-    private String oauth_verifier;
+    private String oauthVerifier;
 
     /**
      * 苹果仅在用户首次授权应用程序时返回此值。如果您的应用程序已经获得了用户的授权，那么苹果将不会再次返回此值
@@ -64,34 +62,20 @@ public class AuthCallback implements Serializable {
      */
     private String error;
 
-    public AuthCallback() {
-    }
-
-    public AuthCallback(String code, String auth_code, String state, String authorization_code, String oauth_token, String oauth_verifier, String user, String error) {
-        this.code = code;
-        this.auth_code = auth_code;
-        this.state = state;
-        this.authorization_code = authorization_code;
-        this.oauth_token = oauth_token;
-        this.oauth_verifier = oauth_verifier;
-        this.user = user;
-        this.error = error;
-    }
-
     public String getCode() {
-        return StringUtils.isEmpty(code) ? auth_code : code;
+        return StringUtils.isEmpty(code) ? authCode : code;
     }
 
     public void setCode(String code) {
         this.code = code;
     }
 
-    public String getAuth_code() {
-        return auth_code;
+    public String getAuthCode() {
+        return authCode;
     }
 
-    public void setAuth_code(String auth_code) {
-        this.auth_code = auth_code;
+    public void setAuthCode(String authCode) {
+        this.authCode = authCode;
     }
 
     public String getState() {
@@ -102,28 +86,28 @@ public class AuthCallback implements Serializable {
         this.state = state;
     }
 
-    public String getAuthorization_code() {
-        return authorization_code;
+    public String getAuthorizationCode() {
+        return authorizationCode;
     }
 
-    public void setAuthorization_code(String authorization_code) {
-        this.authorization_code = authorization_code;
+    public void setAuthorizationCode(String authorizationCode) {
+        this.authorizationCode = authorizationCode;
     }
 
-    public String getOauth_token() {
-        return oauth_token;
+    public String getOauthToken() {
+        return oauthToken;
     }
 
-    public void setOauth_token(String oauth_token) {
-        this.oauth_token = oauth_token;
+    public void setOauthToken(String oauthToken) {
+        this.oauthToken = oauthToken;
     }
 
-    public String getOauth_verifier() {
-        return oauth_verifier;
+    public String getOauthVerifier() {
+        return oauthVerifier;
     }
 
-    public void setOauth_verifier(String oauth_verifier) {
-        this.oauth_verifier = oauth_verifier;
+    public void setOauthVerifier(String oauthVerifier) {
+        this.oauthVerifier = oauthVerifier;
     }
 
     public String getUser() {
@@ -140,5 +124,76 @@ public class AuthCallback implements Serializable {
 
     public void setError(String error) {
         this.error = error;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private String code;
+        private String authCode;
+        private String state;
+        private String authorizationCode;
+        private String oauthToken;
+        private String oauthVerifier;
+        private String user;
+        private String error;
+
+        protected Builder() {
+        }
+
+        public Builder code(String code) {
+            this.code = code;
+            return this;
+        }
+
+        public Builder authCode(String authCode) {
+            this.authCode = authCode;
+            return this;
+        }
+
+        public Builder state(String state) {
+            this.state = state;
+            return this;
+        }
+
+        public Builder authorizationCode(String authorizationCode) {
+            this.authorizationCode = authorizationCode;
+            return this;
+        }
+
+        public Builder oauthToken(String oauthToken) {
+            this.oauthToken = oauthToken;
+            return this;
+        }
+
+        public Builder oauthVerifier(String oauthVerifier) {
+            this.oauthVerifier = oauthVerifier;
+            return this;
+        }
+
+        public Builder user(String user) {
+            this.user = user;
+            return this;
+        }
+
+        public Builder error(String error) {
+            this.error = error;
+            return this;
+        }
+
+        public AuthCallback build() {
+            AuthCallback authCallback = new AuthCallback();
+            authCallback.setCode(this.code);
+            authCallback.setAuthCode(this.authCode);
+            authCallback.setState(this.state);
+            authCallback.setAuthorizationCode(this.authorizationCode);
+            authCallback.setOauthToken(this.oauthToken);
+            authCallback.setOauthVerifier(this.oauthVerifier);
+            authCallback.setUser(this.user);
+            authCallback.setError(this.error);
+            return authCallback;
+        }
     }
 }

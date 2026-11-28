@@ -44,7 +44,7 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
 
     @Override
     protected void checkCode(AuthCallback authCallback) {
-        if (StringUtils.isEmpty(authCallback.getAuth_code())) {
+        if (StringUtils.isEmpty(authCallback.getAuthCode())) {
             throw new AuthException(AuthResponseStatus.ILLEGAL_CODE, source);
         }
     }
@@ -53,7 +53,7 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
     public AuthToken getAccessToken(AuthCallback authCallback) {
         AlipaySystemOauthTokenRequest request = new AlipaySystemOauthTokenRequest();
         request.setGrantType(Keys.OAUTH2.GRANT_TYPES.AUTHORIZATION_CODE);
-        request.setCode(authCallback.getAuth_code());
+        request.setCode(authCallback.getAuthCode());
         AlipaySystemOauthTokenResponse accessTokenResponse;
         try {
             accessTokenResponse = this.alipayClient.certificateExecute(request);
