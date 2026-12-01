@@ -16,7 +16,7 @@ public class AuthUserTest {
                 .nickname("test")
                 .build();
         String json = JsonUtils.toJson(user);
-        Assertions.assertEquals("{\"avatar\":null,\"blog\":null,\"company\":null,\"email\":null,\"gender\":null,\"location\":null,\"nickname\":\"test\",\"rawUserInfo\":null,\"remark\":null,\"snapshotUser\":false,\"source\":null,\"token\":null,\"username\":null,\"uuid\":null}", json);
+        Assertions.assertEquals("{\"uuid\":null,\"username\":null,\"nickname\":\"test\",\"avatar\":null,\"blog\":null,\"company\":null,\"location\":null,\"email\":null,\"remark\":null,\"gender\":null,\"source\":null,\"token\":null,\"rawUserInfo\":null,\"snapshotUser\":false}", json);
 
     }
 

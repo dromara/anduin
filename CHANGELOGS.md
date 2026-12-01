@@ -9,6 +9,7 @@
 - [重构] 代码结构重构为多模块结构，方便后续添加模块以及补充内容
 - [重构] 将原本枚举类型的 AuthDefaultStateCache 修改为双重检查锁方式的单例，同时支持多实例创建方便单元测试使用
 - [重构] 删除内容一致的 AuthCache 接口定义和 AuthDefaultCache 实现，统一使用 AuthStateCache 接口和 AuthDefaultStateCache 实现
+- [重构] 改用 spring-boot-starter-parent 作为工程 pom parent，以简化 pom 配置，提升依赖版本统一控制便捷性
 - [优化] 删除 lombok 依赖
 - [升级] alipay-sdk-java 版本升级至 4.40.1097.ALL
 
