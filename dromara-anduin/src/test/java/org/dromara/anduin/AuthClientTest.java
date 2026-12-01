@@ -1,12 +1,12 @@
 package org.dromara.anduin;
 
 import com.sun.net.httpserver.HttpServer;
+import org.dromara.anduin.cache.AuthDefaultStateCache;
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthUser;
-import org.dromara.anduin.enums.AuthDefaultStateCache;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.request.AuthGithubRequest;
 import org.dromara.anduin.utils.AuthStateUtils;
@@ -86,9 +86,9 @@ class AuthClientTest {
         String state = AuthStateUtils.createState();
         try {
             client.authorize("github", state);
-            assertTrue(AuthDefaultStateCache.INSTANCE.containsKey(state));
+            assertTrue(AuthDefaultStateCache.getInstance().containsKey(state));
         } finally {
-            AuthDefaultStateCache.INSTANCE.expire(state);
+            AuthDefaultStateCache.getInstance().expire(state);
         }
     }
 
@@ -99,14 +99,14 @@ class AuthClientTest {
             String state = AuthStateUtils.createState();
             try {
                 client.authorize("gitea", state);
-                assertTrue(AuthDefaultStateCache.INSTANCE.containsKey(state));
+                assertTrue(AuthDefaultStateCache.getInstance().containsKey(state));
                 AuthResponse<AuthUser> response = client.login("gitea", "code", state);
                 assertTrue(response.ok());
                 assertEquals("test", response.getData().getUsername());
                 assertEquals("GITEA", response.getData().getSource());
                 assertEquals("42", response.getData().getUuid());
             } finally {
-                AuthDefaultStateCache.INSTANCE.expire(state);
+                AuthDefaultStateCache.getInstance().expire(state);
             }
         }
     }
@@ -119,7 +119,7 @@ class AuthClientTest {
             String state = AuthStateUtils.createState();
             client.authorize("gitea", state);
             assertTrue(cache.containsKey(state));
-            assertFalse(AuthDefaultStateCache.INSTANCE.containsKey(state));
+            assertFalse(AuthDefaultStateCache.getInstance().containsKey(state));
             assertTrue(client.login("gitea", "code", state).ok());
             assertFalse(client.login("gitea", "code", "missing").ok());
             cache.expire(state);
@@ -197,7 +197,7 @@ class AuthClientTest {
     private static class MemoryStateCache implements AuthStateCache {
         private final Map<String, String> entries = new HashMap<>();
 
-        public void cache(String key, String value) {
+        public void set(String key, String value) {
             entries.put(key, value);
         }
 

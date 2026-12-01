@@ -1,5 +1,7 @@
 package org.dromara.anduin.definition;
 
+import org.apache.commons.lang3.StringUtils;
+
 /**
  * <p>
  * State缓存接口，方便用户扩展
@@ -15,7 +17,7 @@ public interface AuthStateCache {
      * @param key   缓存key
      * @param value 缓存内容
      */
-    void cache(String key, String value);
+    void set(String key, String value);
 
     /**
      * 获取缓存内容
@@ -31,12 +33,15 @@ public interface AuthStateCache {
      * @param key 缓存key
      * @return true：存在key，并且value没过期；false：key不存在或者已过期
      */
-    boolean containsKey(String key);
+    default boolean containsKey(String key) {
+        String value = get(key);
+        return StringUtils.isNotBlank(value);
+    }
 
     /**
      * 设置过期
      *
-     * @param key
+     * @param key 缓存 Key
      */
     void expire(String key);
 }

@@ -76,7 +76,7 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
         this.checkResponse(accessTokenObject);
         String appAccessToken = getStringValue(accessTokenObject, APP_ACCESS_TOKEN);
         // 缓存 app access token
-        this.authStateCache.cache(cacheKey, appAccessToken);
+        this.authStateCache.set(cacheKey, appAccessToken);
         return appAccessToken;
     }
 

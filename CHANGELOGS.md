@@ -1,4 +1,4 @@
-## 2.X.X
+## 2.4.0
 
 - [重构] Scope 枚举类中 isDefault 属性名统一修改为 defaulted，避免枚举类中同时出现 isDefault 属性和 isDefault() 方法
 - [重构] 将所有 Scope 枚举类中出现 ";" 独占一行代码，修改为规范写法
@@ -7,6 +7,8 @@
 - [重构] 删除所有 lombok @Data @NoArgsConstructor 和 @AllArgsConstructor 注解删除，修改为常规写法。避免 JDK 25 中出现反射告警
 - [重构] 将 AuthQQMiniProgramRequest 和 JSCode2SessionResponse 中都在使用的 JSCode2SessionResponse 提取为单独实体，减少重复代码避免重复维护
 - [重构] 代码结构重构为多模块结构，方便后续添加模块以及补充内容
+- [重构] 将原本枚举类型的 AuthDefaultStateCache 修改为双重检查锁方式的单例，同时支持多实例创建方便单元测试使用
+- [重构] 删除内容一致的 AuthCache 接口定义和 AuthDefaultCache 实现，统一使用 AuthStateCache 接口和 AuthDefaultStateCache 实现
 - [优化] 删除 lombok 依赖
 - [升级] alipay-sdk-java 版本升级至 4.40.1097.ALL
 

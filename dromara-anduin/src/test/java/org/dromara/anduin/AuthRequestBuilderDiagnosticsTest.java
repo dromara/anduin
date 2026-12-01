@@ -1,9 +1,9 @@
 package org.dromara.anduin;
 
+import org.dromara.anduin.cache.AuthDefaultStateCache;
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.definition.AuthSource;
 import org.dromara.anduin.definition.AuthStateCache;
-import org.dromara.anduin.enums.AuthDefaultStateCache;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.request.AuthDefaultRequest;
@@ -21,7 +21,7 @@ class AuthRequestBuilderDiagnosticsTest {
         for (boolean customCache : new boolean[]{false, true}) {
             AuthRequestBuilder builder = builder(ValidationRequest.class);
             if (customCache) {
-                builder.authStateCache(AuthDefaultStateCache.INSTANCE);
+                builder.authStateCache(AuthDefaultStateCache.getInstance());
             }
             assertSame(VALIDATION, assertThrows(AuthException.class, builder::build));
         }

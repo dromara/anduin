@@ -67,7 +67,7 @@ public class AuthAmazonRequest extends AuthDefaultRequest {
             builder.queryParam("code_challenge", codeChallenge)
                     .queryParam("code_challenge_method", codeChallengeMethod);
             // 缓存 codeVerifier
-            this.authStateCache.cache(cacheKey, codeVerifier);
+            this.authStateCache.set(cacheKey, codeVerifier);
         }
 
         return builder.build();

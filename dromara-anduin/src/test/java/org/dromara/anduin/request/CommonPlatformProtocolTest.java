@@ -332,7 +332,7 @@ class CommonPlatformProtocolTest {
         private final Map<String, String> values = new HashMap<>();
 
         @Override
-        public void cache(String key, String value) {
+        public void set(String key, String value) {
             values.put(key, value);
         }
 

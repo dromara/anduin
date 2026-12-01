@@ -1,6 +1,7 @@
 package org.dromara.anduin.request;
 
 import org.apache.commons.lang3.StringUtils;
+import org.dromara.anduin.cache.AuthDefaultStateCache;
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthSource;
@@ -9,7 +10,6 @@ import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
 import org.dromara.anduin.domain.AuthUser;
-import org.dromara.anduin.enums.AuthDefaultStateCache;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.HttpHeader;
@@ -44,7 +44,7 @@ public abstract class AuthDefaultRequest implements AuthRequest {
     protected AuthStateCache authStateCache;
 
     protected AuthDefaultRequest(AuthConfig config, AuthSource source) {
-        this(config, source, AuthDefaultStateCache.INSTANCE);
+        this(config, source, AuthDefaultStateCache.getInstance());
     }
 
     protected AuthDefaultRequest(AuthConfig config, AuthSource source, AuthStateCache authStateCache) {
@@ -312,7 +312,7 @@ public abstract class AuthDefaultRequest implements AuthRequest {
             state = UuidUtils.getUUID();
         }
         // 缓存state
-        authStateCache.cache(state, state);
+        authStateCache.set(state, state);
         return state;
     }
 

@@ -2,7 +2,6 @@ package org.dromara.anduin.cache;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Ticker;
-import org.dromara.anduin.enums.AuthDefaultStateCache;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
@@ -14,9 +13,9 @@ import static org.junit.jupiter.api.Assertions.*;
 class AuthDefaultCacheIsolationTest {
     @Test
     void constructingCacheDoesNotResetEarlierCache() {
-        AuthDefaultCache first = new AuthDefaultCache();
+        AuthDefaultStateCache first = new AuthDefaultStateCache();
         first.set("state", "first");
-        AuthDefaultCache second = new AuthDefaultCache();
+        AuthDefaultStateCache second = new AuthDefaultStateCache();
         assertEquals("first", first.get("state"));
         assertNull(second.get("state"));
         second.set("state", "second");
@@ -29,20 +28,20 @@ class AuthDefaultCacheIsolationTest {
     @Test
     void constructingCacheDoesNotResetDefaultSingleton() {
         String key = "cache-isolation-" + java.util.UUID.randomUUID();
-        AuthDefaultStateCache.INSTANCE.cache(key, "singleton");
+        AuthDefaultStateCache.getInstance().set(key, "singleton");
         try {
-            new AuthDefaultCache();
-            assertEquals("singleton", AuthDefaultStateCache.INSTANCE.get(key));
+            new AuthDefaultStateCache();
+            assertEquals("singleton", AuthDefaultStateCache.getInstance().get(key));
         } finally {
-            AuthDefaultStateCache.INSTANCE.expire(key);
+            AuthDefaultStateCache.getInstance().expire(key);
         }
     }
 
     @Test
     void expiresAtConfiguredBoundaryWithoutSleeping() throws Exception {
-        AuthDefaultCache cache = new AuthDefaultCache();
+        AuthDefaultStateCache cache = new AuthDefaultStateCache();
         AtomicLong now = new AtomicLong();
-        Cache<?, ?> caffeine = (Cache<?, ?>) field(cache, "stateCache").get(cache);
+        Cache<?, ?> caffeine = (Cache<?, ?>) field(cache, "cache").get(cache);
         Object local = field(caffeine, "cache").get(caffeine);
         field(local, "ticker").set(local, (Ticker) now::get);
         cache.set("state", "value");
@@ -56,7 +55,7 @@ class AuthDefaultCacheIsolationTest {
 
     @Test
     void blankValuesAreNotPresentAndInvalidationRemovesValue() {
-        AuthDefaultCache cache = new AuthDefaultCache();
+        AuthDefaultStateCache cache = new AuthDefaultStateCache();
         cache.set("blank", " ");
         assertFalse(cache.containsKey("blank"));
         assertEquals(" ", cache.get("blank"));
