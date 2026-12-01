@@ -130,12 +130,6 @@ AuthRequest authRequest = AuthRequestBuilder.builder()
 
 ```java
 import java.util.Map;
-import org.dromara.anduin.AuthClient;
-import org.dromara.anduin.config.AuthConfig;
-import org.dromara.anduin.model.AuthCallback;
-import org.dromara.anduin.model.AuthResponse;
-import org.dromara.anduin.model.AuthUser;
-import org.dromara.anduin.utils.AuthStateUtils;
 
 Map<String, AuthConfig> configs = Map.of("gitee", AuthConfig.builder()
         .clientId("clientId")
@@ -152,9 +146,13 @@ String url = client.authorize("gitee", AuthStateUtils.createState());
 
 // 回调入口：使用平台实际返回的 code、state
 AuthResponse<AuthUser> response = client.login("gitee", code, state);
-if (!response.ok()) {
-    throw new IllegalStateException(response.getMsg());
-}
+if(!response.
+
+ok()){
+        throw new
+
+IllegalStateException(response.getMsg());
+        }
 AuthUser authUser = response.getData();
 // 业务方根据 authUser.getSource() 和 authUser.getUuid() 查询本地账号绑定，
 // 校验本地账号状态后，再创建应用会话或签发 token。
