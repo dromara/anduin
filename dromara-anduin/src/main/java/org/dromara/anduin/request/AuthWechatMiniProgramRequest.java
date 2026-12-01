@@ -37,7 +37,7 @@ public class AuthWechatMiniProgramRequest extends AuthDefaultRequest {
 
         JSCode2SessionResponse accessTokenObject = JsonUtils.toObject(response, JSCode2SessionResponse.class);
         assert accessTokenObject != null;
-        checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
         // 拼装结果
         return AuthToken.builder()
                 .accessToken(accessTokenObject.getSessionKey())
@@ -65,7 +65,7 @@ public class AuthWechatMiniProgramRequest extends AuthDefaultRequest {
      *
      * @param response 请求响应内容
      */
-    private void checkResponse(JSCode2SessionResponse response) {
+    private void validateResponse(JSCode2SessionResponse response) {
         if (response.getErrorCode() != 0) {
             throw new AuthException(response.getErrorCode(), response.getErrorMsg());
         }

@@ -98,8 +98,8 @@ public class AuthAppleRequest extends AuthDefaultRequest {
     }
 
     @Override
-    protected void checkConfig(AuthConfig config) {
-        super.checkConfig(config);
+    protected void validateConfig(AuthConfig config) {
+        super.validateConfig(config);
         if (StringUtils.isEmpty(config.getClientId())) {
             throw new AuthException(AuthResponseStatus.ILLEGAL_CLIENT_ID, source);
         }

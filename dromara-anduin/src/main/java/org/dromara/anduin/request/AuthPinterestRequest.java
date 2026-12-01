@@ -41,7 +41,7 @@ public class AuthPinterestRequest extends AuthDefaultRequest {
         String response = doPostAuthorizationCode(authCallback.getCode());
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))
@@ -56,7 +56,7 @@ public class AuthPinterestRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().get(userinfoUrl).getBody();
 
         JsonNode object = toNode(response);
-        this.checkResponse(object);
+        validateResponse(object);
         JsonNode userInfoObject = getDataNode(object);
 
         return AuthUser.builder()
@@ -116,7 +116,8 @@ public class AuthPinterestRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (!containsKey(object, "status") && FAILURE.equals(getStringValue(object, "status"))) {
             throw new AuthException(getStringValue(object, Keys.USERINFO.MESSAGE));
         }

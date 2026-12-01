@@ -5,7 +5,7 @@ import org.dromara.anduin.definition.AuthSource;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.http.HttpConfig;
 import org.dromara.anduin.request.AuthDefaultRequest;
-import org.dromara.anduin.utils.AuthChecker;
+import org.dromara.anduin.utils.AuthValidator;
 
 import java.util.List;
 
@@ -172,7 +172,7 @@ public class AuthConfig {
     private String authServerId;
     /**
      * 忽略校验 {@code redirectUri} 参数，默认不开启。当 {@code ignoreCheckRedirectUri} 为 {@code true} 时，
-     * {@link AuthChecker#checkConfig(AuthConfig, AuthSource)} 将不会校验 {@code redirectUri} 的合法性。
+     * {@link AuthValidator#validateConfig(AuthConfig, AuthSource)} 将不会校验 {@code redirectUri} 的合法性。
      *
      * @since 1.16.1
      */

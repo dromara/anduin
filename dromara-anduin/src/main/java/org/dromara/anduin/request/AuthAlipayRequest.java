@@ -20,7 +20,7 @@ import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.UrlBuilder;
-import org.dromara.anduin.utils.AuthChecker;
+import org.dromara.anduin.utils.AuthValidator;
 import org.dromara.anduin.utils.GlobalAuthUtils;
 import org.dromara.anduin.utils.JsonUtils;
 
@@ -127,7 +127,7 @@ public class AuthAlipayRequest extends AbstractAuthAlipayRequest {
     }
 
     protected void check(AuthConfig config) {
-        AuthChecker.checkConfig(config, AuthDefaultSource.ALIPAY);
+        AuthValidator.validateConfig(config, AuthDefaultSource.ALIPAY);
 
         if (!StringUtils.isNotEmpty(alipayPublicKey)) {
             throw new AuthException(AuthResponseStatus.PARAMETER_INCOMPLETE, AuthDefaultSource.ALIPAY);
@@ -141,7 +141,7 @@ public class AuthAlipayRequest extends AbstractAuthAlipayRequest {
     }
 
     @Override
-    protected void checkCode(AuthCallback authCallback) {
+    protected void validateCode(AuthCallback authCallback) {
         if (StringUtils.isEmpty(authCallback.getAuthCode())) {
             throw new AuthException(AuthResponseStatus.ILLEGAL_CODE, source);
         }

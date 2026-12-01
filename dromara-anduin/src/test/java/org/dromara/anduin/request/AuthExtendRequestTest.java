@@ -2,6 +2,7 @@ package org.dromara.anduin.request;
 
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.constant.Keys;
+import org.dromara.anduin.definition.AuthRequest;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;

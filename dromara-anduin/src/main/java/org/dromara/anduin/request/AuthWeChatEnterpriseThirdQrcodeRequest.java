@@ -48,7 +48,7 @@ public class AuthWeChatEnterpriseThirdQrcodeRequest extends AbstractAuthWeChatEn
     public AuthToken getAccessToken(AuthCallback authCallback) {
         String response = doGetAuthorizationCode(accessTokenUrl());
 
-        JsonNode object = this.checkResponse(response);
+        JsonNode object = validateResponse(response);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(object, "provider_access_token"))
@@ -77,7 +77,7 @@ public class AuthWeChatEnterpriseThirdQrcodeRequest extends AbstractAuthWeChatEn
 
     @Override
     public AuthUser getUserInfo(AuthToken authToken) {
-        JsonNode response = this.checkResponse(doGetUserInfo(authToken));
+        JsonNode response = validateResponse(doGetUserInfo(authToken));
         return AuthUser.builder()
                 .rawUserInfo(response)
                 .build();
@@ -98,7 +98,7 @@ public class AuthWeChatEnterpriseThirdQrcodeRequest extends AbstractAuthWeChatEn
                 build();
     }
 
-    private JsonNode checkResponse(String response) {
+    private JsonNode validateResponse(String response) {
         JsonNode object = toNode(response);
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERRCODE) && getIntValue(object, Keys.RESPONSE_FIELDS.ERRCODE) != 0) {
             throw new AuthException(getStringValue(object, Keys.RESPONSE_FIELDS.ERRMSG), source);

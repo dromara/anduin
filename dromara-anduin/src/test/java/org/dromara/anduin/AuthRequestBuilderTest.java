@@ -2,6 +2,7 @@ package org.dromara.anduin;
 
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.config.AuthExtendSource;
+import org.dromara.anduin.definition.AuthRequest;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.request.*;
 import org.dromara.anduin.utils.AuthStateUtils;

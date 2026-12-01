@@ -43,8 +43,8 @@ public class AuthWeChatEnterpriseQrcodeV2Request extends AbstractAuthWeChatEnter
     }
 
     @Override
-    protected void checkConfig(AuthConfig config) {
-        super.checkConfig(config);
+    protected void validateConfig(AuthConfig config) {
+        super.validateConfig(config);
         if ("CorpApp".equals(config.getLoginType()) && StringUtils.isEmpty(config.getAgentId())) {
             throw new AuthException(AuthResponseStatus.ILLEGAL_WECHAT_AGENT_ID, source);
         }

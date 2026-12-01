@@ -33,7 +33,7 @@ public class AuthCsdnRequest extends AuthDefaultRequest {
         String response = doPostAuthorizationCode(authCallback.getCode());
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))
@@ -45,7 +45,7 @@ public class AuthCsdnRequest extends AuthDefaultRequest {
         String response = doGetUserInfo(authToken);
 
         JsonNode userInfoObject = toNode(response);
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         return AuthUser.builder()
                 .rawUserInfo(userInfoObject)
@@ -64,7 +64,8 @@ public class AuthCsdnRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERROR_CODE)) {
             throw new AuthException(getStringValue(object, Keys.RESPONSE_FIELDS.ERROR));
         }

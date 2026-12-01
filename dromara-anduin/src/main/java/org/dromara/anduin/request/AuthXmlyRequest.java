@@ -48,7 +48,7 @@ public class AuthXmlyRequest extends AuthDefaultRequest {
         String response = doPostAuthorizationCode(authCallback.getCode());
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))
@@ -98,7 +98,7 @@ public class AuthXmlyRequest extends AuthDefaultRequest {
         String rawUserInfo = UnifiedHttpClient.getAdapter().get(source.userInfo(), params, false).getBody();
 
         JsonNode userInfoObject = toNode(rawUserInfo);
-        checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         return AuthUser.builder()
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
@@ -128,7 +128,8 @@ public class AuthXmlyRequest extends AuthDefaultRequest {
      *
      * @param jsonNode 接口返回的结果
      */
-    private void checkResponse(JsonNode jsonNode) {
+    @Override
+    protected void validateResponse(JsonNode jsonNode) {
         if (containsKey(jsonNode, Keys.RESPONSE_FIELDS.ERRCODE)) {
             throw new AuthException(getIntValue(jsonNode, Keys.RESPONSE_FIELDS.ERR_NO), getStringValue(jsonNode, Keys.RESPONSE_FIELDS.ERR_DESC));
         }

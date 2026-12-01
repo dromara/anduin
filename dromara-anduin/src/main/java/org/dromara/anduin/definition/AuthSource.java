@@ -5,7 +5,6 @@ import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.request.AuthDefaultRequest;
-import org.dromara.anduin.request.AuthRequest;
 
 /**
  * OAuth平台的API地址的统一接口，提供以下方法：

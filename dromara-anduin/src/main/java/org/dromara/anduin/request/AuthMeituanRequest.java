@@ -35,7 +35,7 @@ public class AuthMeituanRequest extends AuthDefaultRequest {
         String response = doPostAuthorizationCode(authCallback.getCode());
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return generateToken(accessTokenObject);
     }
@@ -45,7 +45,7 @@ public class AuthMeituanRequest extends AuthDefaultRequest {
         String response = doPostUserInfo(authToken);
 
         JsonNode userInfoObject = toNode(response);
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         return AuthUser.builder()
                 .rawUserInfo(userInfoObject)
@@ -64,7 +64,7 @@ public class AuthMeituanRequest extends AuthDefaultRequest {
         String response = doPostRefreshToken(authToken.getRefreshToken());
 
         JsonNode refreshTokenObject = toNode(response);
-        this.checkResponse(refreshTokenObject);
+        validateResponse(refreshTokenObject);
 
         return AuthResponse.<AuthToken>builder()
                 .code(AuthResponseStatus.SUCCESS.getCode())
@@ -80,8 +80,8 @@ public class AuthMeituanRequest extends AuthDefaultRequest {
                 .build();
     }
 
-
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERROR_CODE)) {
             throw new AuthException(getStringValue(object, "erroe_msg"));
         }

@@ -53,7 +53,7 @@ public class AuthBaiduRequest extends AuthDefaultRequest {
         String userInfo = doGetUserInfo(authToken);
 
         JsonNode userInfoObject = toNode(userInfo);
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         return AuthUser.builder()
                 .rawUserInfo(userInfoObject)
@@ -78,7 +78,7 @@ public class AuthBaiduRequest extends AuthDefaultRequest {
         String response = doGetRevoke(authToken);
 
         JsonNode object = toNode(response);
-        this.checkResponse(object);
+        validateResponse(object);
         // 返回1表示取消授权成功，否则失败
         AuthResponseStatus status = getIntValue(object, Keys.RESPONSE_FIELDS.RESULT) == 1 ? AuthResponseStatus.SUCCESS : AuthResponseStatus.FAILURE;
         return AuthResponse.builder().code(status.getCode()).msg(status.getMsg()).build();
@@ -121,7 +121,8 @@ public class AuthBaiduRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERROR) || containsKey(object, Keys.RESPONSE_FIELDS.ERROR_CODE)) {
             String msg = containsKey(object, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION) ? getStringValue(object, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION) : getStringValue(object, "error_msg");
             throw new AuthException(msg);
@@ -131,7 +132,7 @@ public class AuthBaiduRequest extends AuthDefaultRequest {
     private AuthToken getAuthToken(String response) {
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))

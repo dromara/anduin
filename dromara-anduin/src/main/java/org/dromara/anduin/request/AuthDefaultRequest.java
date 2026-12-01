@@ -4,6 +4,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.dromara.anduin.cache.AuthDefaultStateCache;
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.constant.Keys;
+import org.dromara.anduin.definition.AbstractAuthRequest;
 import org.dromara.anduin.definition.AuthSource;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
@@ -16,13 +17,10 @@ import org.dromara.anduin.http.HttpHeader;
 import org.dromara.anduin.http.HttpUrlEncoding;
 import org.dromara.anduin.http.UnifiedHttpClient;
 import org.dromara.anduin.http.UrlBuilder;
-import org.dromara.anduin.utils.AuthChecker;
-import org.dromara.anduin.utils.JsonNodeUtils;
-import org.dromara.anduin.utils.JsonUtils;
+import org.dromara.anduin.utils.AuthValidator;
 import org.dromara.anduin.utils.UuidUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import tools.jackson.databind.JsonNode;
 
 import java.util.HashMap;
 import java.util.List;
@@ -35,7 +33,7 @@ import java.util.Map;
  * @author yangkai.shen (https://xkcoding.com)
  * @since 1.0.0
  */
-public abstract class AuthDefaultRequest implements AuthRequest {
+public abstract class AuthDefaultRequest extends AbstractAuthRequest {
 
     private static final Logger log = LoggerFactory.getLogger(AuthDefaultRequest.class);
 
@@ -51,121 +49,19 @@ public abstract class AuthDefaultRequest implements AuthRequest {
         this.config = config;
         this.source = source;
         this.authStateCache = authStateCache;
-        if (!AuthChecker.isSupportedAuth(config, source)) {
+        if (!AuthValidator.isSupportedAuth(config, source)) {
             throw new AuthException(AuthResponseStatus.PARAMETER_INCOMPLETE, source);
         }
         // 校验配置合法性
-        this.checkConfig(config);
+        this.validateConfig(config);
     }
 
-    /**
-     * 将 JSON 字符串转换为 {@link JsonNode}
-     *
-     * @param json JSON 字符串
-     * @return JSON 节点 {@link JsonNode}
-     */
-    protected JsonNode toNode(String json) {
-        return JsonUtils.toNode(json);
+    protected void validateConfig(AuthConfig config) {
+        AuthValidator.validateConfig(config, source);
     }
 
-    /**
-     * 获取 {@link JsonNode} 中指定的对象类型数据节点
-     *
-     * @param jsonNode Node {@link JsonNode}
-     * @param key      数据节点对应的 Key 值
-     * @return 数据节点 {@link JsonNode}
-     */
-    protected JsonNode getObjectNode(JsonNode jsonNode, String key) {
-        return JsonNodeUtils.findObjectNode(jsonNode, key);
-    }
-
-    /**
-     * 获取 {@link JsonNode} 中指定的数组类型数据节点
-     *
-     * @param jsonNode Node {@link JsonNode}
-     * @param key      数据节点对应的 Key 值
-     * @return 数据节点 {@link JsonNode}
-     */
-    protected JsonNode getArrayNode(JsonNode jsonNode, String key) {
-        return JsonNodeUtils.findArrayNode(jsonNode, key);
-    }
-
-    /**
-     * 获取 {@link JsonNode} 中 data 属性对应的数据节点
-     *
-     * @param jsonNode Node {@link JsonNode}
-     * @return 数据节点 {@link JsonNode}
-     */
-    protected JsonNode getDataNode(JsonNode jsonNode) {
-        return getObjectNode(jsonNode, Keys.RESPONSE_FIELDS.DATA);
-    }
-
-    /**
-     * 获取 {@link JsonNode} 中指定的 String 类型值
-     *
-     * @param jsonNode Node {@link JsonNode}
-     * @param key      数据节点对应的 Key 值
-     * @return 字符串值
-     */
-    protected String getStringValue(JsonNode jsonNode, String key) {
-        return JsonNodeUtils.findStringValue(jsonNode, key);
-    }
-
-    /**
-     * 获取 {@link JsonNode} 中指定的 Boolean 类型值
-     *
-     * @param jsonNode Node {@link JsonNode}
-     * @param key      数据节点对应的 Key 值
-     * @return 布尔值
-     */
-    protected boolean getBooleanValue(JsonNode jsonNode, String key) {
-        return JsonNodeUtils.findBooleanValue(jsonNode, key);
-    }
-
-    /**
-     * 获取 {@link JsonNode} 中指定的 Boolean 类型值
-     *
-     * @param jsonNode Node {@link JsonNode}
-     * @param key      数据节点对应的 Key 值
-     * @return 整型值
-     */
-    protected int getIntValue(JsonNode jsonNode, String key) {
-        return JsonNodeUtils.findIntValue(jsonNode, key);
-    }
-
-    /**
-     * 获取 {@link JsonNode} 中指定的 Long 类型值
-     *
-     * @param jsonNode Node {@link JsonNode}
-     * @param key      数据节点对应的 Key 值
-     * @return 值
-     */
-    protected long getLongValue(JsonNode jsonNode, String key) {
-        return JsonNodeUtils.findLongValue(jsonNode, key);
-    }
-
-    /**
-     * 检测 {@link JsonNode} 中是否包含指定 Key
-     *
-     * @param jsonNode Node {@link JsonNode}
-     * @param key      数据节点对应的 Key 值
-     * @return {@code true} 包含，{@code false} 未包含
-     */
-    protected boolean containsKey(JsonNode jsonNode, String key) {
-        return JsonNodeUtils.containsKey(jsonNode, key);
-    }
-
-    /**
-     * 验证响应是否正确。验证数据中是否包含 error 属性，如果包含，则从中读取 error_description 的值，并抛出异常
-     * <p>
-     * 将包含 error 属性和 error_description 属性的错误响应，认为是标准的错误响应
-     *
-     * @param jsonNode 响应数据节点 {@link JsonNode}
-     */
-    protected void validateResponse(JsonNode jsonNode) {
-        if (containsKey(jsonNode, Keys.RESPONSE_FIELDS.ERROR)) {
-            throw new AuthException(getStringValue(jsonNode, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
-        }
+    protected void validateCode(AuthCallback authCallback) {
+        AuthValidator.validateCode(source, authCallback);
     }
 
     /**
@@ -184,6 +80,7 @@ public abstract class AuthDefaultRequest implements AuthRequest {
         return params;
     }
 
+
     /**
      * 统一的登录入口。当通过{@link AuthDefaultRequest#authorize(String)}授权成功后，会跳转到调用方的相关回调方法中
      * 方法的入参可以使用{@code AuthCallback}，{@code AuthCallback}类中封装好了OAuth2授权回调所需要的参数
@@ -194,9 +91,9 @@ public abstract class AuthDefaultRequest implements AuthRequest {
     @Override
     public AuthResponse<AuthUser> login(AuthCallback authCallback) {
         try {
-            checkCode(authCallback);
+            validateCode(authCallback);
             if (!config.isIgnoreCheckState()) {
-                AuthChecker.checkState(authCallback.getState(), source, authStateCache);
+                AuthValidator.validateState(authCallback.getState(), source, authStateCache);
             }
 
             AuthToken authToken = this.getAccessToken(authCallback);
@@ -206,10 +103,6 @@ public abstract class AuthDefaultRequest implements AuthRequest {
             log.error("Failed to login with oauth authorization.", e);
             return this.responseError(e);
         }
-    }
-
-    protected void checkCode(AuthCallback authCallback) {
-        AuthChecker.checkCode(source, authCallback);
     }
 
 
@@ -443,9 +336,5 @@ public abstract class AuthDefaultRequest implements AuthRequest {
         }
         String scopeStr = String.join(separator, scopes);
         return encode ? HttpUrlEncoding.encode(scopeStr) : scopeStr;
-    }
-
-    protected void checkConfig(AuthConfig config) {
-        AuthChecker.checkConfig(config, source);
     }
 }

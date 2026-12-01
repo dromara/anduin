@@ -48,7 +48,7 @@ public class AuthWeChatOpenRequest extends AuthDefaultRequest {
         String response = doGetUserInfo(authToken);
 
         JsonNode userInfoObject = toNode(response);
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         String location = String.format("%s-%s-%s", getStringValue(userInfoObject, Keys.USERINFO.COUNTRY), getStringValue(userInfoObject, Keys.USERINFO.PROVINCE), getStringValue(userInfoObject, Keys.USERINFO.CITY));
 
@@ -82,7 +82,8 @@ public class AuthWeChatOpenRequest extends AuthDefaultRequest {
      *
      * @param jsonNode 请求响应内容
      */
-    private void checkResponse(JsonNode jsonNode) {
+    @Override
+    protected void validateResponse(JsonNode jsonNode) {
         if (containsKey(jsonNode, Keys.RESPONSE_FIELDS.ERRCODE)) {
             throw new AuthException(getIntValue(jsonNode, Keys.RESPONSE_FIELDS.ERR_NO), getStringValue(jsonNode, Keys.RESPONSE_FIELDS.ERR_DESC));
         }
@@ -98,7 +99,7 @@ public class AuthWeChatOpenRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().get(accessTokenUrl).getBody();
         JsonNode accessTokenObject = toNode(response);
 
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))

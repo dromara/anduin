@@ -52,7 +52,7 @@ public class AuthFigmaRequest extends AuthDefaultRequest {
 
         JsonNode accessTokenObject = toNode(response);
 
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))
@@ -72,7 +72,7 @@ public class AuthFigmaRequest extends AuthDefaultRequest {
 
         JsonNode refreshTokenObject = toNode(response);
 
-        this.checkResponse(refreshTokenObject);
+        validateResponse(refreshTokenObject);
 
         return AuthResponse.<AuthToken>builder()
                 .code(AuthResponseStatus.SUCCESS.getCode())
@@ -102,7 +102,7 @@ public class AuthFigmaRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().get(super.userInfoUrl(authToken), null, header, false).getBody();
         JsonNode userInfoObject = toNode(response);
 
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         return AuthUser.builder()
                 .rawUserInfo(userInfoObject)
@@ -121,7 +121,8 @@ public class AuthFigmaRequest extends AuthDefaultRequest {
      *
      * @param object 接口返回的结果
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERROR)) {
             throw new AuthException(getStringValue(object, Keys.RESPONSE_FIELDS.ERROR) + ":" + getStringValue(object, Keys.USERINFO.MESSAGE));
         }

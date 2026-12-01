@@ -1,6 +1,7 @@
 package org.dromara.anduin.request;
 
 import org.dromara.anduin.config.AuthConfig;
+import org.dromara.anduin.definition.AuthRequest;
 import org.dromara.anduin.utils.AuthStateUtils;
 import org.junit.jupiter.api.Test;
 

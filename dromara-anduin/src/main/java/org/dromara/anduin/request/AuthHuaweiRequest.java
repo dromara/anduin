@@ -79,7 +79,7 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().post(source.userInfo(), params, false).getBody();
 
         JsonNode userInfoObject = toNode(response);
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         AuthUserGender gender = getRealGender(userInfoObject);
 
@@ -117,7 +117,7 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
     private AuthToken getAuthToken(String response) {
         JsonNode object = toNode(response);
 
-        this.checkResponse(object);
+        validateResponse(object);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(object, Keys.OAUTH2.ACCESS_TOKEN))
@@ -174,7 +174,8 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
      *
      * @param object 接口返回的结果
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (containsKey(object, "NSP_STATUS")) {
             throw new AuthException(getStringValue(object, Keys.RESPONSE_FIELDS.ERROR));
         }

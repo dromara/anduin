@@ -42,7 +42,7 @@ public class AuthGithubRequest extends AuthDefaultRequest {
         String response = doPostAuthorizationCode(authCallback.getCode());
         Map<String, String> res = GlobalAuthUtils.parseStringToMap(response);
 
-        this.checkResponse(res.containsKey(Keys.RESPONSE_FIELDS.ERROR), res.get(Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
+        validateResponse(res.containsKey(Keys.RESPONSE_FIELDS.ERROR), res.get(Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
 
         return AuthToken.builder()
                 .accessToken(res.get(Keys.OAUTH2.ACCESS_TOKEN))
@@ -58,7 +58,7 @@ public class AuthGithubRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().get(UrlBuilder.fromBaseUrl(source.userInfo()).build(), null, header, false).getBody();
 
         JsonNode userInfoObject = toNode(response);
-        this.checkResponse(containsKey(userInfoObject, Keys.RESPONSE_FIELDS.ERROR), getStringValue(userInfoObject, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
+        validateResponse(containsKey(userInfoObject, Keys.RESPONSE_FIELDS.ERROR), getStringValue(userInfoObject, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
 
         return AuthUser.builder()
                 .rawUserInfo(userInfoObject)
@@ -77,7 +77,7 @@ public class AuthGithubRequest extends AuthDefaultRequest {
                 .build();
     }
 
-    private void checkResponse(boolean error, String errorDescription) {
+    private void validateResponse(boolean error, String errorDescription) {
         if (error) {
             throw new AuthException(errorDescription);
         }

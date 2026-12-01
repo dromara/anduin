@@ -48,7 +48,7 @@ public class AuthSlackRequest extends AuthDefaultRequest {
         String response = doGetAuthorizationCode(authCallback.getCode(), header);
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         JsonNode userObject = getObjectNode(accessTokenObject, "authed_user");
         return AuthToken.builder()
@@ -68,7 +68,7 @@ public class AuthSlackRequest extends AuthDefaultRequest {
         String userInfo = UnifiedHttpClient.getAdapter()
                 .get(userInfoUrl(authToken), null, header, false).getBody();
         JsonNode object = toNode(userInfo);
-        this.checkResponse(object);
+        validateResponse(object);
         JsonNode user = getObjectNode(object, Keys.USERINFO.USER);
         JsonNode profile = getObjectNode(user, Keys.OAUTH2.SCOPES.PROFILE);
         return AuthUser.builder()
@@ -93,7 +93,7 @@ public class AuthSlackRequest extends AuthDefaultRequest {
                 .get(source.revoke(), null, header, false).getBody();
 
         JsonNode object = toNode(userInfo);
-        this.checkResponse(object);
+        validateResponse(object);
         // 返回1表示取消授权成功，否则失败
         AuthResponseStatus status = getBooleanValue(object, "revoked") ? AuthResponseStatus.SUCCESS : AuthResponseStatus.FAILURE;
         return AuthResponse.builder().code(status.getCode()).msg(status.getMsg()).build();
@@ -104,7 +104,8 @@ public class AuthSlackRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (!getBooleanValue(object, "ok")) {
             String errorMsg = getStringValue(object, Keys.RESPONSE_FIELDS.ERROR);
             if (containsKey(object, "response_metadata")) {

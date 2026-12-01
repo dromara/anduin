@@ -46,7 +46,7 @@ public class AuthDouyinRequest extends AuthDefaultRequest {
     public AuthUser getUserInfo(AuthToken authToken) {
         String response = doGetUserInfo(authToken);
         JsonNode userInfoObject = toNode(response);
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
         JsonNode userInfoDataObject = JsonNodeUtils.findObjectNode(userInfoObject, Keys.RESPONSE_FIELDS.DATA);
         authToken.setUnionId(getStringValue(userInfoDataObject, Keys.USERINFO.UNION_ID));
         return AuthUser.builder()
@@ -76,7 +76,8 @@ public class AuthDouyinRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         String message = getStringValue(object, Keys.USERINFO.MESSAGE);
         JsonNode data = getDataNode(object);
         int errorCode = getIntValue(data, Keys.RESPONSE_FIELDS.ERROR_CODE);
@@ -94,7 +95,7 @@ public class AuthDouyinRequest extends AuthDefaultRequest {
     private AuthToken getToken(String accessTokenUrl) {
         String response = UnifiedHttpClient.getAdapter().post(accessTokenUrl).getBody();
         JsonNode object = toNode(response);
-        this.checkResponse(object);
+        validateResponse(object);
 
         JsonNode accessTokenObject = getDataNode(object);
 

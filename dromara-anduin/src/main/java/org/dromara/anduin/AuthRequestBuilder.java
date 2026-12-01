@@ -2,13 +2,13 @@ package org.dromara.anduin;
 
 import org.apache.commons.lang3.StringUtils;
 import org.dromara.anduin.config.AuthConfig;
+import org.dromara.anduin.definition.AuthRequest;
 import org.dromara.anduin.definition.AuthSource;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.request.AuthDefaultRequest;
-import org.dromara.anduin.request.AuthRequest;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;

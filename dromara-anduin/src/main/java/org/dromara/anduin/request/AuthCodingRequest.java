@@ -35,7 +35,7 @@ public class AuthCodingRequest extends AuthDefaultRequest {
         String response = doGetAuthorizationCode(authCallback.getCode());
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))
@@ -49,7 +49,7 @@ public class AuthCodingRequest extends AuthDefaultRequest {
         String response = doGetUserInfo(authToken);
 
         JsonNode responseObject = toNode(response);
-        this.checkResponse(responseObject);
+        validateResponse(responseObject);
 
         JsonNode userInfoObject = getDataNode(responseObject);
 
@@ -75,7 +75,8 @@ public class AuthCodingRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (getIntValue(object, Keys.OAUTH2.CODE) != 0) {
             throw new AuthException(getStringValue(object, "msg"));
         }

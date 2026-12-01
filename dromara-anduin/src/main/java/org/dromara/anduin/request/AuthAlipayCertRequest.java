@@ -43,7 +43,7 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
     }
 
     @Override
-    protected void checkCode(AuthCallback authCallback) {
+    protected void validateCode(AuthCallback authCallback) {
         if (StringUtils.isEmpty(authCallback.getAuthCode())) {
             throw new AuthException(AuthResponseStatus.ILLEGAL_CODE, source);
         }

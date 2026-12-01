@@ -18,7 +18,7 @@ import java.net.URISyntaxException;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.6.1-beta
  */
-public class AuthChecker {
+public class AuthValidator {
 
     /**
      * 是否支持第三方登录
@@ -75,7 +75,7 @@ public class AuthChecker {
      * @param source source
      * @since 1.6.1-beta
      */
-    public static void checkConfig(AuthConfig config, AuthSource source) {
+    public static void validateConfig(AuthConfig config, AuthSource source) {
         String redirectUri = config.getRedirectUri();
         if (config.isIgnoreCheckRedirectUri()) {
             return;
@@ -97,7 +97,7 @@ public class AuthChecker {
      * @param callback 从第三方授权回调回来时传入的参数集合
      * @since 1.8.0
      */
-    public static void checkCode(AuthSource source, AuthCallback callback) {
+    public static void validateCode(AuthSource source, AuthCallback callback) {
         // 推特平台不支持回调 code 和 state
         if (source == AuthDefaultSource.TWITTER) {
             return;
@@ -122,7 +122,7 @@ public class AuthChecker {
      * @param source         {@code source}当前授权平台
      * @param authStateCache {@code authStateCache} state缓存实现
      */
-    public static void checkState(String state, AuthSource source, AuthStateCache authStateCache) {
+    public static void validateState(String state, AuthSource source, AuthStateCache authStateCache) {
         // 推特平台不支持回调 code 和 state
         if (source == AuthDefaultSource.TWITTER) {
             return;

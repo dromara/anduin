@@ -3,13 +3,13 @@ package org.dromara.anduin;
 import org.apache.commons.lang3.StringUtils;
 import org.dromara.anduin.cache.AuthDefaultStateCache;
 import org.dromara.anduin.config.AuthConfig;
+import org.dromara.anduin.definition.AuthRequest;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthUser;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.exception.AuthException;
-import org.dromara.anduin.request.AuthRequest;
 
 import java.util.HashMap;
 import java.util.Locale;

@@ -73,7 +73,7 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().post(url, params, header, false).getBody();
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
         String appAccessToken = getStringValue(accessTokenObject, APP_ACCESS_TOKEN);
         // 缓存 app access token
         this.authStateCache.set(cacheKey, appAccessToken);
@@ -98,7 +98,7 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(accessToken)), false).getBody();
 
         JsonNode responseObject = toNode(response);
-        this.checkResponse(responseObject);
+        validateResponse(responseObject);
 
         JsonNode userInfoObject = getDataNode(responseObject);
 
@@ -134,7 +134,7 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
                 .add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON)).getBody();
 
         JsonNode responseObject = toNode(response);
-        this.checkResponse(responseObject);
+        validateResponse(responseObject);
 
         JsonNode accessTokenObject = getDataNode(responseObject);
 
@@ -162,7 +162,8 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
      *
      * @param jsonObject 响应内容
      */
-    private void checkResponse(JsonNode jsonObject) {
+    @Override
+    protected void validateResponse(JsonNode jsonObject) {
         if (getIntValue(jsonObject, Keys.OAUTH2.CODE) != 0) {
             throw new AuthException(getStringValue(jsonObject, Keys.USERINFO.MESSAGE));
         }

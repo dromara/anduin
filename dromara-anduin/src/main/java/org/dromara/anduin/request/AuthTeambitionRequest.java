@@ -46,7 +46,7 @@ public class AuthTeambitionRequest extends AuthDefaultRequest {
         String response = doPostAuthorizationCode(authCallback.getCode());
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return generateToken(accessTokenObject);
     }
@@ -61,7 +61,7 @@ public class AuthTeambitionRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().get(source.userInfo(), null, header, false).getBody();
 
         JsonNode userInfoObject = toNode(response);
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         authToken.setUid(getStringValue(userInfoObject, "_id"));
 
@@ -92,7 +92,7 @@ public class AuthTeambitionRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().post(source.refresh(), params, false).getBody();
 
         JsonNode refreshTokenObject = toNode(response);
-        this.checkResponse(refreshTokenObject);
+        validateResponse(refreshTokenObject);
 
         return AuthResponse.<AuthToken>builder()
                 .code(AuthResponseStatus.SUCCESS.getCode())
@@ -122,7 +122,8 @@ public class AuthTeambitionRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if ((containsKey(object, Keys.USERINFO.MESSAGE) && containsKey(object, Keys.USERINFO.NAME))) {
             throw new AuthException(getStringValue(object, Keys.USERINFO.NAME) + ", " + getStringValue(object, Keys.USERINFO.MESSAGE));
         }

@@ -34,7 +34,7 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
         String response = doGetAuthorizationCode(authCallback.getCode());
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))
@@ -49,7 +49,7 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
 
         JsonNode userProfile = toNode(userResponse);
 
-        this.checkResponse(userProfile);
+        validateResponse(userProfile);
 
         JsonNode userInfoObject = getDataNode(userProfile);
 
@@ -123,7 +123,8 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERROR_CODE)) {
             throw new AuthException(AuthToutiaoErrorCode.getErrorCode(getIntValue(object, Keys.RESPONSE_FIELDS.ERROR_CODE)).getDescription());
         }

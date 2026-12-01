@@ -25,8 +25,8 @@ public class AuthMicrosoftRequest extends AbstractAuthMicrosoftRequest {
     }
 
     @Override
-    protected void checkConfig(AuthConfig config) {
-        super.checkConfig(config);
+    protected void validateConfig(AuthConfig config) {
+        super.validateConfig(config);
         // 微软的回调地址必须为https的链接或者localhost,不允许使用http
         if (AuthDefaultSource.MICROSOFT == source && !GlobalAuthUtils.isHttpsProtocolOrLocalHost(config.getRedirectUri())) {
             // Microsoft's redirect uri must use the HTTPS or localhost

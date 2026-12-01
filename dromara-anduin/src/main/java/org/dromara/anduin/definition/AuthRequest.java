@@ -1,4 +1,4 @@
-package org.dromara.anduin.request;
+package org.dromara.anduin.definition;
 
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
@@ -6,6 +6,7 @@ import org.dromara.anduin.domain.AuthToken;
 import org.dromara.anduin.domain.AuthUser;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.exception.AuthException;
+import org.dromara.anduin.request.AuthDefaultRequest;
 
 /**
  * JustAuth {@code Request}公共接口，所有平台的{@code Request}都需要实现该接口

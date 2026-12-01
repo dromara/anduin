@@ -6,6 +6,7 @@ import com.sun.net.httpserver.HttpServer;
 import org.dromara.anduin.AuthRequestBuilder;
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.constant.MediaType;
+import org.dromara.anduin.definition.AuthRequest;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
 import org.dromara.anduin.domain.AuthUser;

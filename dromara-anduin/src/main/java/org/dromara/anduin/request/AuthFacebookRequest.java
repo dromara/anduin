@@ -37,7 +37,7 @@ public class AuthFacebookRequest extends AuthDefaultRequest {
         String response = doPostAuthorizationCode(authCallback.getCode());
 
         JsonNode accessTokenObject = toNode(response);
-        this.checkResponse(accessTokenObject);
+        validateResponse(accessTokenObject);
 
         return AuthToken.builder()
                 .accessToken(getStringValue(accessTokenObject, Keys.OAUTH2.ACCESS_TOKEN))
@@ -51,7 +51,7 @@ public class AuthFacebookRequest extends AuthDefaultRequest {
         String response = doGetUserInfo(authToken);
 
         JsonNode userInfoObject = toNode(response);
-        this.checkResponse(userInfoObject);
+        validateResponse(userInfoObject);
 
         return AuthUser.builder()
                 .rawUserInfo(userInfoObject)
@@ -95,8 +95,8 @@ public class AuthFacebookRequest extends AuthDefaultRequest {
     }
 
     @Override
-    protected void checkConfig(AuthConfig config) {
-        super.checkConfig(config);
+    protected void validateConfig(AuthConfig config) {
+        super.validateConfig(config);
         // facebook的回调地址必须为https的链接
         if (AuthDefaultSource.FACEBOOK == source && !GlobalAuthUtils.isHttpsProtocol(config.getRedirectUri())) {
             // Facebook's redirect uri must use the HTTPS protocol
@@ -109,7 +109,8 @@ public class AuthFacebookRequest extends AuthDefaultRequest {
      *
      * @param object 请求响应内容
      */
-    private void checkResponse(JsonNode object) {
+    @Override
+    protected void validateResponse(JsonNode object) {
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERROR)) {
             JsonNode errorObject = getObjectNode(object, Keys.RESPONSE_FIELDS.ERROR);
             throw new AuthException(getStringValue(errorObject, Keys.USERINFO.MESSAGE));
