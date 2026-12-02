@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.scope.AuthDingTalkScope;
 import org.dromara.anduin.exception.AuthException;
@@ -67,7 +67,7 @@ public class AuthDingTalkV2Request extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         HttpHeader header = new HttpHeader();
         header.add("x-acs-dingtalk-access-token", authToken.getAccessToken());
 
@@ -78,7 +78,7 @@ public class AuthDingTalkV2Request extends AuthDefaultRequest {
         authToken.setOpenId(getStringValue(userInfoObject, "openId"));
         authToken.setUnionId(getStringValue(userInfoObject, "unionId"));
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, "unionId"))
                 .username(getStringValue(userInfoObject, "nick"))

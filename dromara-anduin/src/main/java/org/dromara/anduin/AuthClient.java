@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthRequest;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.exception.AuthException;
 
@@ -128,7 +128,7 @@ public final class AuthClient {
      * @return 底层登录响应，调用方须检查是否登录成功
      * @throws AuthException 回调为 null、平台配置或请求构建失败；底层直接抛出的异常原样传播
      */
-    public AuthResponse<AuthUser> login(String source, AuthCallback callback) {
+    public AuthResponse<AuthUserDetails> login(String source, AuthCallback callback) {
         if (callback == null) {
             throw new AuthException("Authorization callback must not be null");
         }
@@ -146,7 +146,7 @@ public final class AuthClient {
      * @return 底层登录响应
      * @throws AuthException 平台配置或请求构建失败；底层直接抛出的异常原样传播
      */
-    public AuthResponse<AuthUser> login(String source, String code, String state) {
+    public AuthResponse<AuthUserDetails> login(String source, String code, String state) {
         return login(source, AuthCallback.builder().code(code).state(state).build());
     }
 

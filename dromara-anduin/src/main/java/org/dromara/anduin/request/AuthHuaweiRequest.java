@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthHuaweiScope;
@@ -67,7 +67,7 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
      * @see AuthDefaultRequest#getAccessToken(AuthCallback)
      */
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         Map<String, String> params = new HashMap<>(7);
         params.put("nsp_ts", System.currentTimeMillis() + "");
         params.put(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken());
@@ -83,7 +83,7 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
 
         AuthUserGender gender = getRealGender(userInfoObject);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, "userID"))
                 .username(getStringValue(userInfoObject, "userName"))

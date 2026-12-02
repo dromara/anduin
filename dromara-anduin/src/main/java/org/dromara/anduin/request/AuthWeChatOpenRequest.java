@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -42,7 +42,7 @@ public class AuthWeChatOpenRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String openId = authToken.getOpenId();
 
         String response = doGetUserInfo(authToken);
@@ -56,7 +56,7 @@ public class AuthWeChatOpenRequest extends AuthDefaultRequest {
             authToken.setUnionId(getStringValue(userInfoObject, Keys.USERINFO.UNIONID));
         }
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .username(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
                 .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))

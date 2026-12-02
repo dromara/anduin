@@ -7,7 +7,7 @@ import org.dromara.anduin.constant.MediaType;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthStackoverflowScope;
 import org.dromara.anduin.http.HttpHeader;
@@ -58,7 +58,7 @@ public class AuthStackOverflowRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String userInfoUrl = UrlBuilder.fromBaseUrl(this.source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam("site", "stackoverflow")
@@ -71,7 +71,7 @@ public class AuthStackOverflowRequest extends AuthDefaultRequest {
         JsonNode items = getArrayNode(object, "items");
         JsonNode userInfoObject = items.asArray().get(0);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.USER_ID))
                 .avatar(getStringValue(userInfoObject, "profile_image"))

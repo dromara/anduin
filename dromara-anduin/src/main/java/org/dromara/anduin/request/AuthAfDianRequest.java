@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.http.UrlBuilder;
@@ -39,8 +39,8 @@ public class AuthAfDianRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
-        return AuthUser.builder()
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
+        return AuthUserDetails.builder()
                 .uuid(authToken.getUserId())
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)

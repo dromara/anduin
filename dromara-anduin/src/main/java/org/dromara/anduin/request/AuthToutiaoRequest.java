@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthToutiaoErrorCode;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -44,7 +44,7 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String userResponse = doGetUserInfo(authToken);
 
         JsonNode userProfile = toNode(userResponse);
@@ -56,7 +56,7 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
         boolean isAnonymousUser = getIntValue(userInfoObject, "uid_type") == 14;
         String anonymousUserName = "匿名用户";
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.UID))
                 .username(isAnonymousUser ? anonymousUserName : getStringValue(userInfoObject, Keys.USERINFO.SCREENNAME))

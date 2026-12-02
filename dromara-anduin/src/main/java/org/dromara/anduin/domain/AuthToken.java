@@ -74,31 +74,6 @@ public class AuthToken implements Serializable {
     public AuthToken() {
     }
 
-    public AuthToken(String accessToken, int expireIn, String refreshToken, int refreshTokenExpireIn, String uid, String openId, String accessCode, String unionId, String scope, String tokenType, String idToken, String macAlgorithm, String macKey, String code, boolean snapshotUser, String oauthToken, String oauthTokenSecret, String userId, String screenName, Boolean oauthCallbackConfirmed, String username, String corpId) {
-        this.accessToken = accessToken;
-        this.expireIn = expireIn;
-        this.refreshToken = refreshToken;
-        this.refreshTokenExpireIn = refreshTokenExpireIn;
-        this.uid = uid;
-        this.openId = openId;
-        this.accessCode = accessCode;
-        this.unionId = unionId;
-        this.scope = scope;
-        this.tokenType = tokenType;
-        this.idToken = idToken;
-        this.macAlgorithm = macAlgorithm;
-        this.macKey = macKey;
-        this.code = code;
-        this.snapshotUser = snapshotUser;
-        this.oauthToken = oauthToken;
-        this.oauthTokenSecret = oauthTokenSecret;
-        this.userId = userId;
-        this.screenName = screenName;
-        this.oauthCallbackConfirmed = oauthCallbackConfirmed;
-        this.username = username;
-        this.corpId = corpId;
-    }
-
     public String getAccessToken() {
         return accessToken;
     }
@@ -219,19 +194,19 @@ public class AuthToken implements Serializable {
         this.snapshotUser = snapshotUser;
     }
 
-    public String getOauthToken() {
+    public String getOAuthToken() {
         return oauthToken;
     }
 
-    public void setOauthToken(String oauthToken) {
+    public void setOAuthToken(String oauthToken) {
         this.oauthToken = oauthToken;
     }
 
-    public String getOauthTokenSecret() {
+    public String getOAuthTokenSecret() {
         return oauthTokenSecret;
     }
 
-    public void setOauthTokenSecret(String oauthTokenSecret) {
+    public void setOAuthTokenSecret(String oauthTokenSecret) {
         this.oauthTokenSecret = oauthTokenSecret;
     }
 
@@ -417,30 +392,30 @@ public class AuthToken implements Serializable {
         }
 
         public AuthToken build() {
-            AuthToken authToken = new AuthToken();
-            authToken.setAccessToken(this.accessToken);
-            authToken.setExpireIn(this.expireIn);
-            authToken.setRefreshToken(this.refreshToken);
-            authToken.setRefreshTokenExpireIn(this.refreshTokenExpireIn);
-            authToken.setUid(this.uid);
-            authToken.setOpenId(this.openId);
-            authToken.setAccessCode(this.accessCode);
-            authToken.setUnionId(this.unionId);
-            authToken.setScope(this.scope);
-            authToken.setTokenType(this.tokenType);
-            authToken.setIdToken(this.idToken);
-            authToken.setMacAlgorithm(this.macAlgorithm);
-            authToken.setMacKey(this.macKey);
-            authToken.setCode(this.code);
-            authToken.setSnapshotUser(this.snapshotUser);
-            authToken.setOauthToken(this.oauthToken);
-            authToken.setOauthTokenSecret(this.oauthTokenSecret);
-            authToken.setUserId(this.userId);
-            authToken.setScreenName(this.screenName);
-            authToken.setOauthCallbackConfirmed(this.oauthCallbackConfirmed);
-            authToken.setUsername(this.username);
-            authToken.setCorpId(this.corpId);
-            return authToken;
+            AuthToken domain = new AuthToken();
+            domain.setAccessToken(this.accessToken);
+            domain.setExpireIn(this.expireIn);
+            domain.setRefreshToken(this.refreshToken);
+            domain.setRefreshTokenExpireIn(this.refreshTokenExpireIn);
+            domain.setUid(this.uid);
+            domain.setOpenId(this.openId);
+            domain.setAccessCode(this.accessCode);
+            domain.setUnionId(this.unionId);
+            domain.setScope(this.scope);
+            domain.setTokenType(this.tokenType);
+            domain.setIdToken(this.idToken);
+            domain.setMacAlgorithm(this.macAlgorithm);
+            domain.setMacKey(this.macKey);
+            domain.setCode(this.code);
+            domain.setSnapshotUser(this.snapshotUser);
+            domain.setOAuthToken(this.oauthToken);
+            domain.setOAuthTokenSecret(this.oauthTokenSecret);
+            domain.setUserId(this.userId);
+            domain.setScreenName(this.screenName);
+            domain.setOauthCallbackConfirmed(this.oauthCallbackConfirmed);
+            domain.setUsername(this.username);
+            domain.setCorpId(this.corpId);
+            return domain;
         }
     }
 }

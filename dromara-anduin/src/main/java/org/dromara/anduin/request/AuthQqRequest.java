@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -50,7 +50,7 @@ public class AuthQqRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String openId = this.getOpenId(authToken);
         String response = doGetUserInfo(authToken);
         JsonNode object = toNode(response);
@@ -63,7 +63,7 @@ public class AuthQqRequest extends AuthDefaultRequest {
         }
 
         String location = String.format("%s-%s", getStringValue(object, Keys.USERINFO.PROVINCE), getStringValue(object, Keys.USERINFO.CITY));
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(object)
                 .username(getStringValue(object, Keys.USERINFO.NICKNAME))
                 .nickname(getStringValue(object, Keys.USERINFO.NICKNAME))

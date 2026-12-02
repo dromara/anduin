@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -43,13 +43,13 @@ public class AuthDouyinRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String response = doGetUserInfo(authToken);
         JsonNode userInfoObject = toNode(response);
         validateResponse(userInfoObject);
         JsonNode userInfoDataObject = JsonNodeUtils.findObjectNode(userInfoObject, Keys.RESPONSE_FIELDS.DATA);
         authToken.setUnionId(getStringValue(userInfoDataObject, Keys.USERINFO.UNION_ID));
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoDataObject)
                 .uuid(getStringValue(userInfoDataObject, Keys.USERINFO.UNION_ID))
                 .username(getStringValue(userInfoDataObject, Keys.USERINFO.NICKNAME))

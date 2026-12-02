@@ -90,20 +90,20 @@ public class GlobalAuthUtilsTest {
                 .clientSecret("0YX3RH2DnPiT77pgzLzFdfpMKX8ENLIWQKYQ7lG5TERuZNgXN5")
                 .build();
         AuthCallback authCallback = AuthCallback.builder()
-                .oauthToken("W_KLmAAAAAAAxq5LAAABbXxJeD0")
-                .oauthVerifier("lYou4gxfA6S5KioUa8VF8HCShzA2nSxp")
+                .twitterOAuthToken("W_KLmAAAAAAAxq5LAAABbXxJeD0")
+                .twitterOAuthVerifier("lYou4gxfA6S5KioUa8VF8HCShzA2nSxp")
                 .build();
         Map<String, String> params = new HashMap<>();
         params.put("oauth_consumer_key", config.getClientId());
         params.put("oauth_nonce", "sTj7Ivg73u052eXstpoS1AWQCynuDEPN");
         params.put("oauth_signature_method", "HMAC-SHA1");
         params.put("oauth_timestamp", "1569751082");
-        params.put("oauth_token", authCallback.getOauthToken());
-        params.put("oauth_verifier", authCallback.getOauthVerifier());
+        params.put("oauth_token", authCallback.getTwitterOAuthToken());
+        params.put("oauth_verifier", authCallback.getTwitterOAuthVerifier());
         params.put("oauth_version", "1.0");
 
         params.put("oauth_signature", GlobalAuthUtils.generateTwitterSignature(params, "POST", TWITTER.accessToken(), config.getClientSecret(), authCallback
-                .getOauthToken()));
+                .getTwitterOAuthToken()));
 
         params.forEach((k, v) -> params.put(k, "\"" + GlobalAuthUtils.urlEncode(v) + "\""));
         String actual = "OAuth " + GlobalAuthUtils.parseMapToString(params, false).replaceAll("&", ", ");
@@ -129,7 +129,7 @@ public class GlobalAuthUtilsTest {
         oauthParams.put("oauth_nonce", "sTj7Ivg73u052eXstpoS1AWQCynuDEPN");
         oauthParams.put("oauth_signature_method", "HMAC-SHA1");
         oauthParams.put("oauth_timestamp", "1569751082");
-        oauthParams.put("oauth_token", authToken.getOauthToken());
+        oauthParams.put("oauth_token", authToken.getOAuthToken());
         oauthParams.put("oauth_version", "1.0");
 
         Map<String, String> queryParams = new HashMap<>();
@@ -139,7 +139,7 @@ public class GlobalAuthUtilsTest {
 
         Map<String, String> params = new HashMap<>(queryParams);
         oauthParams.put("oauth_signature", GlobalAuthUtils.generateTwitterSignature(params, "GET", TWITTER.userInfo(), config.getClientSecret(), authToken
-                .getOauthTokenSecret()));
+                .getOAuthTokenSecret()));
         oauthParams.forEach((k, v) -> oauthParams.put(k, "\"" + GlobalAuthUtils.urlEncode(v) + "\""));
 
         String actual = "OAuth " + GlobalAuthUtils.parseMapToString(oauthParams, false).replaceAll("&", ", ");

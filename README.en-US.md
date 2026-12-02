@@ -139,8 +139,8 @@ ok()){
 
 IllegalStateException(response.getMsg());
         }
-AuthUser authUser = response.getData();
-// Look up the local account binding using authUser.getSource() and authUser.getUuid(),
+AuthUser authUserDetails = response.getData();
+// Look up the local account binding using authUserDetails.getSource() and authUserDetails.getUuid(),
 // validate the local account, then create an application session or issue a token.
 ```
 

@@ -6,7 +6,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthGithubScope;
@@ -52,7 +52,7 @@ public class AuthGithubRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         HttpHeader header = new HttpHeader();
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.token(authToken.getAccessToken()));
         String response = UnifiedHttpClient.getAdapter().get(UrlBuilder.fromBaseUrl(source.userInfo()).build(), null, header, false).getBody();
@@ -60,7 +60,7 @@ public class AuthGithubRequest extends AuthDefaultRequest {
         JsonNode userInfoObject = toNode(response);
         validateResponse(containsKey(userInfoObject, Keys.RESPONSE_FIELDS.ERROR), getStringValue(userInfoObject, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
                 .username(getStringValue(userInfoObject, "login"))

@@ -15,7 +15,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
@@ -44,7 +44,7 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
 
     @Override
     protected void validateCode(AuthCallback authCallback) {
-        if (StringUtils.isEmpty(authCallback.getAuthCode())) {
+        if (StringUtils.isEmpty(authCallback.getAlipayAuthCode())) {
             throw new AuthException(AuthResponseStatus.ILLEGAL_CODE, source);
         }
     }
@@ -53,7 +53,7 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
     public AuthToken getAccessToken(AuthCallback authCallback) {
         AlipaySystemOauthTokenRequest request = new AlipaySystemOauthTokenRequest();
         request.setGrantType(Keys.OAUTH2.GRANT_TYPES.AUTHORIZATION_CODE);
-        request.setCode(authCallback.getAuthCode());
+        request.setCode(authCallback.getAlipayAuthCode());
         AlipaySystemOauthTokenResponse accessTokenResponse;
         try {
             accessTokenResponse = this.alipayClient.certificateExecute(request);
@@ -96,7 +96,7 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String accessToken = authToken.getAccessToken();
         AlipayUserInfoShareRequest request = new AlipayUserInfoShareRequest();
         AlipayUserInfoShareResponse response = null;
@@ -112,7 +112,7 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
         String province = response.getProvince(), city = response.getCity();
         String location = String.format("%s %s", StringUtils.isEmpty(province) ? "" : province, StringUtils.isEmpty(city) ? "" : city);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(toNode(JsonUtils.toJson(response)))
                 .uuid(response.getOpenId())
                 .username(StringUtils.isEmpty(response.getUserName()) ? response.getNickName() : response.getUserName())

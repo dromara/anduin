@@ -6,7 +6,7 @@ import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.request.AuthGithubRequest;
 import org.dromara.anduin.utils.AuthStateUtils;
@@ -100,7 +100,7 @@ class AuthClientTest {
             try {
                 client.authorize("gitea", state);
                 assertTrue(AuthDefaultStateCache.getInstance().containsKey(state));
-                AuthResponse<AuthUser> response = client.login("gitea", "code", state);
+                AuthResponse<AuthUserDetails> response = client.login("gitea", "code", state);
                 assertTrue(response.ok());
                 assertEquals("test", response.getData().getUsername());
                 assertEquals("GITEA", response.getData().getSource());
@@ -140,13 +140,13 @@ class AuthClientTest {
         try (LocalGitea provider = new LocalGitea()) {
             provider.config.setIgnoreCheckState(true);
             AuthClient client = provider.client();
-            AuthCallback callback = AuthCallback.builder().authCode("special-code").build();
+            AuthCallback callback = AuthCallback.builder().alipayAuthCode("special-code").build();
             assertTrue(client.login("gitea", callback).ok());
             assertTrue(provider.tokenForm.contains("code=special-code"));
             provider.tokenResponse = "{\"error\":\"invalid_grant\",\"error_description\":\"authorization code expired\"}";
-            AuthResponse<AuthUser> failure = client.login("gitea", callback);
+            AuthResponse<AuthUserDetails> failure = client.login("gitea", callback);
             assertFalse(failure.ok());
-            assertEquals("authorization code expired", failure.getMsg());
+            assertEquals("authorization code expired", failure.getMessage());
         }
     }
 

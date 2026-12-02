@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -54,7 +54,7 @@ public class AuthWeiboRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String accessToken = authToken.getAccessToken();
         String uid = authToken.getUid();
         String oauthParam = String.format("uid=%s&access_token=%s", uid, accessToken);
@@ -69,7 +69,7 @@ public class AuthWeiboRequest extends AuthDefaultRequest {
         if (containsKey(userInfoObject, Keys.RESPONSE_FIELDS.ERROR)) {
             throw new AuthException(getStringValue(userInfoObject, Keys.RESPONSE_FIELDS.ERROR));
         }
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
                 .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
@@ -114,11 +114,11 @@ public class AuthWeiboRequest extends AuthDefaultRequest {
         if (containsKey(object, Keys.RESPONSE_FIELDS.ERROR)) {
             return AuthResponse.builder()
                     .code(AuthResponseStatus.FAILURE.getCode())
-                    .msg(getStringValue(object, Keys.RESPONSE_FIELDS.ERROR))
+                    .message(getStringValue(object, Keys.RESPONSE_FIELDS.ERROR))
                     .build();
         }
         // 返回 result = true 表示取消授权成功，否则失败
         AuthResponseStatus status = getBooleanValue(object, Keys.RESPONSE_FIELDS.RESULT) ? AuthResponseStatus.SUCCESS : AuthResponseStatus.FAILURE;
-        return AuthResponse.builder().code(status.getCode()).msg(status.getMsg()).build();
+        return AuthResponse.builder().code(status.getCode()).message(status.getMsg()).build();
     }
 }

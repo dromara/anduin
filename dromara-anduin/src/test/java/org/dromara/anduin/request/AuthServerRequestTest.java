@@ -9,7 +9,7 @@ import org.dromara.anduin.constant.MediaType;
 import org.dromara.anduin.definition.AuthRequest;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.AdapterHttpResponse;
 import org.dromara.anduin.http.HttpConfig;
@@ -188,7 +188,7 @@ public class AuthServerRequestTest {
         try {
             AuthTopIamRequest request = new AuthTopIamRequest(config(serverUrl(server)));
             AuthToken token = request.getAccessToken(callback());
-            AuthUser user = request.getUserInfo(token);
+            AuthUserDetails user = request.getUserDetails(token);
             Assertions.assertEquals("user-1", user.getUuid());
             Assertions.assertEquals("aprilwind", user.getUsername());
             Assertions.assertEquals("April Wind", user.getNickname());
@@ -230,8 +230,8 @@ public class AuthServerRequestTest {
         });
         server.start();
         try {
-            AuthUser user = new AuthGiteaRequest(config(serverUrl(server)))
-                    .getUserInfo(AuthToken.builder().accessToken("token").build());
+            AuthUserDetails user = new AuthGiteaRequest(config(serverUrl(server)))
+                    .getUserDetails(AuthToken.builder().accessToken("token").build());
             Assertions.assertEquals("42", user.getUuid());
             Assertions.assertEquals("april", user.getUsername());
             Assertions.assertEquals("April Wind", user.getNickname());
@@ -276,7 +276,7 @@ public class AuthServerRequestTest {
                 AuthMaxKeyRequest request = new AuthMaxKeyRequest(config);
                 AuthToken token = request.getAccessToken(callback());
                 Assertions.assertEquals("proxy-token", token.getAccessToken());
-                AuthUser user = request.getUserInfo(token);
+                AuthUserDetails user = request.getUserDetails(token);
                 Assertions.assertEquals("99", user.getUuid());
                 Assertions.assertEquals("april", user.getUsername());
                 Assertions.assertEquals("April Wind", user.getNickname());

@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -49,13 +49,13 @@ public class AuthBaiduRequest extends AuthDefaultRequest {
      * @return AuthUser
      */
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String userInfo = doGetUserInfo(authToken);
 
         JsonNode userInfoObject = toNode(userInfo);
         validateResponse(userInfoObject);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(containsKey(userInfoObject, Keys.USERINFO.USERID) ? getStringValue(userInfoObject, Keys.USERINFO.USERID) : getStringValue(userInfoObject, Keys.OAUTH2.SCOPES.OPENID))
                 .username(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
@@ -81,7 +81,7 @@ public class AuthBaiduRequest extends AuthDefaultRequest {
         validateResponse(object);
         // 返回1表示取消授权成功，否则失败
         AuthResponseStatus status = getIntValue(object, Keys.RESPONSE_FIELDS.RESULT) == 1 ? AuthResponseStatus.SUCCESS : AuthResponseStatus.FAILURE;
-        return AuthResponse.builder().code(status.getCode()).msg(status.getMsg()).build();
+        return AuthResponse.builder().code(status.getCode()).message(status.getMsg()).build();
     }
 
     @Override

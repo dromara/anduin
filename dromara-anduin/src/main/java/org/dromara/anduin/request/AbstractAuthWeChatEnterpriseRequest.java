@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthSource;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
@@ -51,7 +51,7 @@ public abstract class AbstractAuthWeChatEnterpriseRequest extends AuthDefaultReq
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String response = doGetUserInfo(authToken);
 
         JsonNode responseObject = this.checkResponse(response);
@@ -70,7 +70,7 @@ public abstract class AbstractAuthWeChatEnterpriseRequest extends AuthDefaultReq
 
         JsonNode userInfoObject = getUserDetail(authToken.getAccessToken(), userId, userTicket);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
                 .nickname(getStringValue(userInfoObject, "alias"))

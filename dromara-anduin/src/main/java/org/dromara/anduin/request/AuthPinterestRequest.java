@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthPinterestScope;
 import org.dromara.anduin.exception.AuthException;
@@ -50,7 +50,7 @@ public class AuthPinterestRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String userinfoUrl = userInfoUrl(authToken);
         // TODO: 是否需要 .setFollowRedirects(true)
         String response = UnifiedHttpClient.getAdapter().get(userinfoUrl).getBody();
@@ -59,7 +59,7 @@ public class AuthPinterestRequest extends AuthDefaultRequest {
         validateResponse(object);
         JsonNode userInfoObject = getDataNode(object);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
                 .avatar(getAvatarUrl(userInfoObject))

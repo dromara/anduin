@@ -104,7 +104,7 @@ public class AuthValidator {
         }
         String code = callback.getCode();
         if (StringUtils.isEmpty(code) && source == AuthDefaultSource.HUAWEI) {
-            code = callback.getAuthorizationCode();
+            code = callback.getHuaweiAuthorizationCode();
         }
         if (StringUtils.isEmpty(code)) {
             throw new AuthException(AuthResponseStatus.ILLEGAL_CODE, source);

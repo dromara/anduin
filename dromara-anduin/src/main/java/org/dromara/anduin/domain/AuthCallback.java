@@ -1,5 +1,6 @@
 package org.dromara.anduin.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.Serializable;
@@ -18,42 +19,47 @@ public class AuthCallback implements Serializable {
     private String code;
 
     /**
-     * 访问AuthorizeUrl后回调时带的参数auth_code，该参数目前只使用于支付宝登录
-     */
-    private String authCode;
-
-    /**
      * 访问AuthorizeUrl后回调时带的参数state，用于和请求AuthorizeUrl前的state比较，防止CSRF攻击
      */
     private String state;
+
+    /**
+     * 访问AuthorizeUrl后回调时带的参数auth_code，该参数目前只使用于支付宝登录
+     */
+    @JsonProperty("auth_code")
+    private String alipayAuthCode;
 
     /**
      * 华为授权登录接受code的参数名
      *
      * @since 1.10.0
      */
-    private String authorizationCode;
+    @JsonProperty("authorization_code")
+    private String huaweiAuthorizationCode;
 
     /**
      * Twitter回调后返回的oauth_token
      *
      * @since 1.13.0
      */
-    private String oauthToken;
+    @JsonProperty("oauth_token")
+    private String twitterOAuthToken;
 
     /**
      * Twitter回调后返回的oauth_verifier
      *
      * @since 1.13.0
      */
-    private String oauthVerifier;
+    @JsonProperty("oauth_verifier")
+    private String twitterOAuthVerifier;
 
     /**
      * 苹果仅在用户首次授权应用程序时返回此值。如果您的应用程序已经获得了用户的授权，那么苹果将不会再次返回此值
      *
      * @see <a href="https://developer.apple.com/documentation/sign_in_with_apple/useri">user info</a>
      */
-    private String user;
+    @JsonProperty("user")
+    private String appleUser;
 
     /**
      * 苹果错误信息，仅在用户取消授权时返回此值
@@ -63,19 +69,19 @@ public class AuthCallback implements Serializable {
     private String error;
 
     public String getCode() {
-        return StringUtils.isEmpty(code) ? authCode : code;
+        return StringUtils.isEmpty(code) ? alipayAuthCode : code;
     }
 
     public void setCode(String code) {
         this.code = code;
     }
 
-    public String getAuthCode() {
-        return authCode;
+    public String getAlipayAuthCode() {
+        return alipayAuthCode;
     }
 
-    public void setAuthCode(String authCode) {
-        this.authCode = authCode;
+    public void setAlipayAuthCode(String alipayAuthCode) {
+        this.alipayAuthCode = alipayAuthCode;
     }
 
     public String getState() {
@@ -86,36 +92,36 @@ public class AuthCallback implements Serializable {
         this.state = state;
     }
 
-    public String getAuthorizationCode() {
-        return authorizationCode;
+    public String getHuaweiAuthorizationCode() {
+        return huaweiAuthorizationCode;
     }
 
-    public void setAuthorizationCode(String authorizationCode) {
-        this.authorizationCode = authorizationCode;
+    public void setHuaweiAuthorizationCode(String huaweiAuthorizationCode) {
+        this.huaweiAuthorizationCode = huaweiAuthorizationCode;
     }
 
-    public String getOauthToken() {
-        return oauthToken;
+    public String getTwitterOAuthToken() {
+        return twitterOAuthToken;
     }
 
-    public void setOauthToken(String oauthToken) {
-        this.oauthToken = oauthToken;
+    public void setTwitterOAuthToken(String twitterOAuthToken) {
+        this.twitterOAuthToken = twitterOAuthToken;
     }
 
-    public String getOauthVerifier() {
-        return oauthVerifier;
+    public String getTwitterOAuthVerifier() {
+        return twitterOAuthVerifier;
     }
 
-    public void setOauthVerifier(String oauthVerifier) {
-        this.oauthVerifier = oauthVerifier;
+    public void setTwitterOAuthVerifier(String twitterOAuthVerifier) {
+        this.twitterOAuthVerifier = twitterOAuthVerifier;
     }
 
-    public String getUser() {
-        return user;
+    public String getAppleUser() {
+        return appleUser;
     }
 
-    public void setUser(String user) {
-        this.user = user;
+    public void setAppleUser(String appleUser) {
+        this.appleUser = appleUser;
     }
 
     public String getError() {
@@ -132,12 +138,12 @@ public class AuthCallback implements Serializable {
 
     public static class Builder {
         private String code;
-        private String authCode;
         private String state;
-        private String authorizationCode;
-        private String oauthToken;
-        private String oauthVerifier;
-        private String user;
+        private String alipayAuthCode;
+        private String huaweiAuthorizationCode;
+        private String twitterOAuthToken;
+        private String twitterOAuthVerifier;
+        private String appleUser;
         private String error;
 
         protected Builder() {
@@ -148,33 +154,34 @@ public class AuthCallback implements Serializable {
             return this;
         }
 
-        public Builder authCode(String authCode) {
-            this.authCode = authCode;
-            return this;
-        }
-
         public Builder state(String state) {
             this.state = state;
             return this;
         }
 
-        public Builder authorizationCode(String authorizationCode) {
-            this.authorizationCode = authorizationCode;
+        public Builder alipayAuthCode(String alipayAuthCode) {
+            this.alipayAuthCode = alipayAuthCode;
             return this;
         }
 
-        public Builder oauthToken(String oauthToken) {
-            this.oauthToken = oauthToken;
+
+        public Builder huaweiAuthorizationCode(String huaweiAuthorizationCode) {
+            this.huaweiAuthorizationCode = huaweiAuthorizationCode;
             return this;
         }
 
-        public Builder oauthVerifier(String oauthVerifier) {
-            this.oauthVerifier = oauthVerifier;
+        public Builder twitterOAuthToken(String twitterOAuthToken) {
+            this.twitterOAuthToken = twitterOAuthToken;
             return this;
         }
 
-        public Builder user(String user) {
-            this.user = user;
+        public Builder twitterOAuthVerifier(String twitterOAuthVerifier) {
+            this.twitterOAuthVerifier = twitterOAuthVerifier;
+            return this;
+        }
+
+        public Builder appleUser(String appleUser) {
+            this.appleUser = appleUser;
             return this;
         }
 
@@ -184,16 +191,16 @@ public class AuthCallback implements Serializable {
         }
 
         public AuthCallback build() {
-            AuthCallback authCallback = new AuthCallback();
-            authCallback.setCode(this.code);
-            authCallback.setAuthCode(this.authCode);
-            authCallback.setState(this.state);
-            authCallback.setAuthorizationCode(this.authorizationCode);
-            authCallback.setOauthToken(this.oauthToken);
-            authCallback.setOauthVerifier(this.oauthVerifier);
-            authCallback.setUser(this.user);
-            authCallback.setError(this.error);
-            return authCallback;
+            AuthCallback domain = new AuthCallback();
+            domain.setCode(this.code);
+            domain.setState(this.state);
+            domain.setAlipayAuthCode(this.alipayAuthCode);
+            domain.setHuaweiAuthorizationCode(this.huaweiAuthorizationCode);
+            domain.setTwitterOAuthToken(this.twitterOAuthToken);
+            domain.setTwitterOAuthVerifier(this.twitterOAuthVerifier);
+            domain.setAppleUser(this.appleUser);
+            domain.setError(this.error);
+            return domain;
         }
     }
 }

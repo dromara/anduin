@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -67,7 +67,7 @@ public class AuthMiRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         // 获取用户信息
         String userResponse = doGetUserInfo(authToken);
 
@@ -78,7 +78,7 @@ public class AuthMiRequest extends AuthDefaultRequest {
 
         JsonNode userInfoObject = getDataNode(userProfile);
 
-        AuthUser authUser = AuthUser.builder()
+        AuthUserDetails authUserDetails = AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(authToken.getOpenId())
                 .username(getStringValue(userInfoObject, "miliaoNick"))
@@ -99,12 +99,12 @@ public class AuthMiRequest extends AuthDefaultRequest {
         JsonNode userEmailPhone = toNode(emailResponse);
         if (!Keys.RESPONSE_FIELDS.ERROR.equalsIgnoreCase(getStringValue(userEmailPhone, Keys.RESPONSE_FIELDS.RESULT))) {
             JsonNode emailPhone = getDataNode(userEmailPhone);
-            authUser.setEmail(getStringValue(emailPhone, Keys.USERINFO.EMAIL));
+            authUserDetails.setEmail(getStringValue(emailPhone, Keys.USERINFO.EMAIL));
         } else {
             log.warn("小米开发平台暂时不对外开放用户手机及邮箱信息的获取");
         }
 
-        return authUser;
+        return authUserDetails;
     }
 
     /**

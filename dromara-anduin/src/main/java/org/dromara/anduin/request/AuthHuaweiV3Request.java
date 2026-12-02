@@ -9,7 +9,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthHuaweiV3Scope;
@@ -79,7 +79,7 @@ public class AuthHuaweiV3Request extends AuthDefaultRequest {
      * @see AuthDefaultRequest#getAccessToken(AuthCallback)
      */
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String idToken = authToken.getIdToken();
         if (StringUtils.isEmpty(idToken)) {
             Map<String, String> params = new HashMap<>(7);
@@ -95,7 +95,7 @@ public class AuthHuaweiV3Request extends AuthDefaultRequest {
             JsonNode userInfoObject = toNode(response);
             validateResponse(userInfoObject);
 
-            return AuthUser.builder()
+            return AuthUserDetails.builder()
                     .rawUserInfo(userInfoObject)
                     .uuid(getStringValue(userInfoObject, "unionID"))
                     .username(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
@@ -111,7 +111,7 @@ public class AuthHuaweiV3Request extends AuthDefaultRequest {
 
         JsonNode userInfoObject = toNode(payload);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
                 .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))

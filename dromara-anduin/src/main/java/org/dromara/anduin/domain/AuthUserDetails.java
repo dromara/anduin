@@ -12,7 +12,7 @@ import java.io.Serializable;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-public class AuthUser implements Serializable {
+public class AuthUserDetails implements Serializable {
 
     @Serial
     private static final long serialVersionUID = -2874839945348913098L;
@@ -78,31 +78,14 @@ public class AuthUser implements Serializable {
      */
     private boolean snapshotUser;
 
-    public AuthUser() {
-    }
-
-    public AuthUser(String uuid, String username, String nickname, String avatar, String blog, String company, String location, String email, String remark, AuthUserGender gender, String source, AuthToken token, JsonNode rawUserInfo, boolean snapshotUser) {
-        this.uuid = uuid;
-        this.username = username;
-        this.nickname = nickname;
-        this.avatar = avatar;
-        this.blog = blog;
-        this.company = company;
-        this.location = location;
-        this.email = email;
-        this.remark = remark;
-        this.gender = gender;
-        this.source = source;
-        this.token = token;
-        this.rawUserInfo = rawUserInfo;
-        this.snapshotUser = snapshotUser;
+    public AuthUserDetails() {
     }
 
     public String getUuid() {
         return uuid;
     }
 
-    public void setUuid(String uuid) {
+    private void setUuid(String uuid) {
         this.uuid = uuid;
     }
 
@@ -110,7 +93,7 @@ public class AuthUser implements Serializable {
         return username;
     }
 
-    public void setUsername(String username) {
+    private void setUsername(String username) {
         this.username = username;
     }
 
@@ -118,7 +101,7 @@ public class AuthUser implements Serializable {
         return nickname;
     }
 
-    public void setNickname(String nickname) {
+    private void setNickname(String nickname) {
         this.nickname = nickname;
     }
 
@@ -126,7 +109,7 @@ public class AuthUser implements Serializable {
         return avatar;
     }
 
-    public void setAvatar(String avatar) {
+    private void setAvatar(String avatar) {
         this.avatar = avatar;
     }
 
@@ -134,7 +117,7 @@ public class AuthUser implements Serializable {
         return blog;
     }
 
-    public void setBlog(String blog) {
+    private void setBlog(String blog) {
         this.blog = blog;
     }
 
@@ -142,7 +125,7 @@ public class AuthUser implements Serializable {
         return company;
     }
 
-    public void setCompany(String company) {
+    private void setCompany(String company) {
         this.company = company;
     }
 
@@ -150,7 +133,7 @@ public class AuthUser implements Serializable {
         return location;
     }
 
-    public void setLocation(String location) {
+    private void setLocation(String location) {
         this.location = location;
     }
 
@@ -166,7 +149,7 @@ public class AuthUser implements Serializable {
         return remark;
     }
 
-    public void setRemark(String remark) {
+    private void setRemark(String remark) {
         this.remark = remark;
     }
 
@@ -174,7 +157,7 @@ public class AuthUser implements Serializable {
         return gender;
     }
 
-    public void setGender(AuthUserGender gender) {
+    private void setGender(AuthUserGender gender) {
         this.gender = gender;
     }
 
@@ -182,7 +165,7 @@ public class AuthUser implements Serializable {
         return source;
     }
 
-    public void setSource(String source) {
+    private void setSource(String source) {
         this.source = source;
     }
 
@@ -190,7 +173,7 @@ public class AuthUser implements Serializable {
         return token;
     }
 
-    public void setToken(AuthToken token) {
+    private void setToken(AuthToken token) {
         this.token = token;
     }
 
@@ -198,7 +181,7 @@ public class AuthUser implements Serializable {
         return rawUserInfo;
     }
 
-    public void setRawUserInfo(JsonNode rawUserInfo) {
+    private void setRawUserInfo(JsonNode rawUserInfo) {
         this.rawUserInfo = rawUserInfo;
     }
 
@@ -206,7 +189,7 @@ public class AuthUser implements Serializable {
         return snapshotUser;
     }
 
-    public void setSnapshotUser(boolean snapshotUser) {
+    private void setSnapshotUser(boolean snapshotUser) {
         this.snapshotUser = snapshotUser;
     }
 
@@ -304,23 +287,23 @@ public class AuthUser implements Serializable {
             return this;
         }
 
-        public AuthUser build() {
-            AuthUser authUser = new AuthUser();
-            authUser.setUuid(this.uuid);
-            authUser.setUsername(this.username);
-            authUser.setNickname(this.nickname);
-            authUser.setAvatar(this.avatar);
-            authUser.setBlog(this.blog);
-            authUser.setCompany(this.company);
-            authUser.setLocation(this.location);
-            authUser.setEmail(this.email);
-            authUser.setRemark(this.remark);
-            authUser.setGender(this.gender);
-            authUser.setSource(this.source);
-            authUser.setToken(this.token);
-            authUser.setRawUserInfo(this.rawUserInfo);
-            authUser.setSnapshotUser(snapshotUser);
-            return authUser;
+        public AuthUserDetails build() {
+            AuthUserDetails domain = new AuthUserDetails();
+            domain.setUuid(this.uuid);
+            domain.setUsername(this.username);
+            domain.setNickname(this.nickname);
+            domain.setAvatar(this.avatar);
+            domain.setBlog(this.blog);
+            domain.setCompany(this.company);
+            domain.setLocation(this.location);
+            domain.setEmail(this.email);
+            domain.setRemark(this.remark);
+            domain.setGender(this.gender);
+            domain.setSource(this.source);
+            domain.setToken(this.token);
+            domain.setRawUserInfo(this.rawUserInfo);
+            domain.setSnapshotUser(snapshotUser);
+            return domain;
         }
     }
 }

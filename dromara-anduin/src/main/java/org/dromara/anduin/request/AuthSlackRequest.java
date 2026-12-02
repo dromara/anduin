@@ -9,7 +9,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -60,7 +60,7 @@ public class AuthSlackRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         HttpHeader header = new HttpHeader()
                 .add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_FORM_URLENCODED)
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
@@ -71,7 +71,7 @@ public class AuthSlackRequest extends AuthDefaultRequest {
         validateResponse(object);
         JsonNode user = getObjectNode(object, Keys.USERINFO.USER);
         JsonNode profile = getObjectNode(user, Keys.OAUTH2.SCOPES.PROFILE);
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(user)
                 .uuid(getStringValue(user, Keys.USERINFO.ID))
                 .username(getStringValue(user, Keys.USERINFO.NAME))
@@ -96,7 +96,7 @@ public class AuthSlackRequest extends AuthDefaultRequest {
         validateResponse(object);
         // 返回1表示取消授权成功，否则失败
         AuthResponseStatus status = getBooleanValue(object, "revoked") ? AuthResponseStatus.SUCCESS : AuthResponseStatus.FAILURE;
-        return AuthResponse.builder().code(status.getCode()).msg(status.getMsg()).build();
+        return AuthResponse.builder().code(status.getCode()).message(status.getMsg()).build();
     }
 
     /**

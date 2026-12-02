@@ -20,7 +20,7 @@ public class AuthResponse<T> implements Serializable {
     /**
      * 授权响应信息
      */
-    private String msg;
+    private String message;
 
     /**
      * 授权响应数据，当且仅当 code = 2000 时返回
@@ -40,23 +40,23 @@ public class AuthResponse<T> implements Serializable {
         return code;
     }
 
-    public void setCode(int code) {
+    private void setCode(int code) {
         this.code = code;
     }
 
-    public String getMsg() {
-        return msg;
+    public String getMessage() {
+        return message;
     }
 
-    public void setMsg(String msg) {
-        this.msg = msg;
+    private void setMessage(String message) {
+        this.message = message;
     }
 
     public T getData() {
         return data;
     }
 
-    public void setData(T data) {
+    private void setData(T data) {
         this.data = data;
     }
 
@@ -66,7 +66,7 @@ public class AuthResponse<T> implements Serializable {
 
     public static class Builder<T> {
         private int code;
-        private String msg;
+        private String message;
         private T data;
 
         protected Builder() {
@@ -78,8 +78,8 @@ public class AuthResponse<T> implements Serializable {
             return this;
         }
 
-        public Builder<T> msg(String msg) {
-            this.msg = msg;
+        public Builder<T> message(String message) {
+            this.message = message;
             return this;
         }
 
@@ -89,11 +89,11 @@ public class AuthResponse<T> implements Serializable {
         }
 
         public AuthResponse<T> build() {
-            AuthResponse<T> authResponse = new AuthResponse<>();
-            authResponse.setCode(this.code);
-            authResponse.setMsg(this.msg);
-            authResponse.setData(this.data);
-            return authResponse;
+            AuthResponse<T> domain = new AuthResponse<>();
+            domain.setCode(this.code);
+            domain.setMessage(this.message);
+            domain.setData(this.data);
+            return domain;
         }
     }
 }

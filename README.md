@@ -153,8 +153,8 @@ ok()){
 
 IllegalStateException(response.getMsg());
         }
-AuthUser authUser = response.getData();
-// 业务方根据 authUser.getSource() 和 authUser.getUuid() 查询本地账号绑定，
+AuthUser authUserDetails = response.getData();
+// 业务方根据 authUserDetails.getSource() 和 authUserDetails.getUuid() 查询本地账号绑定，
 // 校验本地账号状态后，再创建应用会话或签发 token。
 ```
 

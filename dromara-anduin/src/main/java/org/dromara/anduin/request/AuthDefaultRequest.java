@@ -10,7 +10,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.HttpHeader;
@@ -89,7 +89,7 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @return AuthResponse
      */
     @Override
-    public AuthResponse<AuthUser> login(AuthCallback authCallback) {
+    public AuthResponse<AuthUserDetails> login(AuthCallback authCallback) {
         try {
             validateCode(authCallback);
             if (!config.isIgnoreCheckState()) {
@@ -97,8 +97,8 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
             }
 
             AuthToken authToken = this.getAccessToken(authCallback);
-            AuthUser user = this.getUserInfo(authToken);
-            return AuthResponse.<AuthUser>builder().code(AuthResponseStatus.SUCCESS.getCode()).data(user).build();
+            AuthUserDetails user = this.getUserDetails(authToken);
+            return AuthResponse.<AuthUserDetails>builder().code(AuthResponseStatus.SUCCESS.getCode()).data(user).build();
         } catch (Exception e) {
             log.error("Failed to login with oauth authorization.", e);
             return this.responseError(e);
@@ -112,7 +112,7 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @param e 具体的异常
      * @return AuthResponse
      */
-    AuthResponse<AuthUser> responseError(Exception e) {
+    AuthResponse<AuthUserDetails> responseError(Exception e) {
         int errorCode = AuthResponseStatus.FAILURE.getCode();
         String errorMsg = e.getMessage();
         if (e instanceof AuthException) {
@@ -122,7 +122,7 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
                 errorMsg = authException.getErrorMsg();
             }
         }
-        return AuthResponse.<AuthUser>builder().code(errorCode).msg(errorMsg).build();
+        return AuthResponse.<AuthUserDetails>builder().code(errorCode).message(errorMsg).build();
     }
 
     /**

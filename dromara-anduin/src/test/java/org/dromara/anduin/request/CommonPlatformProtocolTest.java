@@ -4,7 +4,7 @@ import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.RecordingHttpAdapter;
@@ -105,7 +105,7 @@ class CommonPlatformProtocolTest {
         assertEquals("read:user", token.getScope());
         assertTokenRequest("POST", "https://github.com/login/oauth/access_token",
                 oauthTokenQuery());
-        AuthUser user = request.getUserInfo(token);
+        AuthUserDetails user = request.getUserDetails(token);
         assertDeveloper(user, token, "GITHUB");
         assertRequest(1, "GET", "https://api.github.com/user", Map.of());
         assertEquals("token github-token", http.requests().get(1).headers().get("Authorization"));
@@ -124,7 +124,7 @@ class CommonPlatformProtocolTest {
         assertEquals("user_info", token.getScope());
         assertEquals("bearer", token.getTokenType());
         assertTokenRequest("POST", "https://gitee.com/oauth/token", oauthTokenQuery());
-        assertDeveloper(request.getUserInfo(token), token, "GITEE");
+        assertDeveloper(request.getUserDetails(token), token, "GITEE");
         assertRequest(1, "GET", "https://gitee.com/api/v5/user", Map.of("access_token", "gitee-token"));
     }
 
@@ -143,7 +143,7 @@ class CommonPlatformProtocolTest {
         assertTokenRequest("GET", "https://api.weixin.qq.com/sns/oauth2/access_token",
                 Map.of("appid", "test-client", "secret", "test-secret", "code", "test-code",
                         "grant_type", "authorization_code"));
-        AuthUser user = request.getUserInfo(token);
+        AuthUserDetails user = request.getUserDetails(token);
         assertEquals("openid-1", user.getUuid());
         assertEquals("Ada", user.getUsername());
         assertEquals("Ada", user.getNickname());
@@ -187,7 +187,7 @@ class CommonPlatformProtocolTest {
         // Characterize the current query-only POST; migration to DingTalk's JSON contract is separate work.
         assertTokenRequest("POST", "https://api.dingtalk.com/v1.0/oauth2/userAccessToken",
                 Map.of("code", "test-code", "clientId", "test-client", "clientSecret", "test-secret", "grantType", "authorization_code"));
-        AuthUser user = request.getUserInfo(token);
+        AuthUserDetails user = request.getUserDetails(token);
         assertEquals("ding-union", user.getUuid());
         assertEquals("Ada", user.getUsername());
         assertEquals("Ada", user.getNickname());
@@ -209,7 +209,7 @@ class CommonPlatformProtocolTest {
         assertEquals("code expired", assertThrows(AuthException.class, () -> request.getAccessToken(callback())).getMessage());
         http.respond("{\"error\":\"invalid_token\",\"error_description\":\"token expired\"}");
         assertEquals("token expired", assertThrows(AuthException.class,
-                () -> request.getUserInfo(AuthToken.builder().accessToken("bad-token").build())).getMessage());
+                () -> request.getUserDetails(AuthToken.builder().accessToken("bad-token").build())).getMessage());
         assertEquals(2, http.requests().size());
     }
 
@@ -220,7 +220,7 @@ class CommonPlatformProtocolTest {
         assertEquals("code expired", assertThrows(AuthException.class, () -> request.getAccessToken(callback())).getMessage());
         http.respond("{\"error\":\"invalid_token\",\"error_description\":\"token expired\"}");
         assertEquals("token expired", assertThrows(AuthException.class,
-                () -> request.getUserInfo(AuthToken.builder().accessToken("bad-token").build())).getMessage());
+                () -> request.getUserDetails(AuthToken.builder().accessToken("bad-token").build())).getMessage());
         assertEquals(2, http.requests().size());
     }
 
@@ -231,7 +231,7 @@ class CommonPlatformProtocolTest {
         http.respond(error);
         assertThrows(AuthException.class, () -> request.getAccessToken(callback()));
         http.respond(error);
-        assertThrows(AuthException.class, () -> request.getUserInfo(AuthToken.builder().accessToken("bad-token").openId("openid-1").build()));
+        assertThrows(AuthException.class, () -> request.getUserDetails(AuthToken.builder().accessToken("bad-token").openId("openid-1").build()));
         http.respond(error);
         assertThrows(AuthException.class, () -> request.refresh(AuthToken.builder().refreshToken("bad-refresh").build()));
         assertEquals(3, http.requests().size());
@@ -312,7 +312,7 @@ class CommonPlatformProtocolTest {
                 + refreshToken + "\",\"openid\":\"openid-1\",\"scope\":\"snsapi_login\"}";
     }
 
-    private static void assertDeveloper(AuthUser user, AuthToken token, String source) {
+    private static void assertDeveloper(AuthUserDetails user, AuthToken token, String source) {
         assertEquals("42", user.getUuid());
         assertEquals("ada", user.getUsername());
         assertEquals("Ada", user.getNickname());

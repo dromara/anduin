@@ -4,10 +4,7 @@ import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.config.AuthExtendSource;
 import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
-import org.dromara.anduin.domain.AuthCallback;
-import org.dromara.anduin.domain.AuthResponse;
-import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.*;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
 
@@ -57,8 +54,8 @@ public class AuthExtendRequest extends AuthDefaultRequest {
      * @see AuthDefaultRequest#getAccessToken(AuthCallback)
      */
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
-        return AuthUser.builder()
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
+        return AuthUserDetails.builder()
                 .username("test")
                 .nickname("test")
                 .gender(AuthUserGender.MALE)
@@ -77,7 +74,7 @@ public class AuthExtendRequest extends AuthDefaultRequest {
     public AuthResponse<?> revoke(AuthToken authToken) {
         return AuthResponse.builder()
                 .code(AuthResponseStatus.SUCCESS.getCode())
-                .msg(AuthResponseStatus.SUCCESS.getMsg())
+                .message(AuthResponseStatus.SUCCESS.getMsg())
                 .build();
     }
 

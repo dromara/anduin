@@ -3,10 +3,7 @@ package org.dromara.anduin.request;
 import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthRequest;
-import org.dromara.anduin.domain.AuthCallback;
-import org.dromara.anduin.domain.AuthResponse;
-import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.*;
 import org.dromara.anduin.utils.AuthStateUtils;
 import org.dromara.anduin.utils.JsonUtils;
 import org.junit.jupiter.api.Assertions;
@@ -47,10 +44,10 @@ public class AuthExtendRequestTest {
                 .code(Keys.OAUTH2.CODE)
                 .state(state)
                 .build();
-        AuthResponse<AuthUser> response = request.login(callback);
+        AuthResponse<AuthUserDetails> response = request.login(callback);
         Assertions.assertNotNull(response);
 
-        AuthUser user = response.getData();
+        AuthUserDetails user = response.getData();
         Assertions.assertNotNull(user);
         System.out.println(JsonUtils.toJson(user));
     }

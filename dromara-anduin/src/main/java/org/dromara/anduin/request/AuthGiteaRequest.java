@@ -7,7 +7,7 @@ import org.dromara.anduin.constant.MediaType;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.http.HttpHeader;
@@ -44,9 +44,9 @@ public class AuthGiteaRequest extends AbstractAuthServerRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         JsonNode object = getUserInfoObject(authToken);
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(object)
                 .uuid(String.valueOf(getIntValue(object, Keys.USERINFO.ID)))
                 .username(firstNotEmpty(object, Keys.USERINFO.NAME, "login"))

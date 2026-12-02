@@ -9,7 +9,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -91,7 +91,7 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String accessToken = authToken.getAccessToken();
         String response = UnifiedHttpClient.getAdapter().get(source.userInfo(), null, new HttpHeader()
                 .add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON)
@@ -102,7 +102,7 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
 
         JsonNode userInfoObject = getDataNode(responseObject);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(responseObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.UNION_ID))
                 .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))

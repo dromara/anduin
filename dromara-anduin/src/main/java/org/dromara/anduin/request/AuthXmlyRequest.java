@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
@@ -85,7 +85,7 @@ public class AuthXmlyRequest extends AuthDefaultRequest {
      * @see AuthDefaultRequest#getAccessToken(AuthCallback)
      */
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
 
         Map<String, String> params = new TreeMap<>();
         params.put(Keys.OAUTH2.APP_KEY, config.getClientId());
@@ -100,7 +100,7 @@ public class AuthXmlyRequest extends AuthDefaultRequest {
         JsonNode userInfoObject = toNode(rawUserInfo);
         validateResponse(userInfoObject);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
                 .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
                 .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))

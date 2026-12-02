@@ -7,7 +7,7 @@ import org.dromara.anduin.constant.MediaType;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.http.HttpHeader;
@@ -64,14 +64,14 @@ public class AuthTopIamRequest extends AbstractAuthServerRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         HttpHeader header = new HttpHeader();
         header.add(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON);
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
         JsonNode object = parseResponse(httpClient()
                 .get(userInfoUrl(authToken), null, header, false));
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(object)
                 .uuid(getStringValue(object, Keys.USERINFO.SUB))
                 .username(getStringValue(object, "preferred_username"))

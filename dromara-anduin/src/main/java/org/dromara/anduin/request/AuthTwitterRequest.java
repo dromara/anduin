@@ -7,7 +7,7 @@ import org.dromara.anduin.constant.MediaType;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.http.HttpHeader;
 import org.dromara.anduin.http.UnifiedHttpClient;
 import org.dromara.anduin.http.UrlBuilder;
@@ -52,7 +52,7 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
     public String authorize(String state) {
         AuthToken token = this.getRequestToken();
         return UrlBuilder.fromBaseUrl(source.authorize())
-                .queryParam("oauth_token", token.getOauthToken())
+                .queryParam("oauth_token", token.getOAuthToken())
                 .build();
     }
 
@@ -95,10 +95,10 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
     public AuthToken getAccessToken(AuthCallback authCallback) {
 
         Map<String, String> oauthParams = buildOauthParams();
-        oauthParams.put("oauth_token", authCallback.getOauthToken());
-        oauthParams.put("oauth_verifier", authCallback.getOauthVerifier());
+        oauthParams.put("oauth_token", authCallback.getTwitterOAuthToken());
+        oauthParams.put("oauth_verifier", authCallback.getTwitterOAuthVerifier());
         oauthParams.put(OAUTH_SIGNATURE, generateTwitterSignature(oauthParams, "POST", source.accessToken(), config.getClientSecret(), authCallback
-                .getOauthToken()));
+                .getTwitterOAuthToken()));
         String headerString = buildHeader(oauthParams);
 
         HttpHeader header = new HttpHeader();
@@ -106,7 +106,7 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
         header.add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_FORM_URLENCODED);
 
         Map<String, String> params = new HashMap<>(3);
-        params.put("oauth_verifier", authCallback.getOauthVerifier());
+        params.put("oauth_verifier", authCallback.getTwitterOAuthVerifier());
 
         String response = UnifiedHttpClient.getAdapter().post(source.accessToken(), params, header, false).getBody();
 
@@ -121,17 +121,17 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         Map<String, String> queryParams = new HashMap<>(5);
         queryParams.put("include_entities", Boolean.toString(true));
         queryParams.put("include_email", Boolean.toString(true));
 
         Map<String, String> oauthParams = buildOauthParams();
-        oauthParams.put("oauth_token", authToken.getOauthToken());
+        oauthParams.put("oauth_token", authToken.getOAuthToken());
 
         Map<String, String> params = new HashMap<>(oauthParams);
         params.putAll(queryParams);
-        oauthParams.put(OAUTH_SIGNATURE, generateTwitterSignature(params, "GET", source.userInfo(), config.getClientSecret(), authToken.getOauthTokenSecret()));
+        oauthParams.put(OAUTH_SIGNATURE, generateTwitterSignature(params, "GET", source.userInfo(), config.getClientSecret(), authToken.getOAuthTokenSecret()));
         String headerString = buildHeader(oauthParams);
 
         HttpHeader header = new HttpHeader();
@@ -140,7 +140,7 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
         String response = UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken), null, header, false).getBody();
         JsonNode userInfoObject = toNode(response);
 
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, "id_str"))
                 .username(getStringValue(userInfoObject, Keys.USERINFO.SCREENNAME))

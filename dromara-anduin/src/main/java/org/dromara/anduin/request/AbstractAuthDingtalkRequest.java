@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthSource;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.UnifiedHttpClient;
@@ -42,7 +42,7 @@ public abstract class AbstractAuthDingtalkRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String code = authToken.getAccessCode();
 
         Map<String, String> params = new HashMap<>();
@@ -60,7 +60,7 @@ public abstract class AbstractAuthDingtalkRequest extends AuthDefaultRequest {
                 .openId(getStringValue(userInfoObject, Keys.OAUTH2.SCOPES.OPENID))
                 .unionId(getStringValue(userInfoObject, Keys.USERINFO.UNIONID))
                 .build();
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.UNIONID))
                 .nickname(getStringValue(userInfoObject, "nick"))

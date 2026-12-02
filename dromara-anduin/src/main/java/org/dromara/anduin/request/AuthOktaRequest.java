@@ -8,7 +8,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -73,7 +73,7 @@ public class AuthOktaRequest extends AuthDefaultRequest {
         if (null == authToken.getRefreshToken()) {
             return AuthResponse.<AuthToken>builder()
                     .code(AuthResponseStatus.ILLEGAL_TOKEN.getCode())
-                    .msg(AuthResponseStatus.ILLEGAL_TOKEN.getMsg())
+                    .message(AuthResponseStatus.ILLEGAL_TOKEN.getMsg())
                     .build();
         }
         String refreshUrl = refreshTokenUrl(authToken.getRefreshToken());
@@ -84,7 +84,7 @@ public class AuthOktaRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         HttpHeader header = new HttpHeader()
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
@@ -94,7 +94,7 @@ public class AuthOktaRequest extends AuthDefaultRequest {
         validateResponse(userInfoObject);
 
         JsonNode address = getObjectNode(userInfoObject, Keys.USERINFO.ADDRESS);
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
                 .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
@@ -117,7 +117,7 @@ public class AuthOktaRequest extends AuthDefaultRequest {
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.basic(config.getClientId(), config.getClientSecret()));
         UnifiedHttpClient.getAdapter().post(revokeUrl(authToken), params, header, false);
         AuthResponseStatus status = AuthResponseStatus.SUCCESS;
-        return AuthResponse.builder().code(status.getCode()).msg(status.getMsg()).build();
+        return AuthResponse.builder().code(status.getCode()).message(status.getMsg()).build();
     }
 
     @Override

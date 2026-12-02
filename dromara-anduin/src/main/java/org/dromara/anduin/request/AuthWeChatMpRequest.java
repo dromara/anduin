@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUser;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -47,12 +47,12 @@ public class AuthWeChatMpRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUser getUserInfo(AuthToken authToken) {
+    public AuthUserDetails getUserDetails(AuthToken authToken) {
         String openId = authToken.getOpenId();
 
         String scope = authToken.getScope();
         if (!StringUtils.isEmpty(scope) && !scope.contains("snsapi_userinfo")) {
-            return AuthUser.builder()
+            return AuthUserDetails.builder()
                     .rawUserInfo(JsonUtils.toNode(JsonUtils.toJson(authToken)))
                     .uuid(openId)
                     .snapshotUser(authToken.isSnapshotUser())
@@ -70,7 +70,7 @@ public class AuthWeChatMpRequest extends AuthDefaultRequest {
         if (containsKey(userInfoObject, Keys.USERINFO.UNIONID)) {
             authToken.setUnionId(getStringValue(userInfoObject, Keys.USERINFO.UNIONID));
         }
-        return AuthUser.builder()
+        return AuthUserDetails.builder()
                 .rawUserInfo(userInfoObject)
                 .username(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
                 .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
