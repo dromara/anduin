@@ -7,7 +7,7 @@ import org.dromara.anduin.constant.MediaType;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthStackoverflowScope;
 import org.dromara.anduin.http.HttpHeader;
@@ -58,7 +58,7 @@ public class AuthStackOverflowRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String userInfoUrl = UrlBuilder.fromBaseUrl(this.source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam("site", "stackoverflow")
@@ -69,15 +69,15 @@ public class AuthStackOverflowRequest extends AuthDefaultRequest {
         validateResponse(object);
 
         JsonNode items = getArrayNode(object, "items");
-        JsonNode userDetailsObject = items.asArray().get(0);
+        JsonNode userInfoObject = items.asArray().get(0);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.USER_ID))
-                .avatar(getStringValue(userDetailsObject, "profile_image"))
-                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
-                .nickname(getStringValue(userDetailsObject, "display_name"))
-                .blog(getStringValue(userDetailsObject, "website_url"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.USER_ID))
+                .avatar(getStringValue(userInfoObject, "profile_image"))
+                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
+                .nickname(getStringValue(userInfoObject, "display_name"))
+                .blog(getStringValue(userInfoObject, "website_url"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

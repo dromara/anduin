@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthHuaweiScope;
@@ -67,7 +67,7 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
      * @see AuthDefaultRequest#getAccessToken(AuthCallback)
      */
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         Map<String, String> params = new HashMap<>(7);
         params.put("nsp_ts", System.currentTimeMillis() + "");
         params.put(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken());
@@ -78,18 +78,18 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
 
         String response = UnifiedHttpClient.getAdapter().post(source.userInfo(), params, false).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        AuthUserGender gender = getRealGender(userDetailsObject);
+        AuthUserGender gender = getRealGender(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, "userID"))
-                .username(getStringValue(userDetailsObject, "userName"))
-                .nickname(getStringValue(userDetailsObject, "userName"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, "userID"))
+                .username(getStringValue(userInfoObject, "userName"))
+                .nickname(getStringValue(userInfoObject, "userName"))
                 .gender(gender)
-                .avatar(getStringValue(userDetailsObject, "headPictureURL"))
+                .avatar(getStringValue(userInfoObject, "headPictureURL"))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -148,7 +148,7 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam("nsp_ts", System.currentTimeMillis())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())

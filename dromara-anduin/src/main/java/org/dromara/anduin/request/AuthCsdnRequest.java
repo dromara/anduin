@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
@@ -41,18 +41,18 @@ public class AuthCsdnRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String response = doGetUserInfo(authToken);
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
-                .remark(getStringValue(userDetailsObject, Keys.USERINFO.DESCRIPTION))
-                .blog(getStringValue(userDetailsObject, "website"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
+                .remark(getStringValue(userInfoObject, Keys.USERINFO.DESCRIPTION))
+                .blog(getStringValue(userInfoObject, "website"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

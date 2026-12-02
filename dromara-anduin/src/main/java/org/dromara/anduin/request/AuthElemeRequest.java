@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -69,7 +69,7 @@ public class AuthElemeRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         Map<String, Object> parameters = new HashMap<>(4);
         // 获取商户账号信息的API接口名称
         String action = "eleme.user.getUser";
@@ -107,13 +107,13 @@ public class AuthElemeRequest extends AuthDefaultRequest {
             throw new AuthException(getStringValue(error, Keys.USERINFO.MESSAGE));
         }
 
-        JsonNode userDetailsObject = getObjectNode(responseObject, Keys.RESPONSE_FIELDS.RESULT);
+        JsonNode userInfoObject = getObjectNode(responseObject, Keys.RESPONSE_FIELDS.RESULT);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, "userId"))
-                .username(getStringValue(userDetailsObject, "userName"))
-                .nickname(getStringValue(userDetailsObject, "userName"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, "userId"))
+                .username(getStringValue(userInfoObject, "userName"))
+                .nickname(getStringValue(userInfoObject, "userName"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

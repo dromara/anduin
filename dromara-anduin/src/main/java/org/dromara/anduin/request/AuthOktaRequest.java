@@ -8,7 +8,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -84,24 +84,24 @@ public class AuthOktaRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         HttpHeader header = new HttpHeader()
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
-        String response = UnifiedHttpClient.getAdapter().post(userDetailsUrl(authToken), null, header, false).getBody();
+        String response = UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken), null, header, false).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        JsonNode address = getObjectNode(userDetailsObject, Keys.USERINFO.ADDRESS);
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+        JsonNode address = getObjectNode(userInfoObject, Keys.USERINFO.ADDRESS);
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
                 .location(null == address ? null : getStringValue(address, "street_address"))
-                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.SEX)))
+                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.SEX)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -155,7 +155,7 @@ public class AuthOktaRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userDetailsUrl(AuthToken authToken) {
+    public String userInfoUrl(AuthToken authToken) {
         return String.format(source.userInfo(), config.getDomainPrefix(), config.getAuthServerId());
     }
 }

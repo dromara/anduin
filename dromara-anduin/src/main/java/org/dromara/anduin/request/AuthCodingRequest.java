@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthCodingScope;
@@ -45,26 +45,26 @@ public class AuthCodingRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String response = doGetUserInfo(authToken);
 
         JsonNode responseObject = toNode(response);
         validateResponse(responseObject);
 
-        JsonNode userDetailsObject = getDataNode(responseObject);
+        JsonNode userInfoObject = getDataNode(responseObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .avatar("https://coding.net" + getStringValue(userDetailsObject, Keys.USERINFO.AVATAR))
-                .blog("https://coding.net" + getStringValue(userDetailsObject, "path"))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .company(getStringValue(userDetailsObject, Keys.USERINFO.COMPANY))
-                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
-                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.SEX)))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
-                .remark(getStringValue(userDetailsObject, "slogan"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .avatar("https://coding.net" + getStringValue(userInfoObject, Keys.USERINFO.AVATAR))
+                .blog("https://coding.net" + getStringValue(userInfoObject, "path"))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .company(getStringValue(userInfoObject, Keys.USERINFO.COMPANY))
+                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
+                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.SEX)))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .remark(getStringValue(userInfoObject, "slogan"))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -124,7 +124,7 @@ public class AuthCodingRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    public String userDetailsUrl(AuthToken authToken) {
+    public String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(String.format(source.userInfo(), config.getDomainPrefix()))
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .build();

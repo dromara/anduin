@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -130,7 +130,7 @@ public class AuthAmazonRequest extends AuthDefaultRequest {
      * @return AuthUser
      */
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String accessToken = authToken.getAccessToken();
         this.checkToken(accessToken);
 
@@ -140,15 +140,15 @@ public class AuthAmazonRequest extends AuthDefaultRequest {
 
         String response = UnifiedHttpClient.getAdapter().get(this.source.userInfo(), new HashMap<>(0), header, false).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.USER_ID))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.USER_ID))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .source(source.toString())
                 .token(authToken)
@@ -164,7 +164,7 @@ public class AuthAmazonRequest extends AuthDefaultRequest {
     }
 
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.USERINFO.USER_ID, authToken.getUserId())
                 .queryParam(Keys.USERINFO.SCREENNAME, authToken.getScreenName())

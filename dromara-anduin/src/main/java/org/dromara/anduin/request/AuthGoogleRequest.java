@@ -6,7 +6,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthGoogleScope;
@@ -50,23 +50,23 @@ public class AuthGoogleRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         HttpHeader header = new HttpHeader();
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
-        String response = UnifiedHttpClient.getAdapter().post(userDetailsUrl(authToken), null, header).getBody();
+        String response = UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken), null, header).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
-                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.PICTURE))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .location(getStringValue(userDetailsObject, "locale"))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .avatar(getStringValue(userInfoObject, Keys.USERINFO.PICTURE))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .location(getStringValue(userInfoObject, "locale"))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())
@@ -96,7 +96,7 @@ public class AuthGoogleRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo()).queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken()).build();
     }
 }

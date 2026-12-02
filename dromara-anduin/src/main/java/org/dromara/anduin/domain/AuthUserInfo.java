@@ -12,7 +12,7 @@ import java.io.Serializable;
  * @author yadong.zhang (yadong.zhang0415(a)gmail.com)
  * @since 1.8
  */
-public class AuthUserDetails implements Serializable {
+public class AuthUserInfo implements Serializable {
 
     @Serial
     private static final long serialVersionUID = -2874839945348913098L;
@@ -69,7 +69,7 @@ public class AuthUserDetails implements Serializable {
     /**
      * 第三方平台返回的原始用户信息
      */
-    private JsonNode rawUserDetails;
+    private JsonNode rawUserInfo;
 
     /**
      * 微信公众号 - 网页授权的登录时可用
@@ -78,7 +78,7 @@ public class AuthUserDetails implements Serializable {
      */
     private boolean snapshotUser;
 
-    public AuthUserDetails() {
+    public AuthUserInfo() {
     }
 
     public String getUuid() {
@@ -177,12 +177,12 @@ public class AuthUserDetails implements Serializable {
         this.token = token;
     }
 
-    public JsonNode getRawUserDetails() {
-        return rawUserDetails;
+    public JsonNode getRawUserInfo() {
+        return rawUserInfo;
     }
 
-    private void setRawUserDetails(JsonNode rawUserDetails) {
-        this.rawUserDetails = rawUserDetails;
+    private void setRawUserInfo(JsonNode rawUserInfo) {
+        this.rawUserInfo = rawUserInfo;
     }
 
     public boolean isSnapshotUser() {
@@ -210,7 +210,7 @@ public class AuthUserDetails implements Serializable {
         private AuthUserGender gender;
         private String source;
         private AuthToken token;
-        private JsonNode rawUserDetails;
+        private JsonNode rawUserInfo;
         private boolean snapshotUser;
 
         protected Builder() {
@@ -277,8 +277,8 @@ public class AuthUserDetails implements Serializable {
             return this;
         }
 
-        public Builder rawUserDetails(JsonNode rawUserDetails) {
-            this.rawUserDetails = rawUserDetails;
+        public Builder rawUserInfo(JsonNode rawUserInfo) {
+            this.rawUserInfo = rawUserInfo;
             return this;
         }
 
@@ -287,8 +287,8 @@ public class AuthUserDetails implements Serializable {
             return this;
         }
 
-        public AuthUserDetails build() {
-            AuthUserDetails domain = new AuthUserDetails();
+        public AuthUserInfo build() {
+            AuthUserInfo domain = new AuthUserInfo();
             domain.setUuid(this.uuid);
             domain.setUsername(this.username);
             domain.setNickname(this.nickname);
@@ -301,7 +301,7 @@ public class AuthUserDetails implements Serializable {
             domain.setGender(this.gender);
             domain.setSource(this.source);
             domain.setToken(this.token);
-            domain.setRawUserDetails(this.rawUserDetails);
+            domain.setRawUserInfo(this.rawUserInfo);
             domain.setSnapshotUser(snapshotUser);
             return domain;
         }

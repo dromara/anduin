@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import tools.jackson.databind.JsonNode;
@@ -42,16 +42,16 @@ public class AuthAliyunRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userInfo = doGetUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String userInfo = doGetUserInfo(authToken);
 
-        JsonNode userDetailsObject = toNode(userInfo);
+        JsonNode userInfoObject = toNode(userInfo);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
-                .username(getStringValue(userDetailsObject, "login_name"))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
+                .username(getStringValue(userInfoObject, "login_name"))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

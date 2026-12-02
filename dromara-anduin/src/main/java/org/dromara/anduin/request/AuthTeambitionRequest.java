@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -52,7 +52,7 @@ public class AuthTeambitionRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String accessToken = authToken.getAccessToken();
 
         HttpHeader header = new HttpHeader();
@@ -60,20 +60,20 @@ public class AuthTeambitionRequest extends AuthDefaultRequest {
 
         String response = UnifiedHttpClient.getAdapter().get(source.userInfo(), null, header, false).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        authToken.setUid(getStringValue(userDetailsObject, "_id"));
+        authToken.setUid(getStringValue(userInfoObject, "_id"));
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, "_id"))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .avatar(getStringValue(userDetailsObject, "avatarUrl"))
-                .blog(getStringValue(userDetailsObject, "website"))
-                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, "_id"))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .avatar(getStringValue(userInfoObject, "avatarUrl"))
+                .blog(getStringValue(userInfoObject, "website"))
+                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

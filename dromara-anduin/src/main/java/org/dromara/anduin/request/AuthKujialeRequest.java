@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.scope.AuthKujialeScope;
@@ -72,7 +72,7 @@ public class AuthKujialeRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String openId = this.getOpenId(authToken);
 
         String response = UnifiedHttpClient.getAdapter().get(UrlBuilder.fromBaseUrl(source.userInfo())
@@ -84,14 +84,14 @@ public class AuthKujialeRequest extends AuthDefaultRequest {
         if (!"0".equals(getStringValue(responseObject, "c"))) {
             throw new AuthException(getStringValue(responseObject, "m"));
         }
-        JsonNode userDetailsObject = getObjectNode(responseObject, "d");
+        JsonNode userInfoObject = getObjectNode(responseObject, "d");
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .username(getStringValue(userDetailsObject, "userName"))
-                .nickname(getStringValue(userDetailsObject, "userName"))
-                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR))
-                .uuid(getStringValue(userDetailsObject, "openId"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .username(getStringValue(userInfoObject, "userName"))
+                .nickname(getStringValue(userInfoObject, "userName"))
+                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR))
+                .uuid(getStringValue(userInfoObject, "openId"))
                 .token(authToken)
                 .source(source.toString())
                 .build();

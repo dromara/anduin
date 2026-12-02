@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthSource;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
@@ -51,8 +51,8 @@ public abstract class AbstractAuthWeChatEnterpriseRequest extends AuthDefaultReq
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String response = doGetUserInfo(authToken);
 
         JsonNode responseObject = this.checkResponse(response);
         // 兼容 userid / UserId
@@ -68,17 +68,17 @@ public abstract class AbstractAuthWeChatEnterpriseRequest extends AuthDefaultReq
         }
         String userTicket = getStringValue(responseObject, "user_ticket");
 
-        JsonNode userDetailsObject = getUserDetail(authToken.getAccessToken(), userId, userTicket);
+        JsonNode userInfoObject = getUserDetail(authToken.getAccessToken(), userId, userTicket);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userDetailsObject, "alias"))
-                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR))
-                .location(getStringValue(userDetailsObject, Keys.USERINFO.ADDRESS))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userInfoObject, "alias"))
+                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR))
+                .location(getStringValue(userInfoObject, Keys.USERINFO.ADDRESS))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
                 .uuid(userId)
-                .gender(AuthUserGender.getWechatRealGender(getStringValue(userDetailsObject, Keys.USERINFO.GENDER)))
+                .gender(AuthUserGender.getWechatRealGender(getStringValue(userInfoObject, Keys.USERINFO.GENDER)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -122,7 +122,7 @@ public abstract class AbstractAuthWeChatEnterpriseRequest extends AuthDefaultReq
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam(Keys.OAUTH2.CODE, authToken.getCode())
@@ -144,7 +144,7 @@ public abstract class AbstractAuthWeChatEnterpriseRequest extends AuthDefaultReq
                 .queryParam(Keys.USERINFO.USERID, userId)
                 .build();
         String userInfoResponse = UnifiedHttpClient.getAdapter().get(userInfoUrl).getBody();
-        JsonNode userDetailsObject = checkResponse(userInfoResponse);
+        JsonNode userInfoObject = checkResponse(userInfoResponse);
 
         // 用户敏感信息
         if (StringUtils.isNotEmpty(userTicket)) {
@@ -159,9 +159,9 @@ public abstract class AbstractAuthWeChatEnterpriseRequest extends AuthDefaultReq
 
             JsonNode userDetail = checkResponse(userDetailResponse);
 
-            userDetailsObject.asObject().setAll(userDetail.asObject());
+            userInfoObject.asObject().setAll(userDetail.asObject());
         }
-        return userDetailsObject;
+        return userInfoObject;
     }
 
 }

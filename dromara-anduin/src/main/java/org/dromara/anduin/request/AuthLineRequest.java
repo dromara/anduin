@@ -8,7 +8,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -45,23 +45,23 @@ public class AuthLineRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
 
         HttpHeader header = new HttpHeader();
         header.add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_FORM_URLENCODED);
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
-        String response = doGetUserDetails(authToken, header);
+        String response = doGetUserInfo(authToken, header);
 
-        JsonNode userDetailsObject = toNode(response);
+        JsonNode userInfoObject = toNode(response);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, "userId"))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
-                .avatar(getStringValue(userDetailsObject, "pictureUrl"))
-                .remark(getStringValue(userDetailsObject, "statusMessage"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, "userId"))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
+                .avatar(getStringValue(userInfoObject, "pictureUrl"))
+                .remark(getStringValue(userInfoObject, "statusMessage"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())
@@ -119,7 +119,7 @@ public class AuthLineRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userDetailsUrl(AuthToken authToken) {
+    public String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.USERINFO.USER, authToken.getUid())
                 .build();

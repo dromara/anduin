@@ -9,7 +9,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthHuaweiV3Scope;
@@ -79,7 +79,7 @@ public class AuthHuaweiV3Request extends AuthDefaultRequest {
      * @see AuthDefaultRequest#getAccessToken(AuthCallback)
      */
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String idToken = authToken.getIdToken();
         if (StringUtils.isEmpty(idToken)) {
             Map<String, String> params = new HashMap<>(7);
@@ -92,16 +92,16 @@ public class AuthHuaweiV3Request extends AuthDefaultRequest {
 
             String response = UnifiedHttpClient.getAdapter().post(source.userInfo(), params, header, false).getBody();
 
-            JsonNode userDetailsObject = toNode(response);
-            validateResponse(userDetailsObject);
+            JsonNode userInfoObject = toNode(response);
+            validateResponse(userInfoObject);
 
-            return AuthUserDetails.builder()
-                    .rawUserDetails(userDetailsObject)
-                    .uuid(getStringValue(userDetailsObject, "unionID"))
-                    .username(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
-                    .nickname(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
+            return AuthUserInfo.builder()
+                    .rawUserInfo(userInfoObject)
+                    .uuid(getStringValue(userInfoObject, "unionID"))
+                    .username(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
+                    .nickname(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
                     .gender(AuthUserGender.UNKNOWN)
-                    .avatar(getStringValue(userDetailsObject, "headPictureURL"))
+                    .avatar(getStringValue(userInfoObject, "headPictureURL"))
                     .token(authToken)
                     .source(source.toString())
                     .build();
@@ -109,15 +109,15 @@ public class AuthHuaweiV3Request extends AuthDefaultRequest {
 
         String payload = new String(Base64.getUrlDecoder().decode(idToken.split("\\.")[1]), StandardCharsets.UTF_8);
 
-        JsonNode userDetailsObject = toNode(payload);
+        JsonNode userInfoObject = toNode(payload);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
                 .gender(AuthUserGender.UNKNOWN)
-                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.PICTURE))
+                .avatar(getStringValue(userInfoObject, Keys.USERINFO.PICTURE))
                 .token(authToken)
                 .source(source.toString())
                 .build();

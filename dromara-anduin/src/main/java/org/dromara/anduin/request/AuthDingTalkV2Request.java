@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.scope.AuthDingTalkScope;
 import org.dromara.anduin.exception.AuthException;
@@ -67,24 +67,24 @@ public class AuthDingTalkV2Request extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         HttpHeader header = new HttpHeader();
         header.add("x-acs-dingtalk-access-token", authToken.getAccessToken());
 
         String response = UnifiedHttpClient.getAdapter().get(this.source.userInfo(), null, header, false).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
+        JsonNode userInfoObject = toNode(response);
 
-        authToken.setOpenId(getStringValue(userDetailsObject, "openId"));
-        authToken.setUnionId(getStringValue(userDetailsObject, "unionId"));
+        authToken.setOpenId(getStringValue(userInfoObject, "openId"));
+        authToken.setUnionId(getStringValue(userInfoObject, "unionId"));
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, "unionId"))
-                .username(getStringValue(userDetailsObject, "nick"))
-                .nickname(getStringValue(userDetailsObject, "nick"))
-                .avatar(getStringValue(userDetailsObject, "avatarUrl"))
-                .snapshotUser(getBooleanValue(userDetailsObject, "visitor"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, "unionId"))
+                .username(getStringValue(userInfoObject, "nick"))
+                .nickname(getStringValue(userInfoObject, "nick"))
+                .avatar(getStringValue(userInfoObject, "avatarUrl"))
+                .snapshotUser(getBooleanValue(userInfoObject, "visitor"))
                 .token(authToken)
                 .source(source.toString())
                 .build();

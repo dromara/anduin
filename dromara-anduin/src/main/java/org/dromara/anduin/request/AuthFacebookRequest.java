@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -47,22 +47,22 @@ public class AuthFacebookRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String response = doGetUserInfo(authToken);
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .blog(getStringValue(userDetailsObject, "link"))
-                .avatar(getUserPicture(userDetailsObject))
-                .location(getStringValue(userDetailsObject, "locale"))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
-                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.GENDER)))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .blog(getStringValue(userInfoObject, "link"))
+                .avatar(getUserPicture(userInfoObject))
+                .location(getStringValue(userInfoObject, "locale"))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.GENDER)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -87,7 +87,7 @@ public class AuthFacebookRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam("fields", "id,name,birthday,gender,hometown,email,devices,picture.width(400),link")

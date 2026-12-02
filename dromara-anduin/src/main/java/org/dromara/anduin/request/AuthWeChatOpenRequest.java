@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -42,28 +42,28 @@ public class AuthWeChatOpenRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String openId = authToken.getOpenId();
 
-        String response = doGetUserDetails(authToken);
+        String response = doGetUserInfo(authToken);
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        String location = String.format("%s-%s-%s", getStringValue(userDetailsObject, Keys.USERINFO.COUNTRY), getStringValue(userDetailsObject, Keys.USERINFO.PROVINCE), getStringValue(userDetailsObject, Keys.USERINFO.CITY));
+        String location = String.format("%s-%s-%s", getStringValue(userInfoObject, Keys.USERINFO.COUNTRY), getStringValue(userInfoObject, Keys.USERINFO.PROVINCE), getStringValue(userInfoObject, Keys.USERINFO.CITY));
 
-        if (containsKey(userDetailsObject, Keys.USERINFO.UNIONID)) {
-            authToken.setUnionId(getStringValue(userDetailsObject, Keys.USERINFO.UNIONID));
+        if (containsKey(userInfoObject, Keys.USERINFO.UNIONID)) {
+            authToken.setUnionId(getStringValue(userInfoObject, Keys.USERINFO.UNIONID));
         }
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
-                .avatar(getStringValue(userDetailsObject, "headimgurl"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
+                .avatar(getStringValue(userInfoObject, "headimgurl"))
                 .location(location)
                 .uuid(openId)
-                .gender(AuthUserGender.getWechatRealGender(getStringValue(userDetailsObject, Keys.USERINFO.SEX)))
+                .gender(AuthUserGender.getWechatRealGender(getStringValue(userInfoObject, Keys.USERINFO.SEX)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -150,7 +150,7 @@ public class AuthWeChatOpenRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam(Keys.OAUTH2.SCOPES.OPENID, authToken.getOpenId())

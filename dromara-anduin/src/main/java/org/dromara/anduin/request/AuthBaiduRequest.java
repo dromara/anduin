@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -49,20 +49,20 @@ public class AuthBaiduRequest extends AuthDefaultRequest {
      * @return AuthUser
      */
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userInfo = doGetUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String userInfo = doGetUserInfo(authToken);
 
-        JsonNode userDetailsObject = toNode(userInfo);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(userInfo);
+        validateResponse(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(containsKey(userDetailsObject, Keys.USERINFO.USERID) ? getStringValue(userDetailsObject, Keys.USERINFO.USERID) : getStringValue(userDetailsObject, Keys.OAUTH2.SCOPES.OPENID))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
-                .avatar(getAvatar(userDetailsObject))
-                .remark(getStringValue(userDetailsObject, "userdetail"))
-                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.SEX)))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(containsKey(userInfoObject, Keys.USERINFO.USERID) ? getStringValue(userInfoObject, Keys.USERINFO.USERID) : getStringValue(userInfoObject, Keys.OAUTH2.SCOPES.OPENID))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
+                .avatar(getAvatar(userInfoObject))
+                .remark(getStringValue(userInfoObject, "userdetail"))
+                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.SEX)))
                 .token(authToken)
                 .source(source.toString())
                 .build();

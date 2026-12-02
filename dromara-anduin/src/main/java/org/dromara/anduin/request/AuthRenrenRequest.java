@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthRenrenScope;
 import org.dromara.anduin.exception.AuthException;
@@ -43,19 +43,19 @@ public class AuthRenrenRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String response = doGetUserInfo(authToken);
 
         JsonNode object = toNode(response);
-        JsonNode userDetailsObject = getObjectNode(object, "response");
+        JsonNode userInfoObject = getObjectNode(object, "response");
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
-                .avatar(getAvatarUrl(userDetailsObject))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .company(getCompany(userDetailsObject))
-                .gender(getGender(userDetailsObject))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
+                .avatar(getAvatarUrl(userInfoObject))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .company(getCompany(userInfoObject))
+                .gender(getGender(userInfoObject))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -118,7 +118,7 @@ public class AuthRenrenRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam("userId", authToken.getOpenId())

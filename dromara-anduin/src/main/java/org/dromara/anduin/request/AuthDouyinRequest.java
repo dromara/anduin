@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -43,14 +43,14 @@ public class AuthDouyinRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserDetails(authToken);
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
-        JsonNode userInfoDataObject = JsonNodeUtils.findObjectNode(userDetailsObject, Keys.RESPONSE_FIELDS.DATA);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String response = doGetUserInfo(authToken);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
+        JsonNode userInfoDataObject = JsonNodeUtils.findObjectNode(userInfoObject, Keys.RESPONSE_FIELDS.DATA);
         authToken.setUnionId(getStringValue(userInfoDataObject, Keys.USERINFO.UNION_ID));
-        return AuthUserDetails.builder()
-                .rawUserDetails(userInfoDataObject)
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoDataObject)
                 .uuid(getStringValue(userInfoDataObject, Keys.USERINFO.UNION_ID))
                 .username(getStringValue(userInfoDataObject, Keys.USERINFO.NICKNAME))
                 .nickname(getStringValue(userInfoDataObject, Keys.USERINFO.NICKNAME))
@@ -150,7 +150,7 @@ public class AuthDouyinRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam(Keys.OAUTH2.OPEN_ID, authToken.getOpenId())

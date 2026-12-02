@@ -6,7 +6,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthGithubScope;
@@ -52,25 +52,25 @@ public class AuthGithubRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         HttpHeader header = new HttpHeader();
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.token(authToken.getAccessToken()));
         String response = UnifiedHttpClient.getAdapter().get(UrlBuilder.fromBaseUrl(source.userInfo()).build(), null, header, false).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(containsKey(userDetailsObject, Keys.RESPONSE_FIELDS.ERROR), getStringValue(userDetailsObject, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(containsKey(userInfoObject, Keys.RESPONSE_FIELDS.ERROR), getStringValue(userInfoObject, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
-                .username(getStringValue(userDetailsObject, "login"))
-                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
-                .blog(getStringValue(userDetailsObject, "blog"))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .company(getStringValue(userDetailsObject, Keys.USERINFO.COMPANY))
-                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
-                .remark(getStringValue(userDetailsObject, "bio"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
+                .username(getStringValue(userInfoObject, "login"))
+                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
+                .blog(getStringValue(userInfoObject, "blog"))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .company(getStringValue(userInfoObject, Keys.USERINFO.COMPANY))
+                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .remark(getStringValue(userInfoObject, "bio"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

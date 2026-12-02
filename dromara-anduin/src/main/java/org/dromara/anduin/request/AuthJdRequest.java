@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -57,21 +57,21 @@ public class AuthJdRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doPostUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String response = doPostUserInfo(authToken);
 
         JsonNode responseObject = toNode(response);
         this.checkResponse(responseObject);
 
-        JsonNode userDetailsObject = this.getUserDataJsonObject(responseObject);
+        JsonNode userInfoObject = this.getUserDataJsonObject(responseObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
                 .uuid(authToken.getOpenId())
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
-                .avatar(getStringValue(userDetailsObject, "imageUrl"))
-                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, "gendar")))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
+                .avatar(getStringValue(userInfoObject, "imageUrl"))
+                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, "gendar")))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -143,7 +143,7 @@ public class AuthJdRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userDetailsUrl(AuthToken authToken) {
+    public String userInfoUrl(AuthToken authToken) {
         UrlBuilder urlBuilder = UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam(Keys.OAUTH2.APP_KEY, config.getClientId())

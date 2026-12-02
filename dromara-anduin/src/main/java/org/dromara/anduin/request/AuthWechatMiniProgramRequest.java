@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.domain.tencent.JSCode2SessionResponse;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.exception.AuthException;
@@ -47,10 +47,10 @@ public class AuthWechatMiniProgramRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         // 参见 https://developers.weixin.qq.com/miniprogram/dev/api/open-api/user-info/wx.getUserProfile.html 文档
         // 如果需要用户信息，需要在小程序调用函数后传给后端
-        return AuthUserDetails.builder()
+        return AuthUserInfo.builder()
                 .username("")
                 .nickname("")
                 .avatar("")

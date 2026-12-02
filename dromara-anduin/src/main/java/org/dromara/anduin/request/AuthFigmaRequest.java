@@ -8,7 +8,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.scope.AuthFigmaScope;
@@ -97,19 +97,19 @@ public class AuthFigmaRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         HttpHeader header = new HttpHeader().add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
-        String response = UnifiedHttpClient.getAdapter().get(super.userDetailsUrl(authToken), null, header, false).getBody();
-        JsonNode userDetailsObject = toNode(response);
+        String response = UnifiedHttpClient.getAdapter().get(super.userInfoUrl(authToken), null, header, false).getBody();
+        JsonNode userInfoObject = toNode(response);
 
-        validateResponse(userDetailsObject);
+        validateResponse(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
-                .username(getStringValue(userDetailsObject, "handle"))
-                .avatar(getStringValue(userDetailsObject, "img_url"))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
+                .username(getStringValue(userInfoObject, "handle"))
+                .avatar(getStringValue(userInfoObject, "img_url"))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
                 .token(authToken)
                 .source(source.toString())
                 .build();

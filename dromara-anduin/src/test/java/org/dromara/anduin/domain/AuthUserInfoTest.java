@@ -11,17 +11,17 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
-public class AuthUserDetailsTest {
+public class AuthUserInfoTest {
 
     @Test
     public void serialize() {
 
-        AuthUserDetails user = AuthUserDetails.builder()
+        AuthUserInfo user = AuthUserInfo.builder()
                 .nickname("test")
                 .build();
         String json = JsonUtils.toJson(user);
 
-        Assertions.assertNotNull(json, "serialize AuthUserDetails to json fail");
+        Assertions.assertNotNull(json, "serialize AuthUserInfo to json fail");
 
         Map<String, Object> map = JsonUtils.toMap(json);
         Assertions.assertTrue(MapUtils.isNotEmpty(map) && map.containsKey("nickname") && Strings.CI.equals(String.valueOf(map.get("nickname")), "test"));
@@ -29,25 +29,25 @@ public class AuthUserDetailsTest {
 
     @Test
     public void deserialize() {
-        AuthUserDetails user = AuthUserDetails.builder()
+        AuthUserInfo user = AuthUserInfo.builder()
                 .nickname("test")
                 .build();
         String json = JsonUtils.toJson(user);
 
-        AuthUserDetails deserializeUser = JsonUtils.toObject(json, AuthUserDetails.class);
+        AuthUserInfo deserializeUser = JsonUtils.toObject(json, AuthUserInfo.class);
         Assertions.assertEquals("test", deserializeUser.getNickname());
     }
 
     @Test
     public void source() {
         AuthSource source = AuthDefaultSource.HUAWEI;
-        AuthUserDetails user = AuthUserDetails.builder()
+        AuthUserInfo user = AuthUserInfo.builder()
                 .source(source.toString())
                 .build();
         Assertions.assertEquals("HUAWEI", user.getSource());
 
         source = AuthExtendSource.OTHER;
-        user = AuthUserDetails.builder()
+        user = AuthUserInfo.builder()
                 .source(source.toString())
                 .build();
         Assertions.assertEquals("OTHER", user.getSource());

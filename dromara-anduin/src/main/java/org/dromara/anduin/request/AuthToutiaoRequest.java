@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthToutiaoErrorCode;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -44,26 +44,26 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userResponse = doGetUserDetails(authToken);
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        String userResponse = doGetUserInfo(authToken);
 
         JsonNode userProfile = toNode(userResponse);
 
         validateResponse(userProfile);
 
-        JsonNode userDetailsObject = getDataNode(userProfile);
+        JsonNode userInfoObject = getDataNode(userProfile);
 
-        boolean isAnonymousUser = getIntValue(userDetailsObject, "uid_type") == 14;
+        boolean isAnonymousUser = getIntValue(userInfoObject, "uid_type") == 14;
         String anonymousUserName = "匿名用户";
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.UID))
-                .username(isAnonymousUser ? anonymousUserName : getStringValue(userDetailsObject, Keys.USERINFO.SCREENNAME))
-                .nickname(isAnonymousUser ? anonymousUserName : getStringValue(userDetailsObject, Keys.USERINFO.SCREENNAME))
-                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
-                .remark(getStringValue(userDetailsObject, Keys.USERINFO.DESCRIPTION))
-                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.GENDER)))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.UID))
+                .username(isAnonymousUser ? anonymousUserName : getStringValue(userInfoObject, Keys.USERINFO.SCREENNAME))
+                .nickname(isAnonymousUser ? anonymousUserName : getStringValue(userInfoObject, Keys.USERINFO.SCREENNAME))
+                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
+                .remark(getStringValue(userInfoObject, Keys.USERINFO.DESCRIPTION))
+                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.GENDER)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -111,7 +111,7 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam("client_key", config.getClientId())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())

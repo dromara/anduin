@@ -10,7 +10,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.HttpHeader;
@@ -89,7 +89,7 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @return AuthResponse
      */
     @Override
-    public AuthResponse<AuthUserDetails> login(AuthCallback authCallback) {
+    public AuthResponse<AuthUserInfo> login(AuthCallback authCallback) {
         try {
             validateCode(authCallback);
             if (!config.isIgnoreCheckState()) {
@@ -97,8 +97,8 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
             }
 
             AuthToken authToken = this.getAccessToken(authCallback);
-            AuthUserDetails user = this.getUserDetails(authToken);
-            return AuthResponse.<AuthUserDetails>builder().code(AuthResponseStatus.SUCCESS.getCode()).data(user).build();
+            AuthUserInfo user = this.getUserInfo(authToken);
+            return AuthResponse.<AuthUserInfo>builder().code(AuthResponseStatus.SUCCESS.getCode()).data(user).build();
         } catch (Exception e) {
             log.error("Failed to login with oauth authorization.", e);
             return this.responseError(e);
@@ -112,7 +112,7 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @param e 具体的异常
      * @return AuthResponse
      */
-    AuthResponse<AuthUserDetails> responseError(Exception e) {
+    AuthResponse<AuthUserInfo> responseError(Exception e) {
         int errorCode = AuthResponseStatus.FAILURE.getCode();
         String errorMsg = e.getMessage();
         if (e instanceof AuthException) {
@@ -122,7 +122,7 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
                 errorMsg = authException.getErrorMsg();
             }
         }
-        return AuthResponse.<AuthUserDetails>builder().code(errorCode).message(errorMsg).build();
+        return AuthResponse.<AuthUserInfo>builder().code(errorCode).message(errorMsg).build();
     }
 
     /**
@@ -180,7 +180,7 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @param authToken token
      * @return 返回获取userInfo的url
      */
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo()).queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken()).build();
     }
 
@@ -275,8 +275,8 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @param authToken token封装
      * @return Response
      */
-    protected String doPostUserDetails(AuthToken authToken) {
-        return UnifiedHttpClient.getAdapter().post(userDetailsUrl(authToken)).getBody();
+    protected String doPostUserInfo(AuthToken authToken) {
+        return UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken)).getBody();
     }
 
     /**
@@ -285,12 +285,12 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @param authToken token封装
      * @return Response
      */
-    protected String doGetUserDetails(AuthToken authToken) {
-        return UnifiedHttpClient.getAdapter().get(userDetailsUrl(authToken)).getBody();
+    protected String doGetUserInfo(AuthToken authToken) {
+        return UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken)).getBody();
     }
 
-    protected String doGetUserDetails(AuthToken authToken, HttpHeader header) {
-        return UnifiedHttpClient.getAdapter().get(userDetailsUrl(authToken), null, header, false).getBody();
+    protected String doGetUserInfo(AuthToken authToken, HttpHeader header) {
+        return UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken), null, header, false).getBody();
     }
 
     /**

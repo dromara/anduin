@@ -9,7 +9,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -91,7 +91,7 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String accessToken = authToken.getAccessToken();
         String response = UnifiedHttpClient.getAdapter().get(source.userInfo(), null, new HttpHeader()
                 .add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON)
@@ -100,15 +100,15 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
         JsonNode responseObject = toNode(response);
         validateResponse(responseObject);
 
-        JsonNode userDetailsObject = getDataNode(responseObject);
+        JsonNode userInfoObject = getDataNode(responseObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(responseObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.UNION_ID))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+        return AuthUserInfo.builder()
+                .rawUserInfo(responseObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.UNION_ID))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

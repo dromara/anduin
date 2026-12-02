@@ -7,7 +7,7 @@ import org.dromara.anduin.constant.MediaType;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.http.HttpHeader;
 import org.dromara.anduin.http.UnifiedHttpClient;
 import org.dromara.anduin.http.UrlBuilder;
@@ -121,7 +121,7 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         Map<String, String> queryParams = new HashMap<>(5);
         queryParams.put("include_entities", Boolean.toString(true));
         queryParams.put("include_email", Boolean.toString(true));
@@ -137,27 +137,27 @@ public class AuthTwitterRequest extends AuthDefaultRequest {
         HttpHeader header = new HttpHeader();
         header.add(HttpHeaders.AUTHORIZATION, headerString);
 
-        String response = UnifiedHttpClient.getAdapter().get(userDetailsUrl(authToken), null, header, false).getBody();
-        JsonNode userDetailsObject = toNode(response);
+        String response = UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken), null, header, false).getBody();
+        JsonNode userInfoObject = toNode(response);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, "id_str"))
-                .username(getStringValue(userDetailsObject, Keys.USERINFO.SCREENNAME))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
-                .remark(getStringValue(userDetailsObject, Keys.USERINFO.DESCRIPTION))
-                .avatar(getStringValue(userDetailsObject, "profile_image_url_https"))
-                .blog(getStringValue(userDetailsObject, Keys.USERINFO.URL))
-                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
-                .avatar(getStringValue(userDetailsObject, "profile_image_url"))
-                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, "id_str"))
+                .username(getStringValue(userInfoObject, Keys.USERINFO.SCREENNAME))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .remark(getStringValue(userInfoObject, Keys.USERINFO.DESCRIPTION))
+                .avatar(getStringValue(userInfoObject, "profile_image_url_https"))
+                .blog(getStringValue(userInfoObject, Keys.USERINFO.URL))
+                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
+                .avatar(getStringValue(userInfoObject, "profile_image_url"))
+                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
                 .source(source.toString())
                 .token(authToken)
                 .build();
     }
 
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam("include_entities", true)
                 .queryParam("include_email", true)

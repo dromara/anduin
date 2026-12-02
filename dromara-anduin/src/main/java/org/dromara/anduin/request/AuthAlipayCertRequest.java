@@ -15,7 +15,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
@@ -96,7 +96,7 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String accessToken = authToken.getAccessToken();
         AlipayUserInfoShareRequest request = new AlipayUserInfoShareRequest();
         AlipayUserInfoShareResponse response = null;
@@ -112,8 +112,8 @@ public class AuthAlipayCertRequest extends AbstractAuthAlipayRequest {
         String province = response.getProvince(), city = response.getCity();
         String location = String.format("%s %s", StringUtils.isEmpty(province) ? "" : province, StringUtils.isEmpty(city) ? "" : city);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(toNode(JsonUtils.toJson(response)))
+        return AuthUserInfo.builder()
+                .rawUserInfo(toNode(JsonUtils.toJson(response)))
                 .uuid(response.getOpenId())
                 .username(StringUtils.isEmpty(response.getUserName()) ? response.getNickName() : response.getUserName())
                 .nickname(response.getNickName())

@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -67,24 +67,24 @@ public class AuthMiRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         // 获取用户信息
-        String userResponse = doGetUserDetails(authToken);
+        String userResponse = doGetUserInfo(authToken);
 
         JsonNode userProfile = toNode(userResponse);
         if (Keys.RESPONSE_FIELDS.ERROR.equalsIgnoreCase(getStringValue(userProfile, Keys.RESPONSE_FIELDS.RESULT))) {
             throw new AuthException(getStringValue(userProfile, Keys.USERINFO.DESCRIPTION));
         }
 
-        JsonNode userDetailsObject = getDataNode(userProfile);
+        JsonNode userInfoObject = getDataNode(userProfile);
 
-        AuthUserDetails authUserDetails = AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
+        AuthUserInfo authUserInfo = AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
                 .uuid(authToken.getOpenId())
-                .username(getStringValue(userDetailsObject, "miliaoNick"))
-                .nickname(getStringValue(userDetailsObject, "miliaoNick"))
-                .avatar(getStringValue(userDetailsObject, "miliaoIcon"))
-                .email(getStringValue(userDetailsObject, "mail"))
+                .username(getStringValue(userInfoObject, "miliaoNick"))
+                .nickname(getStringValue(userInfoObject, "miliaoNick"))
+                .avatar(getStringValue(userInfoObject, "miliaoIcon"))
+                .email(getStringValue(userInfoObject, "mail"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())
@@ -99,12 +99,12 @@ public class AuthMiRequest extends AuthDefaultRequest {
         JsonNode userEmailPhone = toNode(emailResponse);
         if (!Keys.RESPONSE_FIELDS.ERROR.equalsIgnoreCase(getStringValue(userEmailPhone, Keys.RESPONSE_FIELDS.RESULT))) {
             JsonNode emailPhone = getDataNode(userEmailPhone);
-            authUserDetails.setEmail(getStringValue(emailPhone, Keys.USERINFO.EMAIL));
+            authUserInfo.setEmail(getStringValue(emailPhone, Keys.USERINFO.EMAIL));
         } else {
             log.warn("小米开发平台暂时不对外开放用户手机及邮箱信息的获取");
         }
 
-        return authUserDetails;
+        return authUserInfo;
     }
 
     /**
@@ -143,7 +143,7 @@ public class AuthMiRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.PARAM.CLIENT_ID, config.getClientId())
                 .queryParam("token", authToken.getAccessToken())

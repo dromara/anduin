@@ -7,7 +7,7 @@ import org.dromara.anduin.constant.MediaType;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthLinkedinScope;
@@ -41,7 +41,7 @@ public class AuthLinkedinRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String accessToken = authToken.getAccessToken();
 
         HttpHeader header = new HttpHeader();
@@ -49,21 +49,21 @@ public class AuthLinkedinRequest extends AuthDefaultRequest {
         header.add(HttpHeaders.CONNECTION, "Keep-Alive");
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(accessToken));
 
-        String response = UnifiedHttpClient.getAdapter().get(userDetailsUrl(authToken), null, header, false).getBody();
+        String response = UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken), null, header, false).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
+        JsonNode userInfoObject = toNode(response);
 
-        validateResponse(userDetailsObject);
+        validateResponse(userInfoObject);
 
-        String userName = getUserName(userDetailsObject);
+        String userName = getUserName(userInfoObject);
         // 获取用户头像
-        String avatar = this.getAvatar(userDetailsObject);
+        String avatar = this.getAvatar(userInfoObject);
         // 获取用户邮箱地址
         String email = this.getUserEmail(accessToken);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
                 .username(userName)
                 .nickname(userName)
                 .avatar(avatar)
@@ -77,23 +77,23 @@ public class AuthLinkedinRequest extends AuthDefaultRequest {
     /**
      * 获取用户的真实名
      *
-     * @param userDetailsObject 用户json对象
+     * @param userInfoObject 用户json对象
      * @return 用户名
      */
-    private String getUserName(JsonNode userDetailsObject) {
+    private String getUserName(JsonNode userInfoObject) {
         String firstName;
         String lastName;
         // 获取firstName
-        if (containsKey(userDetailsObject, "localizedFirstName")) {
-            firstName = getStringValue(userDetailsObject, "localizedFirstName");
+        if (containsKey(userInfoObject, "localizedFirstName")) {
+            firstName = getStringValue(userInfoObject, "localizedFirstName");
         } else {
-            firstName = getStringValue(userDetailsObject, "firstName");
+            firstName = getStringValue(userInfoObject, "firstName");
         }
         // 获取lastName
-        if (containsKey(userDetailsObject, "localizedLastName")) {
-            lastName = getStringValue(userDetailsObject, "localizedLastName");
+        if (containsKey(userInfoObject, "localizedLastName")) {
+            lastName = getStringValue(userInfoObject, "localizedLastName");
         } else {
-            lastName = getUserName(userDetailsObject, "lastName");
+            lastName = getUserName(userInfoObject, "lastName");
         }
         return firstName + " " + lastName;
     }
@@ -101,11 +101,11 @@ public class AuthLinkedinRequest extends AuthDefaultRequest {
     /**
      * 获取用户的头像
      *
-     * @param userDetailsObject 用户json对象
+     * @param userInfoObject 用户json对象
      * @return 用户的头像地址
      */
-    private String getAvatar(JsonNode userDetailsObject) {
-        JsonNode profilePictureObject = getObjectNode(userDetailsObject, "profilePicture");
+    private String getAvatar(JsonNode userInfoObject) {
+        JsonNode profilePictureObject = getObjectNode(userInfoObject, "profilePicture");
         if (null == profilePictureObject || !containsKey(profilePictureObject, "displayImage~")) {
             return null;
         }
@@ -158,9 +158,9 @@ public class AuthLinkedinRequest extends AuthDefaultRequest {
         return null == handle ? null : getStringValue(handle, "emailAddress");
     }
 
-    private String getUserName(JsonNode userDetailsObject, String nameKey) {
+    private String getUserName(JsonNode userInfoObject, String nameKey) {
         String firstName;
-        JsonNode firstNameObj = getObjectNode(userDetailsObject, nameKey);
+        JsonNode firstNameObj = getObjectNode(userInfoObject, nameKey);
         JsonNode localizedObj = getObjectNode(firstNameObj, "localized");
         JsonNode preferredLocaleObj = getObjectNode(firstNameObj, "preferredLocale");
         firstName = getStringValue(localizedObj, getStringValue(preferredLocaleObj, "language") + "_" + getStringValue(preferredLocaleObj, Keys.USERINFO.COUNTRY));
@@ -212,7 +212,7 @@ public class AuthLinkedinRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam("projection", "(id,firstName,lastName,profilePicture(displayImage~:playableStreams))")
                 .build();

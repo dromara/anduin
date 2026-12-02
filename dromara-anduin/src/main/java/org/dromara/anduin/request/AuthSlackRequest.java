@@ -9,7 +9,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -60,19 +60,19 @@ public class AuthSlackRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         HttpHeader header = new HttpHeader()
                 .add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_FORM_URLENCODED)
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
         String userInfo = UnifiedHttpClient.getAdapter()
-                .get(userDetailsUrl(authToken), null, header, false).getBody();
+                .get(userInfoUrl(authToken), null, header, false).getBody();
         JsonNode object = toNode(userInfo);
         validateResponse(object);
         JsonNode user = getObjectNode(object, Keys.USERINFO.USER);
         JsonNode profile = getObjectNode(user, Keys.OAUTH2.SCOPES.PROFILE);
-        return AuthUserDetails.builder()
-                .rawUserDetails(user)
+        return AuthUserInfo.builder()
+                .rawUserInfo(user)
                 .uuid(getStringValue(user, Keys.USERINFO.ID))
                 .username(getStringValue(user, Keys.USERINFO.NAME))
                 .nickname(getStringValue(user, "real_name"))
@@ -121,7 +121,7 @@ public class AuthSlackRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userDetailsUrl(AuthToken authToken) {
+    public String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.USERINFO.USER, authToken.getUid())
                 .build();

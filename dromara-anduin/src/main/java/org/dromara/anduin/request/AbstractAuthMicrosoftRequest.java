@@ -9,7 +9,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.enums.scope.AuthMicrosoftScope;
@@ -69,7 +69,7 @@ public abstract class AbstractAuthMicrosoftRequest extends AuthDefaultRequest {
 
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String token = authToken.getAccessToken();
         String tokenType = authToken.getTokenType();
         String jwt = tokenType + " " + token;
@@ -77,18 +77,18 @@ public abstract class AbstractAuthMicrosoftRequest extends AuthDefaultRequest {
         HttpHeader header = new HttpHeader();
         header.add(HttpHeaders.AUTHORIZATION, jwt);
 
-        String response = UnifiedHttpClient.getAdapter().get(userDetailsUrl(authToken), null, header, false).getBody();
+        String response = UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken), null, header, false).getBody();
 
-        JsonNode userDetailsObject = toNode(response);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(response);
+        validateResponse(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
-                .username(getStringValue(userDetailsObject, "userPrincipalName"))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
-                .location(getStringValue(userDetailsObject, "officeLocation"))
-                .email(getStringValue(userDetailsObject, "mail"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
+                .username(getStringValue(userInfoObject, "userPrincipalName"))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
+                .location(getStringValue(userInfoObject, "officeLocation"))
+                .email(getStringValue(userInfoObject, "mail"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())
@@ -157,7 +157,7 @@ public abstract class AbstractAuthMicrosoftRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo()).build();
     }
 

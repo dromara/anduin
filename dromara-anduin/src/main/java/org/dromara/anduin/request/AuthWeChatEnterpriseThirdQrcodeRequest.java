@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.UnifiedHttpClient;
@@ -76,23 +76,23 @@ public class AuthWeChatEnterpriseThirdQrcodeRequest extends AbstractAuthWeChatEn
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
-        JsonNode response = validateResponse(doGetUserDetails(authToken));
-        return AuthUserDetails.builder()
-                .rawUserDetails(response)
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
+        JsonNode response = validateResponse(doGetUserInfo(authToken));
+        return AuthUserInfo.builder()
+                .rawUserInfo(response)
                 .build();
     }
 
     @Override
-    protected String doGetUserDetails(AuthToken authToken) {
+    protected String doGetUserInfo(AuthToken authToken) {
         Map<String, Object> params = new HashMap<>();
         params.put("auth_code", authToken.getCode());
 
-        return UnifiedHttpClient.getAdapter().post(this.userDetailsUrl(authToken), JsonUtils.toJson(params)).getBody();
+        return UnifiedHttpClient.getAdapter().post(this.userInfoUrl(authToken), JsonUtils.toJson(params)).getBody();
     }
 
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken()).
                 build();

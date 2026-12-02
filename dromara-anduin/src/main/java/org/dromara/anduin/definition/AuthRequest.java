@@ -3,7 +3,7 @@ package org.dromara.anduin.definition;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.request.AuthDefaultRequest;
@@ -47,7 +47,7 @@ public interface AuthRequest {
      * @return 用户信息
      * @see AuthDefaultRequest#getAccessToken(AuthCallback)
      */
-    AuthUserDetails getUserDetails(AuthToken authToken);
+    AuthUserInfo getUserInfo(AuthToken authToken);
 
     /**
      * 第三方登录
@@ -55,7 +55,7 @@ public interface AuthRequest {
      * @param authCallback 用于接收回调参数的实体
      * @return 返回登录成功后的用户信息
      */
-    default AuthResponse<AuthUserDetails> login(AuthCallback authCallback) {
+    default AuthResponse<AuthUserInfo> login(AuthCallback authCallback) {
         throw new AuthException(AuthResponseStatus.NOT_IMPLEMENTED);
     }
 

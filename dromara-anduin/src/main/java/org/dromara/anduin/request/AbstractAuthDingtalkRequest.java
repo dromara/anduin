@@ -6,7 +6,7 @@ import org.dromara.anduin.definition.AuthSource;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
 import org.dromara.anduin.http.UnifiedHttpClient;
@@ -42,29 +42,29 @@ public abstract class AbstractAuthDingtalkRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String code = authToken.getAccessCode();
 
         Map<String, String> params = new HashMap<>();
         params.put("tmp_auth_code", code);
 
-        String response = UnifiedHttpClient.getAdapter().post(userDetailsUrl(authToken), params, false).getBody();
+        String response = UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken), params, false).getBody();
 
         JsonNode responseObject = toNode(response);
         if (getIntValue(responseObject, Keys.RESPONSE_FIELDS.ERRCODE) != 0) {
             throw new AuthException(getStringValue(responseObject, Keys.RESPONSE_FIELDS.ERRMSG));
         }
 
-        JsonNode userDetailsObject = getObjectNode(responseObject, "user_info");
+        JsonNode userInfoObject = getObjectNode(responseObject, "user_info");
         AuthToken token = AuthToken.builder()
-                .openId(getStringValue(userDetailsObject, Keys.OAUTH2.SCOPES.OPENID))
-                .unionId(getStringValue(userDetailsObject, Keys.USERINFO.UNIONID))
+                .openId(getStringValue(userInfoObject, Keys.OAUTH2.SCOPES.OPENID))
+                .unionId(getStringValue(userInfoObject, Keys.USERINFO.UNIONID))
                 .build();
-        return AuthUserDetails.builder()
-                .rawUserDetails(userDetailsObject)
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.UNIONID))
-                .nickname(getStringValue(userDetailsObject, "nick"))
-                .username(getStringValue(userDetailsObject, "nick"))
+        return AuthUserInfo.builder()
+                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.UNIONID))
+                .nickname(getStringValue(userInfoObject, "nick"))
+                .username(getStringValue(userInfoObject, "nick"))
                 .gender(AuthUserGender.UNKNOWN)
                 .source(source.toString())
                 .token(token)
@@ -96,7 +96,7 @@ public abstract class AbstractAuthDingtalkRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         // 根据timestamp, appSecret计算签名值
         String timestamp = System.currentTimeMillis() + "";
         String urlEncodeSignature = GlobalAuthUtils.generateDingTalkSignature(config.getClientSecret(), timestamp);

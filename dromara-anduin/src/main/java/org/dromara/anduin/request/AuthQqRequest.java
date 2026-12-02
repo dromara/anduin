@@ -7,7 +7,7 @@ import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthResponse;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
@@ -50,9 +50,9 @@ public class AuthQqRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
         String openId = this.getOpenId(authToken);
-        String response = doGetUserDetails(authToken);
+        String response = doGetUserInfo(authToken);
         JsonNode object = toNode(response);
         if (getIntValue(object, "ret") != 0) {
             throw new AuthException(getStringValue(object, "msg"));
@@ -63,8 +63,8 @@ public class AuthQqRequest extends AuthDefaultRequest {
         }
 
         String location = String.format("%s-%s", getStringValue(object, Keys.USERINFO.PROVINCE), getStringValue(object, Keys.USERINFO.CITY));
-        return AuthUserDetails.builder()
-                .rawUserDetails(object)
+        return AuthUserInfo.builder()
+                .rawUserInfo(object)
                 .username(getStringValue(object, Keys.USERINFO.NICKNAME))
                 .nickname(getStringValue(object, Keys.USERINFO.NICKNAME))
                 .avatar(avatar)
@@ -109,7 +109,7 @@ public class AuthQqRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userDetailsUrl(AuthToken authToken) {
+    protected String userInfoUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam("oauth_consumer_key", config.getClientId())

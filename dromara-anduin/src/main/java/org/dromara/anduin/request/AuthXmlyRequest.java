@@ -5,7 +5,7 @@ import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
 import org.dromara.anduin.domain.AuthCallback;
 import org.dromara.anduin.domain.AuthToken;
-import org.dromara.anduin.domain.AuthUserDetails;
+import org.dromara.anduin.domain.AuthUserInfo;
 import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.enums.AuthUserGender;
 import org.dromara.anduin.exception.AuthException;
@@ -85,7 +85,7 @@ public class AuthXmlyRequest extends AuthDefaultRequest {
      * @see AuthDefaultRequest#getAccessToken(AuthCallback)
      */
     @Override
-    public AuthUserDetails getUserDetails(AuthToken authToken) {
+    public AuthUserInfo getUserInfo(AuthToken authToken) {
 
         Map<String, String> params = new TreeMap<>();
         params.put(Keys.OAUTH2.APP_KEY, config.getClientId());
@@ -97,14 +97,14 @@ public class AuthXmlyRequest extends AuthDefaultRequest {
 
         String rawUserInfo = UnifiedHttpClient.getAdapter().get(source.userInfo(), params, false).getBody();
 
-        JsonNode userDetailsObject = toNode(rawUserInfo);
-        validateResponse(userDetailsObject);
+        JsonNode userInfoObject = toNode(rawUserInfo);
+        validateResponse(userInfoObject);
 
-        return AuthUserDetails.builder()
-                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
-                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
-                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
-                .rawUserDetails(userDetailsObject)
+        return AuthUserInfo.builder()
+                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
+                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
+                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
+                .rawUserInfo(userInfoObject)
                 .source(source.toString())
                 .token(authToken)
                 .gender(AuthUserGender.UNKNOWN)
