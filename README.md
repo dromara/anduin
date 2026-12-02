@@ -1,5 +1,5 @@
 <p align="center">
-	
+
 </p>
 <p align="center">
 	<strong>Social Login, so easy.</strong>
@@ -23,7 +23,6 @@ Anduin 集成了诸如：Github、Gitee、支付宝、新浪微博、微信、Go
 
 Dromara Anduin 是Dromara开源社区维护的开源项目，基于`yadong.zhang/JustAuth v1.16.7`，MIT 协议
 
-
 ## 特点
 
 - 集成国内外数十家第三方平台，实现快速接入。
@@ -38,6 +37,7 @@ Dromara Anduin 是Dromara开源社区维护的开源项目，基于`yadong.zhang
 ### JDK 版本要求 >= 17
 
 ### 引入依赖
+
 ```xml
 <dependency>
     <groupId>org.dromara.anduin</groupId>
@@ -53,16 +53,18 @@ Dromara Anduin 是Dromara开源社区维护的开源项目，基于`yadong.zhang
 ```java
 //1. 创建授权request
 AuthRequest authRequest = new AuthGiteeRequest(AuthConfig.builder()
-        .clientId("clientId")
-        .clientSecret("clientSecret")
-        .redirectUri("redirectUri")
-        .build());
+                .clientId("clientId")
+                .clientSecret("clientSecret")
+                .redirectUri("redirectUri")
+                .build());
 
 //2. 生成登录授权URL
 //   生成state
 //   AuthStateUtils.createState()
 //   authRequest.authorize(AuthStateUtils.createState())
-authRequest.authorize("your state");
+authRequest.
+
+authorize("your state");
 
 //3. 授权登录回调
 // 授权登录后会返回code（auth_code（仅限支付宝））、state，1.8.0版本后，可以用AuthCallback类作为回调接口的参数
@@ -72,7 +74,9 @@ AuthCallback callback = AuthCallback.builder()
         .state("state")
         .build();
         
-authRequest.login(callback);
+authRequest.
+
+login(callback);
 ```
 
 #### AuthRequest Builder 方式一
@@ -82,13 +86,13 @@ authRequest.login(callback);
 ```java
 //创建授权request
 AuthRequest authRequest = AuthRequestBuilder.builder()
-    .source("github")
-    .authConfig(AuthConfig.builder()
-        .clientId("clientId")
-        .clientSecret("clientSecret")
-        .redirectUri("redirectUri")
-        .build())
-    .build();
+                .source("github")
+                .authConfig(AuthConfig.builder()
+                        .clientId("clientId")
+                        .clientSecret("clientSecret")
+                        .redirectUri("redirectUri")
+                        .build())
+                .build();
 ```
 
 #### AuthRequest Builder 方式二
@@ -98,17 +102,17 @@ AuthRequest authRequest = AuthRequestBuilder.builder()
 ```java
 //创建授权request
 AuthRequest authRequest = AuthRequestBuilder.builder()
-    .source("gitee")
-    .authConfig((source) -> {
-        // 通过 source 动态获取 AuthConfig
-        // 此处可以灵活的从 sql 中取配置也可以从配置文件中取配置
-        return AuthConfig.builder()
-            .clientId("clientId")
-            .clientSecret("clientSecret")
-            .redirectUri("redirectUri")
-            .build();
-    })
-    .build();
+                .source("gitee")
+                .authConfig((source) -> {
+                    // 通过 source 动态获取 AuthConfig
+                    // 此处可以灵活的从 sql 中取配置也可以从配置文件中取配置
+                    return AuthConfig.builder()
+                            .clientId("clientId")
+                            .clientSecret("clientSecret")
+                            .redirectUri("redirectUri")
+                            .build();
+                })
+                .build();
 ```
 
 #### AuthRequest Builder 方式支持自定义的平台
@@ -116,17 +120,18 @@ AuthRequest authRequest = AuthRequestBuilder.builder()
 ```java
 //创建授权request
 AuthRequest authRequest = AuthRequestBuilder.builder()
-    // 关键点：将自定义实现的 AuthSource 配置上
-    .extendSource(AuthExtendSource.values())
-    // source 对应 AuthExtendSource 中的枚举 name
-    .source("other")
-    // ... 其他内容不变，参考上面的示例
-    .build();
+                // 关键点：将自定义实现的 AuthSource 配置上
+                .extendSource(AuthExtendSource.values())
+                // source 对应 AuthExtendSource 中的枚举 name
+                .source("other")
+                // ... 其他内容不变，参考上面的示例
+                .build();
 ```
 
 ### 使用 AuthClient 统一门面
 
-`AuthClient` 无需 Spring 等框架依赖。初始化一次后，统一按平台名生成授权地址和处理登录回调；Spring 项目也可以自行将其注册为 Bean。
+`AuthClient` 无需 Spring 等框架依赖。初始化一次后，统一按平台名生成授权地址和处理登录回调；Spring 项目也可以自行将其注册为
+Bean。
 
 ```java
 import java.util.Map;
@@ -158,18 +163,24 @@ AuthUser authUserDetails = response.getData();
 // 校验本地账号状态后，再创建应用会话或签发 token。
 ```
 
-- 特殊平台回调应完整绑定到 `AuthCallback`，再调用 `client.login(source, callback)`；不要丢弃 Twitter 的 `oauth_token` / `oauth_verifier`、Apple 的 `user` 等字段。`code/state` 重载仅适用于普通授权码回调。
+- 特殊平台回调应完整绑定到 `AuthCallback`，再调用 `client.login(source, callback)`；不要丢弃 Twitter 的 `oauth_token` /
+  `oauth_verifier`、Apple 的 `user` 等字段。`code/state` 重载仅适用于普通授权码回调。
 - 使用 `client.getAuthRequest(source)` 可访问底层刷新 token、撤销授权等能力。每次调用创建新的请求实例，不缓存请求对象。
-- 未配置缓存时沿用 SDK 的进程内 state 缓存；集群部署必须通过双参数构造方法提供共享缓存，授权和回调使用同一缓存。门面不会关闭或覆盖现有 state 校验配置。
-- 门面仅支持 SDK 内置平台；自定义平台需实现对应请求并使用底层 `AuthRequestBuilder` 扩展入口。平台名忽略大小写，遵循现有 `AuthRequestBuilder` 的平台名称，不提供若依平台别名；重复的大小写配置键会被拒绝。
+- 未配置缓存时沿用 SDK 的进程内 state 缓存；集群部署必须通过双参数构造方法提供共享缓存，授权和回调使用同一缓存。门面不会关闭或覆盖现有
+  state 校验配置。
+- 门面仅支持 SDK 内置平台；自定义平台需实现对应请求并使用底层 `AuthRequestBuilder` 扩展入口。平台名忽略大小写，遵循现有
+  `AuthRequestBuilder` 的平台名称，不提供若依平台别名；重复的大小写配置键会被拒绝。
 - 构建时复制配置 Map 的结构，但不深拷贝 `AuthConfig`。构建后不要并发修改配置对象；配置变更时创建新的客户端。
-- 第三方认证成功不等于本地账号登录完成；本地绑定、账号状态及应用会话由业务方负责。原有 Builder 和直接使用 `AuthRequest` 的方式不受影响。
+- 第三方认证成功不等于本地账号登录完成；本地绑定、账号状态及应用会话由业务方负责。原有 Builder 和直接使用 `AuthRequest`
+  的方式不受影响。
 
 ### 平台能力、依赖与部署说明
 
 - [完整内置平台能力表与集成指南](docs/integration.md)：逐个平台列出授权、登录、刷新、撤销实现，追溯继承方法，并区分源码支持、离线测试与真实平台验证。
-- Commons Lang、Commons Collections、Guava、Jackson 3 和 Caffeine 作为核心依赖传递引入；支付宝 SDK、Apple 的 JJWT/Bouncy Castle 为可选平台依赖，使用相应平台前按指南在消费方显式声明。
-- 默认缓存为进程内共享缓存，写入后 **5 分钟**过期，不支持跨节点共享。集群需实现 `AuthStateCache` 并注入双参数构造方法；指南提供不依赖框架的 Redis 命令伪代码和 TTL、日志及 state 非原子消费约束。
+- Commons Lang、Commons Collections、Guava、Jackson 3 和 Caffeine 作为核心依赖传递引入；支付宝 SDK、Apple 的 JJWT/Bouncy
+  Castle 为可选平台依赖，使用相应平台前按指南在消费方显式声明。
+- 默认缓存为进程内共享缓存，写入后 **5 分钟**过期，不支持跨节点共享。集群需实现 `AuthStateCache` 并注入双参数构造方法；指南提供不依赖框架的
+  Redis 命令伪代码和 TTL、日志及 state 非原子消费约束。
 - 注意当前 AFDIAN 映射、QQ 小程序 Builder 入口、Apple 配置生命周期等限制；不能将“有实现”理解为“已完成真实平台联调”。
 
 ## 更新日志

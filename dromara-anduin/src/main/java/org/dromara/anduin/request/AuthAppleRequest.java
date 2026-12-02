@@ -85,12 +85,12 @@ public class AuthAppleRequest extends AuthDefaultRequest {
         String[] idToken = authToken.getIdToken().split("\\.");
         String payload = new String(urlDecoder.decode(idToken[1]));
 
-        JsonNode userInfoObject = toNode(payload);
+        JsonNode userDetailsObject = toNode(payload);
         // https://developer.apple.com/documentation/sign_in_with_apple/sign_in_with_apple_rest_api/authenticating_users_with_sign_in_with_apple#3383773
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
                 .username(authToken.getUsername())
                 .token(authToken)
                 .source(source.toString())

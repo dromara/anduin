@@ -77,22 +77,22 @@ public class AuthWeChatEnterpriseThirdQrcodeRequest extends AbstractAuthWeChatEn
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        JsonNode response = validateResponse(doGetUserInfo(authToken));
+        JsonNode response = validateResponse(doGetUserDetails(authToken));
         return AuthUserDetails.builder()
-                .rawUserInfo(response)
+                .rawUserDetails(response)
                 .build();
     }
 
     @Override
-    protected String doGetUserInfo(AuthToken authToken) {
+    protected String doGetUserDetails(AuthToken authToken) {
         Map<String, Object> params = new HashMap<>();
         params.put("auth_code", authToken.getCode());
 
-        return UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken), JsonUtils.toJson(params)).getBody();
+        return UnifiedHttpClient.getAdapter().post(this.userDetailsUrl(authToken), JsonUtils.toJson(params)).getBody();
     }
 
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken()).
                 build();

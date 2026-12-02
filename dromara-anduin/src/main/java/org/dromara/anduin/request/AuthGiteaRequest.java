@@ -47,7 +47,7 @@ public class AuthGiteaRequest extends AbstractAuthServerRequest {
     public AuthUserDetails getUserDetails(AuthToken authToken) {
         JsonNode object = getUserInfoObject(authToken);
         return AuthUserDetails.builder()
-                .rawUserInfo(object)
+                .rawUserDetails(object)
                 .uuid(String.valueOf(getIntValue(object, Keys.USERINFO.ID)))
                 .username(firstNotEmpty(object, Keys.USERINFO.NAME, "login"))
                 .nickname(firstNotEmpty(object, "preferred_username", "full_name", "login"))
@@ -64,7 +64,7 @@ public class AuthGiteaRequest extends AbstractAuthServerRequest {
                 .add(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON)
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
         return parseResponse(httpClient()
-                .get(userInfoUrl(authToken), null, header, false));
+                .get(userDetailsUrl(authToken), null, header, false));
     }
 
 }

@@ -180,7 +180,7 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @param authToken token
      * @return 返回获取userInfo的url
      */
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo()).queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken()).build();
     }
 
@@ -275,8 +275,8 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @param authToken token封装
      * @return Response
      */
-    protected String doPostUserInfo(AuthToken authToken) {
-        return UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken)).getBody();
+    protected String doPostUserDetails(AuthToken authToken) {
+        return UnifiedHttpClient.getAdapter().post(userDetailsUrl(authToken)).getBody();
     }
 
     /**
@@ -285,12 +285,12 @@ public abstract class AuthDefaultRequest extends AbstractAuthRequest {
      * @param authToken token封装
      * @return Response
      */
-    protected String doGetUserInfo(AuthToken authToken) {
-        return UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken)).getBody();
+    protected String doGetUserDetails(AuthToken authToken) {
+        return UnifiedHttpClient.getAdapter().get(userDetailsUrl(authToken)).getBody();
     }
 
-    protected String doGetUserInfo(AuthToken authToken, HttpHeader header) {
-        return UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken), null, header, false).getBody();
+    protected String doGetUserDetails(AuthToken authToken, HttpHeader header) {
+        return UnifiedHttpClient.getAdapter().get(userDetailsUrl(authToken), null, header, false).getBody();
     }
 
     /**

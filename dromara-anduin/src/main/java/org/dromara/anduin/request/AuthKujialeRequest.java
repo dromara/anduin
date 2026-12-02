@@ -84,14 +84,14 @@ public class AuthKujialeRequest extends AuthDefaultRequest {
         if (!"0".equals(getStringValue(responseObject, "c"))) {
             throw new AuthException(getStringValue(responseObject, "m"));
         }
-        JsonNode userInfoObject = getObjectNode(responseObject, "d");
+        JsonNode userDetailsObject = getObjectNode(responseObject, "d");
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .username(getStringValue(userInfoObject, "userName"))
-                .nickname(getStringValue(userInfoObject, "userName"))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR))
-                .uuid(getStringValue(userInfoObject, "openId"))
+                .rawUserDetails(userDetailsObject)
+                .username(getStringValue(userDetailsObject, "userName"))
+                .nickname(getStringValue(userDetailsObject, "userName"))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR))
+                .uuid(getStringValue(userDetailsObject, "openId"))
                 .token(authToken)
                 .source(source.toString())
                 .build();

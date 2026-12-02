@@ -100,15 +100,15 @@ public class AuthFeishuRequest extends AuthDefaultRequest {
         JsonNode responseObject = toNode(response);
         validateResponse(responseObject);
 
-        JsonNode userInfoObject = getDataNode(responseObject);
+        JsonNode userDetailsObject = getDataNode(responseObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(responseObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.UNION_ID))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .rawUserDetails(responseObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.UNION_ID))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

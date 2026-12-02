@@ -60,7 +60,7 @@ public class AuthTaobaoRequest extends AuthDefaultRequest {
 
         String nick = GlobalAuthUtils.urlDecode(getStringValue(accessTokenObject, "taobao_user_nick"));
         return AuthUserDetails.builder()
-                .rawUserInfo(accessTokenObject)
+                .rawUserDetails(accessTokenObject)
                 .uuid(StringUtils.isEmpty(authToken.getUid()) ? authToken.getOpenId() : authToken.getUid())
                 .username(nick)
                 .nickname(nick)

@@ -48,22 +48,22 @@ public class AuthGitlabRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserInfo(authToken);
+        String response = doGetUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
-                .blog(getStringValue(userInfoObject, "web_url"))
-                .company(getStringValue(userInfoObject, "organization"))
-                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
-                .remark(getStringValue(userInfoObject, "bio"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
+                .blog(getStringValue(userDetailsObject, "web_url"))
+                .company(getStringValue(userDetailsObject, "organization"))
+                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+                .remark(getStringValue(userDetailsObject, "bio"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

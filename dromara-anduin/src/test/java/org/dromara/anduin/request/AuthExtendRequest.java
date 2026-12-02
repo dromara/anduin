@@ -4,7 +4,10 @@ import org.dromara.anduin.config.AuthConfig;
 import org.dromara.anduin.config.AuthExtendSource;
 import org.dromara.anduin.constant.Keys;
 import org.dromara.anduin.definition.AuthStateCache;
-import org.dromara.anduin.domain.*;
+import org.dromara.anduin.domain.AuthCallback;
+import org.dromara.anduin.domain.AuthResponse;
+import org.dromara.anduin.domain.AuthToken;
+import org.dromara.anduin.domain.AuthUserDetails;
 import org.dromara.anduin.enums.AuthResponseStatus;
 import org.dromara.anduin.enums.AuthUserGender;
 

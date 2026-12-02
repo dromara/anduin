@@ -70,9 +70,9 @@ public class AuthTopIamRequest extends AbstractAuthServerRequest {
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
         JsonNode object = parseResponse(httpClient()
-                .get(userInfoUrl(authToken), null, header, false));
+                .get(userDetailsUrl(authToken), null, header, false));
         return AuthUserDetails.builder()
-                .rawUserInfo(object)
+                .rawUserDetails(object)
                 .uuid(getStringValue(object, Keys.USERINFO.SUB))
                 .username(getStringValue(object, "preferred_username"))
                 .nickname(firstNotEmpty(object, Keys.USERINFO.NICKNAME, Keys.USERINFO.NAME, "preferred_username"))

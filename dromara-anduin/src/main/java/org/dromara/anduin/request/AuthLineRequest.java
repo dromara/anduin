@@ -51,17 +51,17 @@ public class AuthLineRequest extends AuthDefaultRequest {
         header.add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_FORM_URLENCODED);
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
-        String response = doGetUserInfo(authToken, header);
+        String response = doGetUserDetails(authToken, header);
 
-        JsonNode userInfoObject = toNode(response);
+        JsonNode userDetailsObject = toNode(response);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, "userId"))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
-                .avatar(getStringValue(userInfoObject, "pictureUrl"))
-                .remark(getStringValue(userInfoObject, "statusMessage"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, "userId"))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
+                .avatar(getStringValue(userDetailsObject, "pictureUrl"))
+                .remark(getStringValue(userDetailsObject, "statusMessage"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())
@@ -119,7 +119,7 @@ public class AuthLineRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userInfoUrl(AuthToken authToken) {
+    public String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.USERINFO.USER, authToken.getUid())
                 .build();

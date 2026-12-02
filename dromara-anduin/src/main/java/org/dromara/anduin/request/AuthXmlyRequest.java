@@ -97,14 +97,14 @@ public class AuthXmlyRequest extends AuthDefaultRequest {
 
         String rawUserInfo = UnifiedHttpClient.getAdapter().get(source.userInfo(), params, false).getBody();
 
-        JsonNode userInfoObject = toNode(rawUserInfo);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(rawUserInfo);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
-                .rawUserInfo(userInfoObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
+                .rawUserDetails(userDetailsObject)
                 .source(source.toString())
                 .token(authToken)
                 .gender(AuthUserGender.UNKNOWN)

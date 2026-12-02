@@ -43,15 +43,15 @@ public class AuthAliyunRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userInfo = doGetUserInfo(authToken);
+        String userInfo = doGetUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(userInfo);
+        JsonNode userDetailsObject = toNode(userInfo);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
-                .username(getStringValue(userInfoObject, "login_name"))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
+                .username(getStringValue(userDetailsObject, "login_name"))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

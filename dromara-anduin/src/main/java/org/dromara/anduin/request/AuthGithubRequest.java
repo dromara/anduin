@@ -57,20 +57,20 @@ public class AuthGithubRequest extends AuthDefaultRequest {
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.token(authToken.getAccessToken()));
         String response = UnifiedHttpClient.getAdapter().get(UrlBuilder.fromBaseUrl(source.userInfo()).build(), null, header, false).getBody();
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(containsKey(userInfoObject, Keys.RESPONSE_FIELDS.ERROR), getStringValue(userInfoObject, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(containsKey(userDetailsObject, Keys.RESPONSE_FIELDS.ERROR), getStringValue(userDetailsObject, Keys.RESPONSE_FIELDS.ERROR_DESCRIPTION));
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .username(getStringValue(userInfoObject, "login"))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
-                .blog(getStringValue(userInfoObject, "blog"))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .company(getStringValue(userInfoObject, Keys.USERINFO.COMPANY))
-                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
-                .remark(getStringValue(userInfoObject, "bio"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .username(getStringValue(userDetailsObject, "login"))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
+                .blog(getStringValue(userDetailsObject, "blog"))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .company(getStringValue(userDetailsObject, Keys.USERINFO.COMPANY))
+                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+                .remark(getStringValue(userDetailsObject, "bio"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

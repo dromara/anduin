@@ -69,15 +69,15 @@ public class AuthStackOverflowRequest extends AuthDefaultRequest {
         validateResponse(object);
 
         JsonNode items = getArrayNode(object, "items");
-        JsonNode userInfoObject = items.asArray().get(0);
+        JsonNode userDetailsObject = items.asArray().get(0);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.USER_ID))
-                .avatar(getStringValue(userInfoObject, "profile_image"))
-                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
-                .nickname(getStringValue(userInfoObject, "display_name"))
-                .blog(getStringValue(userInfoObject, "website_url"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.USER_ID))
+                .avatar(getStringValue(userDetailsObject, "profile_image"))
+                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
+                .nickname(getStringValue(userDetailsObject, "display_name"))
+                .blog(getStringValue(userDetailsObject, "website_url"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

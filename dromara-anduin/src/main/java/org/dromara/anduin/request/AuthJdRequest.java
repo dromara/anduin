@@ -58,20 +58,20 @@ public class AuthJdRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doPostUserInfo(authToken);
+        String response = doPostUserDetails(authToken);
 
         JsonNode responseObject = toNode(response);
         this.checkResponse(responseObject);
 
-        JsonNode userInfoObject = this.getUserDataJsonObject(responseObject);
+        JsonNode userDetailsObject = this.getUserDataJsonObject(responseObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
+                .rawUserDetails(userDetailsObject)
                 .uuid(authToken.getOpenId())
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .avatar(getStringValue(userInfoObject, "imageUrl"))
-                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, "gendar")))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .avatar(getStringValue(userDetailsObject, "imageUrl"))
+                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, "gendar")))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -143,7 +143,7 @@ public class AuthJdRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userInfoUrl(AuthToken authToken) {
+    public String userDetailsUrl(AuthToken authToken) {
         UrlBuilder urlBuilder = UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam(Keys.OAUTH2.APP_KEY, config.getClientId())

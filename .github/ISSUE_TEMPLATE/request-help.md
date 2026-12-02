@@ -7,7 +7,6 @@ assignees: ''
 
 ---
 
-
 ## Issue description
 
 ## Environment

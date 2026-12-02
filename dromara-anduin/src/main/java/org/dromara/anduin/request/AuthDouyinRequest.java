@@ -44,13 +44,13 @@ public class AuthDouyinRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserInfo(authToken);
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
-        JsonNode userInfoDataObject = JsonNodeUtils.findObjectNode(userInfoObject, Keys.RESPONSE_FIELDS.DATA);
+        String response = doGetUserDetails(authToken);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
+        JsonNode userInfoDataObject = JsonNodeUtils.findObjectNode(userDetailsObject, Keys.RESPONSE_FIELDS.DATA);
         authToken.setUnionId(getStringValue(userInfoDataObject, Keys.USERINFO.UNION_ID));
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoDataObject)
+                .rawUserDetails(userInfoDataObject)
                 .uuid(getStringValue(userInfoDataObject, Keys.USERINFO.UNION_ID))
                 .username(getStringValue(userInfoDataObject, Keys.USERINFO.NICKNAME))
                 .nickname(getStringValue(userInfoDataObject, Keys.USERINFO.NICKNAME))
@@ -150,7 +150,7 @@ public class AuthDouyinRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam(Keys.OAUTH2.OPEN_ID, authToken.getOpenId())

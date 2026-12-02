@@ -99,17 +99,17 @@ public class AuthFigmaRequest extends AuthDefaultRequest {
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
         HttpHeader header = new HttpHeader().add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
-        String response = UnifiedHttpClient.getAdapter().get(super.userInfoUrl(authToken), null, header, false).getBody();
-        JsonNode userInfoObject = toNode(response);
+        String response = UnifiedHttpClient.getAdapter().get(super.userDetailsUrl(authToken), null, header, false).getBody();
+        JsonNode userDetailsObject = toNode(response);
 
-        validateResponse(userInfoObject);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .username(getStringValue(userInfoObject, "handle"))
-                .avatar(getStringValue(userInfoObject, "img_url"))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .username(getStringValue(userDetailsObject, "handle"))
+                .avatar(getStringValue(userDetailsObject, "img_url"))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
                 .token(authToken)
                 .source(source.toString())
                 .build();

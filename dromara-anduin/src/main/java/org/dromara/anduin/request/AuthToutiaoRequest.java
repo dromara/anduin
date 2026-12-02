@@ -45,25 +45,25 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userResponse = doGetUserInfo(authToken);
+        String userResponse = doGetUserDetails(authToken);
 
         JsonNode userProfile = toNode(userResponse);
 
         validateResponse(userProfile);
 
-        JsonNode userInfoObject = getDataNode(userProfile);
+        JsonNode userDetailsObject = getDataNode(userProfile);
 
-        boolean isAnonymousUser = getIntValue(userInfoObject, "uid_type") == 14;
+        boolean isAnonymousUser = getIntValue(userDetailsObject, "uid_type") == 14;
         String anonymousUserName = "匿名用户";
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.UID))
-                .username(isAnonymousUser ? anonymousUserName : getStringValue(userInfoObject, Keys.USERINFO.SCREENNAME))
-                .nickname(isAnonymousUser ? anonymousUserName : getStringValue(userInfoObject, Keys.USERINFO.SCREENNAME))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
-                .remark(getStringValue(userInfoObject, Keys.USERINFO.DESCRIPTION))
-                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.GENDER)))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.UID))
+                .username(isAnonymousUser ? anonymousUserName : getStringValue(userDetailsObject, Keys.USERINFO.SCREENNAME))
+                .nickname(isAnonymousUser ? anonymousUserName : getStringValue(userDetailsObject, Keys.USERINFO.SCREENNAME))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
+                .remark(getStringValue(userDetailsObject, Keys.USERINFO.DESCRIPTION))
+                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.GENDER)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -111,7 +111,7 @@ public class AuthToutiaoRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam("client_key", config.getClientId())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())

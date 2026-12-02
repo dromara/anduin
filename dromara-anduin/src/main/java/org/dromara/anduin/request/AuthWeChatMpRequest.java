@@ -53,7 +53,7 @@ public class AuthWeChatMpRequest extends AuthDefaultRequest {
         String scope = authToken.getScope();
         if (!StringUtils.isEmpty(scope) && !scope.contains("snsapi_userinfo")) {
             return AuthUserDetails.builder()
-                    .rawUserInfo(JsonUtils.toNode(JsonUtils.toJson(authToken)))
+                    .rawUserDetails(JsonUtils.toNode(JsonUtils.toJson(authToken)))
                     .uuid(openId)
                     .snapshotUser(authToken.isSnapshotUser())
                     .token(authToken)
@@ -61,24 +61,24 @@ public class AuthWeChatMpRequest extends AuthDefaultRequest {
                     .build();
         }
 
-        String response = doGetUserInfo(authToken);
+        String response = doGetUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
-        String location = String.format("%s-%s-%s", getStringValue(userInfoObject, Keys.USERINFO.COUNTRY), getStringValue(userInfoObject, Keys.USERINFO.PROVINCE), getStringValue(userInfoObject, Keys.USERINFO.CITY));
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
+        String location = String.format("%s-%s-%s", getStringValue(userDetailsObject, Keys.USERINFO.COUNTRY), getStringValue(userDetailsObject, Keys.USERINFO.PROVINCE), getStringValue(userDetailsObject, Keys.USERINFO.CITY));
 
-        if (containsKey(userInfoObject, Keys.USERINFO.UNIONID)) {
-            authToken.setUnionId(getStringValue(userInfoObject, Keys.USERINFO.UNIONID));
+        if (containsKey(userDetailsObject, Keys.USERINFO.UNIONID)) {
+            authToken.setUnionId(getStringValue(userDetailsObject, Keys.USERINFO.UNIONID));
         }
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .avatar(getStringValue(userInfoObject, "headimgurl"))
+                .rawUserDetails(userDetailsObject)
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .avatar(getStringValue(userDetailsObject, "headimgurl"))
                 .location(location)
                 .uuid(openId)
                 .snapshotUser(authToken.isSnapshotUser())
-                .gender(AuthUserGender.getWechatRealGender(getStringValue(userInfoObject, Keys.USERINFO.SEX)))
+                .gender(AuthUserGender.getWechatRealGender(getStringValue(userDetailsObject, Keys.USERINFO.SEX)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -167,7 +167,7 @@ public class AuthWeChatMpRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam(Keys.OAUTH2.SCOPES.OPENID, authToken.getOpenId())

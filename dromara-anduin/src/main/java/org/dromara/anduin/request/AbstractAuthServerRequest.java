@@ -155,7 +155,7 @@ abstract class AbstractAuthServerRequest extends AuthDefaultRequest {
     }
 
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return serverEndpoint(source.userInfo());
     }
 

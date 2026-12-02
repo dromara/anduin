@@ -51,22 +51,22 @@ public class AuthPinterestRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userinfoUrl = userInfoUrl(authToken);
+        String userinfoUrl = userDetailsUrl(authToken);
         // TODO: 是否需要 .setFollowRedirects(true)
         String response = UnifiedHttpClient.getAdapter().get(userinfoUrl).getBody();
 
         JsonNode object = toNode(response);
         validateResponse(object);
-        JsonNode userInfoObject = getDataNode(object);
+        JsonNode userDetailsObject = getDataNode(object);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .avatar(getAvatarUrl(userInfoObject))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
-                .nickname(getStringValue(userInfoObject, "first_name") + " " + getStringValue(userInfoObject, "last_name"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .avatar(getAvatarUrl(userDetailsObject))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
+                .nickname(getStringValue(userDetailsObject, "first_name") + " " + getStringValue(userDetailsObject, "last_name"))
                 .gender(AuthUserGender.UNKNOWN)
-                .remark(getStringValue(userInfoObject, "bio"))
+                .remark(getStringValue(userDetailsObject, "bio"))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -104,7 +104,7 @@ public class AuthPinterestRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam("fields", "id,username,first_name,last_name,bio,image")

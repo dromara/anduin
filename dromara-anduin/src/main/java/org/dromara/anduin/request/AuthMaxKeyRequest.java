@@ -49,9 +49,9 @@ public class AuthMaxKeyRequest extends AbstractAuthServerRequest {
                 .add(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON)
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
         JsonNode object = parseResponse(httpClient()
-                .get(userInfoUrl(authToken), null, header, false));
+                .get(userDetailsUrl(authToken), null, header, false));
         return AuthUserDetails.builder()
-                .rawUserInfo(object)
+                .rawUserDetails(object)
                 .uuid(String.valueOf(getIntValue(object, "userId")))
                 .username(getStringValue(object, Keys.USERINFO.USERNAME))
                 .nickname(getStringValue(object, "displayName"))

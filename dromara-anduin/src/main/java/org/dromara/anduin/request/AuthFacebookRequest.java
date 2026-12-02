@@ -48,21 +48,21 @@ public class AuthFacebookRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserInfo(authToken);
+        String response = doGetUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .blog(getStringValue(userInfoObject, "link"))
-                .avatar(getUserPicture(userInfoObject))
-                .location(getStringValue(userInfoObject, "locale"))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
-                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.GENDER)))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .blog(getStringValue(userDetailsObject, "link"))
+                .avatar(getUserPicture(userDetailsObject))
+                .location(getStringValue(userDetailsObject, "locale"))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.GENDER)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -87,7 +87,7 @@ public class AuthFacebookRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam("fields", "id,name,birthday,gender,hometown,email,devices,picture.width(400),link")

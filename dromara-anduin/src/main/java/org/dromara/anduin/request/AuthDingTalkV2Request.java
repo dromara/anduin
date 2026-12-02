@@ -73,18 +73,18 @@ public class AuthDingTalkV2Request extends AuthDefaultRequest {
 
         String response = UnifiedHttpClient.getAdapter().get(this.source.userInfo(), null, header, false).getBody();
 
-        JsonNode userInfoObject = toNode(response);
+        JsonNode userDetailsObject = toNode(response);
 
-        authToken.setOpenId(getStringValue(userInfoObject, "openId"));
-        authToken.setUnionId(getStringValue(userInfoObject, "unionId"));
+        authToken.setOpenId(getStringValue(userDetailsObject, "openId"));
+        authToken.setUnionId(getStringValue(userDetailsObject, "unionId"));
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, "unionId"))
-                .username(getStringValue(userInfoObject, "nick"))
-                .nickname(getStringValue(userInfoObject, "nick"))
-                .avatar(getStringValue(userInfoObject, "avatarUrl"))
-                .snapshotUser(getBooleanValue(userInfoObject, "visitor"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, "unionId"))
+                .username(getStringValue(userDetailsObject, "nick"))
+                .nickname(getStringValue(userDetailsObject, "nick"))
+                .avatar(getStringValue(userDetailsObject, "avatarUrl"))
+                .snapshotUser(getBooleanValue(userDetailsObject, "visitor"))
                 .token(authToken)
                 .source(source.toString())
                 .build();

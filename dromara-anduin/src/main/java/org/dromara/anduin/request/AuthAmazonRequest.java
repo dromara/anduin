@@ -140,15 +140,15 @@ public class AuthAmazonRequest extends AuthDefaultRequest {
 
         String response = UnifiedHttpClient.getAdapter().get(this.source.userInfo(), new HashMap<>(0), header, false).getBody();
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.USER_ID))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.USER_ID))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .source(source.toString())
                 .token(authToken)
@@ -164,7 +164,7 @@ public class AuthAmazonRequest extends AuthDefaultRequest {
     }
 
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.USERINFO.USER_ID, authToken.getUserId())
                 .queryParam(Keys.USERINFO.SCREENNAME, authToken.getScreenName())

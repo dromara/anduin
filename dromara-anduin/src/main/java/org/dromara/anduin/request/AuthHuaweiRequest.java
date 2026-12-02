@@ -78,18 +78,18 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
 
         String response = UnifiedHttpClient.getAdapter().post(source.userInfo(), params, false).getBody();
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
-        AuthUserGender gender = getRealGender(userInfoObject);
+        AuthUserGender gender = getRealGender(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, "userID"))
-                .username(getStringValue(userInfoObject, "userName"))
-                .nickname(getStringValue(userInfoObject, "userName"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, "userID"))
+                .username(getStringValue(userDetailsObject, "userName"))
+                .nickname(getStringValue(userDetailsObject, "userName"))
                 .gender(gender)
-                .avatar(getStringValue(userInfoObject, "headPictureURL"))
+                .avatar(getStringValue(userDetailsObject, "headPictureURL"))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -148,7 +148,7 @@ public class AuthHuaweiRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam("nsp_ts", System.currentTimeMillis())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())

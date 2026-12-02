@@ -47,22 +47,22 @@ public class AuthGiteeRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userInfo = doGetUserInfo(authToken);
+        String userInfo = doGetUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(userInfo);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(userInfo);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .username(getStringValue(userInfoObject, "login"))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR_URL))
-                .blog(getStringValue(userInfoObject, "blog"))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .company(getStringValue(userInfoObject, Keys.USERINFO.COMPANY))
-                .location(getStringValue(userInfoObject, Keys.USERINFO.ADDRESS))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
-                .remark(getStringValue(userInfoObject, "bio"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .username(getStringValue(userDetailsObject, "login"))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR_URL))
+                .blog(getStringValue(userDetailsObject, "blog"))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .company(getStringValue(userDetailsObject, Keys.USERINFO.COMPANY))
+                .location(getStringValue(userDetailsObject, Keys.USERINFO.ADDRESS))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+                .remark(getStringValue(userDetailsObject, "bio"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

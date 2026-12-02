@@ -42,17 +42,17 @@ public class AuthMeituanRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doPostUserInfo(authToken);
+        String response = doPostUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.OAUTH2.SCOPES.OPENID))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.OAUTH2.SCOPES.OPENID))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())
@@ -115,7 +115,7 @@ public class AuthMeituanRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userInfoUrl(AuthToken authToken) {
+    public String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.APP_ID, config.getClientId())
                 .queryParam(Keys.OAUTH2.SECRET, config.getClientSecret())

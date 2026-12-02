@@ -209,7 +209,7 @@ public class AuthAlipayRequest extends AbstractAuthAlipayRequest {
         String location = String.format("%s %s", StringUtils.isEmpty(province) ? "" : province, StringUtils.isEmpty(city) ? "" : city);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(toNode(JsonUtils.toJson(response)))
+                .rawUserDetails(toNode(JsonUtils.toJson(response)))
                 .uuid(response.getUserId())
                 .username(StringUtils.isEmpty(response.getUserName()) ? response.getNickName() : response.getUserName())
                 .nickname(response.getNickName())

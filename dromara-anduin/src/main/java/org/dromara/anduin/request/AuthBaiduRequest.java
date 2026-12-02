@@ -50,19 +50,19 @@ public class AuthBaiduRequest extends AuthDefaultRequest {
      */
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userInfo = doGetUserInfo(authToken);
+        String userInfo = doGetUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(userInfo);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(userInfo);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(containsKey(userInfoObject, Keys.USERINFO.USERID) ? getStringValue(userInfoObject, Keys.USERINFO.USERID) : getStringValue(userInfoObject, Keys.OAUTH2.SCOPES.OPENID))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
-                .avatar(getAvatar(userInfoObject))
-                .remark(getStringValue(userInfoObject, "userdetail"))
-                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.SEX)))
+                .rawUserDetails(userDetailsObject)
+                .uuid(containsKey(userDetailsObject, Keys.USERINFO.USERID) ? getStringValue(userDetailsObject, Keys.USERINFO.USERID) : getStringValue(userDetailsObject, Keys.OAUTH2.SCOPES.OPENID))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
+                .avatar(getAvatar(userDetailsObject))
+                .remark(getStringValue(userDetailsObject, "userdetail"))
+                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.SEX)))
                 .token(authToken)
                 .source(source.toString())
                 .build();

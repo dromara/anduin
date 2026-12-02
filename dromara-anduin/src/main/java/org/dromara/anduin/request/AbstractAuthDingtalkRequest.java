@@ -48,23 +48,23 @@ public abstract class AbstractAuthDingtalkRequest extends AuthDefaultRequest {
         Map<String, String> params = new HashMap<>();
         params.put("tmp_auth_code", code);
 
-        String response = UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken), params, false).getBody();
+        String response = UnifiedHttpClient.getAdapter().post(userDetailsUrl(authToken), params, false).getBody();
 
         JsonNode responseObject = toNode(response);
         if (getIntValue(responseObject, Keys.RESPONSE_FIELDS.ERRCODE) != 0) {
             throw new AuthException(getStringValue(responseObject, Keys.RESPONSE_FIELDS.ERRMSG));
         }
 
-        JsonNode userInfoObject = getObjectNode(responseObject, "user_info");
+        JsonNode userDetailsObject = getObjectNode(responseObject, "user_info");
         AuthToken token = AuthToken.builder()
-                .openId(getStringValue(userInfoObject, Keys.OAUTH2.SCOPES.OPENID))
-                .unionId(getStringValue(userInfoObject, Keys.USERINFO.UNIONID))
+                .openId(getStringValue(userDetailsObject, Keys.OAUTH2.SCOPES.OPENID))
+                .unionId(getStringValue(userDetailsObject, Keys.USERINFO.UNIONID))
                 .build();
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.UNIONID))
-                .nickname(getStringValue(userInfoObject, "nick"))
-                .username(getStringValue(userInfoObject, "nick"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.UNIONID))
+                .nickname(getStringValue(userDetailsObject, "nick"))
+                .username(getStringValue(userDetailsObject, "nick"))
                 .gender(AuthUserGender.UNKNOWN)
                 .source(source.toString())
                 .token(token)
@@ -96,7 +96,7 @@ public abstract class AbstractAuthDingtalkRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         // 根据timestamp, appSecret计算签名值
         String timestamp = System.currentTimeMillis() + "";
         String urlEncodeSignature = GlobalAuthUtils.generateDingTalkSignature(config.getClientSecret(), timestamp);

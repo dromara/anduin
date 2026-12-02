@@ -48,18 +48,18 @@ public class AuthProginnRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String userInfo = doGetUserInfo(authToken);
+        String userInfo = doGetUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(userInfo);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(userInfo);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.UID))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.AVATAR))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.UID))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.AVATAR))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

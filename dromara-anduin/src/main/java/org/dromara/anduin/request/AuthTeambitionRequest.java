@@ -60,20 +60,20 @@ public class AuthTeambitionRequest extends AuthDefaultRequest {
 
         String response = UnifiedHttpClient.getAdapter().get(source.userInfo(), null, header, false).getBody();
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
-        authToken.setUid(getStringValue(userInfoObject, "_id"));
+        authToken.setUid(getStringValue(userDetailsObject, "_id"));
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, "_id"))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .avatar(getStringValue(userInfoObject, "avatarUrl"))
-                .blog(getStringValue(userInfoObject, "website"))
-                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, "_id"))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .avatar(getStringValue(userDetailsObject, "avatarUrl"))
+                .blog(getStringValue(userDetailsObject, "website"))
+                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

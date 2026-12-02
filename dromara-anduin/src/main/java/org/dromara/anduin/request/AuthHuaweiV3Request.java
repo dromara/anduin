@@ -92,16 +92,16 @@ public class AuthHuaweiV3Request extends AuthDefaultRequest {
 
             String response = UnifiedHttpClient.getAdapter().post(source.userInfo(), params, header, false).getBody();
 
-            JsonNode userInfoObject = toNode(response);
-            validateResponse(userInfoObject);
+            JsonNode userDetailsObject = toNode(response);
+            validateResponse(userDetailsObject);
 
             return AuthUserDetails.builder()
-                    .rawUserInfo(userInfoObject)
-                    .uuid(getStringValue(userInfoObject, "unionID"))
-                    .username(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
-                    .nickname(getStringValue(userInfoObject, Keys.USERINFO.DISPLAY_NAME))
+                    .rawUserDetails(userDetailsObject)
+                    .uuid(getStringValue(userDetailsObject, "unionID"))
+                    .username(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
+                    .nickname(getStringValue(userDetailsObject, Keys.USERINFO.DISPLAY_NAME))
                     .gender(AuthUserGender.UNKNOWN)
-                    .avatar(getStringValue(userInfoObject, "headPictureURL"))
+                    .avatar(getStringValue(userDetailsObject, "headPictureURL"))
                     .token(authToken)
                     .source(source.toString())
                     .build();
@@ -109,15 +109,15 @@ public class AuthHuaweiV3Request extends AuthDefaultRequest {
 
         String payload = new String(Base64.getUrlDecoder().decode(idToken.split("\\.")[1]), StandardCharsets.UTF_8);
 
-        JsonNode userInfoObject = toNode(payload);
+        JsonNode userDetailsObject = toNode(payload);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
                 .gender(AuthUserGender.UNKNOWN)
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.PICTURE))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.PICTURE))
                 .token(authToken)
                 .source(source.toString())
                 .build();

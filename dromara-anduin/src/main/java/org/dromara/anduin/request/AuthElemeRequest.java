@@ -107,13 +107,13 @@ public class AuthElemeRequest extends AuthDefaultRequest {
             throw new AuthException(getStringValue(error, Keys.USERINFO.MESSAGE));
         }
 
-        JsonNode userInfoObject = getObjectNode(responseObject, Keys.RESPONSE_FIELDS.RESULT);
+        JsonNode userDetailsObject = getObjectNode(responseObject, Keys.RESPONSE_FIELDS.RESULT);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, "userId"))
-                .username(getStringValue(userInfoObject, "userName"))
-                .nickname(getStringValue(userInfoObject, "userName"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, "userId"))
+                .username(getStringValue(userDetailsObject, "userName"))
+                .nickname(getStringValue(userDetailsObject, "userName"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

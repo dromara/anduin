@@ -235,7 +235,7 @@ public class AuthServerRequestTest {
             Assertions.assertEquals("42", user.getUuid());
             Assertions.assertEquals("april", user.getUsername());
             Assertions.assertEquals("April Wind", user.getNickname());
-            Assertions.assertInstanceOf(JsonNode.class, user.getRawUserInfo());
+            Assertions.assertInstanceOf(JsonNode.class, user.getRawUserDetails());
         } finally {
             server.stop(0);
         }

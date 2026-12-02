@@ -44,18 +44,18 @@ public class AuthRenrenRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserInfo(authToken);
+        String response = doGetUserDetails(authToken);
 
         JsonNode object = toNode(response);
-        JsonNode userInfoObject = getObjectNode(object, "response");
+        JsonNode userDetailsObject = getObjectNode(object, "response");
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .avatar(getAvatarUrl(userInfoObject))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .company(getCompany(userInfoObject))
-                .gender(getGender(userInfoObject))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .avatar(getAvatarUrl(userDetailsObject))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .company(getCompany(userDetailsObject))
+                .gender(getGender(userDetailsObject))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -118,7 +118,7 @@ public class AuthRenrenRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam("userId", authToken.getOpenId())

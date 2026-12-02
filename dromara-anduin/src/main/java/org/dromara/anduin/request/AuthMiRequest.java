@@ -69,22 +69,22 @@ public class AuthMiRequest extends AuthDefaultRequest {
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
         // 获取用户信息
-        String userResponse = doGetUserInfo(authToken);
+        String userResponse = doGetUserDetails(authToken);
 
         JsonNode userProfile = toNode(userResponse);
         if (Keys.RESPONSE_FIELDS.ERROR.equalsIgnoreCase(getStringValue(userProfile, Keys.RESPONSE_FIELDS.RESULT))) {
             throw new AuthException(getStringValue(userProfile, Keys.USERINFO.DESCRIPTION));
         }
 
-        JsonNode userInfoObject = getDataNode(userProfile);
+        JsonNode userDetailsObject = getDataNode(userProfile);
 
         AuthUserDetails authUserDetails = AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
+                .rawUserDetails(userDetailsObject)
                 .uuid(authToken.getOpenId())
-                .username(getStringValue(userInfoObject, "miliaoNick"))
-                .nickname(getStringValue(userInfoObject, "miliaoNick"))
-                .avatar(getStringValue(userInfoObject, "miliaoIcon"))
-                .email(getStringValue(userInfoObject, "mail"))
+                .username(getStringValue(userDetailsObject, "miliaoNick"))
+                .nickname(getStringValue(userDetailsObject, "miliaoNick"))
+                .avatar(getStringValue(userDetailsObject, "miliaoIcon"))
+                .email(getStringValue(userDetailsObject, "mail"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())
@@ -143,7 +143,7 @@ public class AuthMiRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.PARAM.CLIENT_ID, config.getClientId())
                 .queryParam("token", authToken.getAccessToken())

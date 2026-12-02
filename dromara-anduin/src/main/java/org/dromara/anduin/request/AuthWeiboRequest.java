@@ -63,23 +63,23 @@ public class AuthWeiboRequest extends AuthDefaultRequest {
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.oauth2(oauthParam));
         header.add("API-RemoteIP", IpUtils.getLocalIp());
 
-        String userInfo = UnifiedHttpClient.getAdapter().get(userInfoUrl(authToken), null, header, false).getBody();
+        String userInfo = UnifiedHttpClient.getAdapter().get(userDetailsUrl(authToken), null, header, false).getBody();
 
-        JsonNode userInfoObject = toNode(userInfo);
-        if (containsKey(userInfoObject, Keys.RESPONSE_FIELDS.ERROR)) {
-            throw new AuthException(getStringValue(userInfoObject, Keys.RESPONSE_FIELDS.ERROR));
+        JsonNode userDetailsObject = toNode(userInfo);
+        if (containsKey(userDetailsObject, Keys.RESPONSE_FIELDS.ERROR)) {
+            throw new AuthException(getStringValue(userDetailsObject, Keys.RESPONSE_FIELDS.ERROR));
         }
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.ID))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .avatar(getStringValue(userInfoObject, "profile_image_url"))
-                .blog(containsKey(userInfoObject, Keys.USERINFO.URL) ? "https://weibo.com/" + getStringValue(userInfoObject, "profile_url") : getStringValue(userInfoObject
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.ID))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .avatar(getStringValue(userDetailsObject, "profile_image_url"))
+                .blog(containsKey(userDetailsObject, Keys.USERINFO.URL) ? "https://weibo.com/" + getStringValue(userDetailsObject, "profile_url") : getStringValue(userDetailsObject
                         , Keys.USERINFO.URL))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.SCREENNAME))
-                .location(getStringValue(userInfoObject, Keys.USERINFO.LOCATION))
-                .remark(getStringValue(userInfoObject, Keys.USERINFO.DESCRIPTION))
-                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.GENDER)))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.SCREENNAME))
+                .location(getStringValue(userDetailsObject, Keys.USERINFO.LOCATION))
+                .remark(getStringValue(userDetailsObject, Keys.USERINFO.DESCRIPTION))
+                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.GENDER)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -92,7 +92,7 @@ public class AuthWeiboRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken())
                 .queryParam(Keys.USERINFO.UID, authToken.getUid())

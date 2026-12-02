@@ -66,13 +66,13 @@ public class AuthSlackRequest extends AuthDefaultRequest {
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
         String userInfo = UnifiedHttpClient.getAdapter()
-                .get(userInfoUrl(authToken), null, header, false).getBody();
+                .get(userDetailsUrl(authToken), null, header, false).getBody();
         JsonNode object = toNode(userInfo);
         validateResponse(object);
         JsonNode user = getObjectNode(object, Keys.USERINFO.USER);
         JsonNode profile = getObjectNode(user, Keys.OAUTH2.SCOPES.PROFILE);
         return AuthUserDetails.builder()
-                .rawUserInfo(user)
+                .rawUserDetails(user)
                 .uuid(getStringValue(user, Keys.USERINFO.ID))
                 .username(getStringValue(user, Keys.USERINFO.NAME))
                 .nickname(getStringValue(user, "real_name"))
@@ -121,7 +121,7 @@ public class AuthSlackRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userInfoUrl(AuthToken authToken) {
+    public String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo())
                 .queryParam(Keys.USERINFO.USER, authToken.getUid())
                 .build();

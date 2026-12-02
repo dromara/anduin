@@ -69,7 +69,7 @@ public class AuthUserDetails implements Serializable {
     /**
      * 第三方平台返回的原始用户信息
      */
-    private JsonNode rawUserInfo;
+    private JsonNode rawUserDetails;
 
     /**
      * 微信公众号 - 网页授权的登录时可用
@@ -177,12 +177,12 @@ public class AuthUserDetails implements Serializable {
         this.token = token;
     }
 
-    public JsonNode getRawUserInfo() {
-        return rawUserInfo;
+    public JsonNode getRawUserDetails() {
+        return rawUserDetails;
     }
 
-    private void setRawUserInfo(JsonNode rawUserInfo) {
-        this.rawUserInfo = rawUserInfo;
+    private void setRawUserDetails(JsonNode rawUserDetails) {
+        this.rawUserDetails = rawUserDetails;
     }
 
     public boolean isSnapshotUser() {
@@ -210,7 +210,7 @@ public class AuthUserDetails implements Serializable {
         private AuthUserGender gender;
         private String source;
         private AuthToken token;
-        private JsonNode rawUserInfo;
+        private JsonNode rawUserDetails;
         private boolean snapshotUser;
 
         protected Builder() {
@@ -277,8 +277,8 @@ public class AuthUserDetails implements Serializable {
             return this;
         }
 
-        public Builder rawUserInfo(JsonNode rawUserInfo) {
-            this.rawUserInfo = rawUserInfo;
+        public Builder rawUserDetails(JsonNode rawUserDetails) {
+            this.rawUserDetails = rawUserDetails;
             return this;
         }
 
@@ -301,7 +301,7 @@ public class AuthUserDetails implements Serializable {
             domain.setGender(this.gender);
             domain.setSource(this.source);
             domain.setToken(this.token);
-            domain.setRawUserInfo(this.rawUserInfo);
+            domain.setRawUserDetails(this.rawUserDetails);
             domain.setSnapshotUser(snapshotUser);
             return domain;
         }

@@ -153,7 +153,7 @@ class CommonPlatformProtocolTest {
         assertEquals("union-1", token.getUnionId());
         assertEquals("WECHAT_OPEN", user.getSource());
         assertSame(token, user.getToken());
-        assertNotNull(user.getRawUserInfo());
+        assertNotNull(user.getRawUserDetails());
         assertRequest(1, "GET", "https://api.weixin.qq.com/sns/userinfo",
                 Map.of("access_token", "wechat-token", "openid", "openid-1", "lang", "zh_CN"));
     }
@@ -197,7 +197,7 @@ class CommonPlatformProtocolTest {
         assertEquals("ding-open", token.getOpenId());
         assertEquals("ding-union", token.getUnionId());
         assertSame(token, user.getToken());
-        assertNotNull(user.getRawUserInfo());
+        assertNotNull(user.getRawUserDetails());
         assertRequest(1, "GET", "https://api.dingtalk.com/v1.0/contact/users/me", Map.of());
         assertEquals("ding-token", http.requests().get(1).headers().get("x-acs-dingtalk-access-token"));
     }
@@ -325,7 +325,7 @@ class CommonPlatformProtocolTest {
         assertEquals(AuthUserGender.UNKNOWN, user.getGender());
         assertEquals(source, user.getSource());
         assertSame(token, user.getToken());
-        assertNotNull(user.getRawUserInfo());
+        assertNotNull(user.getRawUserDetails());
     }
 
     private static final class MemoryStateCache implements AuthStateCache {

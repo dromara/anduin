@@ -42,17 +42,17 @@ public class AuthCsdnRequest extends AuthDefaultRequest {
 
     @Override
     public AuthUserDetails getUserDetails(AuthToken authToken) {
-        String response = doGetUserInfo(authToken);
+        String response = doGetUserDetails(authToken);
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.USERNAME))
-                .remark(getStringValue(userInfoObject, Keys.USERINFO.DESCRIPTION))
-                .blog(getStringValue(userInfoObject, "website"))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.USERNAME))
+                .remark(getStringValue(userDetailsObject, Keys.USERINFO.DESCRIPTION))
+                .blog(getStringValue(userDetailsObject, "website"))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())

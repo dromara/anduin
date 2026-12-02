@@ -54,19 +54,19 @@ public class AuthGoogleRequest extends AuthDefaultRequest {
         HttpHeader header = new HttpHeader();
         header.add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
-        String response = UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken), null, header).getBody();
+        String response = UnifiedHttpClient.getAdapter().post(userDetailsUrl(authToken), null, header).getBody();
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
-                .avatar(getStringValue(userInfoObject, Keys.USERINFO.PICTURE))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .location(getStringValue(userInfoObject, "locale"))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
+                .avatar(getStringValue(userDetailsObject, Keys.USERINFO.PICTURE))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .location(getStringValue(userDetailsObject, "locale"))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
                 .gender(AuthUserGender.UNKNOWN)
                 .token(authToken)
                 .source(source.toString())
@@ -96,7 +96,7 @@ public class AuthGoogleRequest extends AuthDefaultRequest {
      * @return 返回获取userInfo的url
      */
     @Override
-    protected String userInfoUrl(AuthToken authToken) {
+    protected String userDetailsUrl(AuthToken authToken) {
         return UrlBuilder.fromBaseUrl(source.userInfo()).queryParam(Keys.OAUTH2.ACCESS_TOKEN, authToken.getAccessToken()).build();
     }
 }

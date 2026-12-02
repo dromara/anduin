@@ -88,20 +88,20 @@ public class AuthOktaRequest extends AuthDefaultRequest {
         HttpHeader header = new HttpHeader()
                 .add(HttpHeaders.AUTHORIZATION, AccessTokenUtils.bearer(authToken.getAccessToken()));
 
-        String response = UnifiedHttpClient.getAdapter().post(userInfoUrl(authToken), null, header, false).getBody();
+        String response = UnifiedHttpClient.getAdapter().post(userDetailsUrl(authToken), null, header, false).getBody();
 
-        JsonNode userInfoObject = toNode(response);
-        validateResponse(userInfoObject);
+        JsonNode userDetailsObject = toNode(response);
+        validateResponse(userDetailsObject);
 
-        JsonNode address = getObjectNode(userInfoObject, Keys.USERINFO.ADDRESS);
+        JsonNode address = getObjectNode(userDetailsObject, Keys.USERINFO.ADDRESS);
         return AuthUserDetails.builder()
-                .rawUserInfo(userInfoObject)
-                .uuid(getStringValue(userInfoObject, Keys.USERINFO.SUB))
-                .username(getStringValue(userInfoObject, Keys.USERINFO.NAME))
-                .nickname(getStringValue(userInfoObject, Keys.USERINFO.NICKNAME))
-                .email(getStringValue(userInfoObject, Keys.USERINFO.EMAIL))
+                .rawUserDetails(userDetailsObject)
+                .uuid(getStringValue(userDetailsObject, Keys.USERINFO.SUB))
+                .username(getStringValue(userDetailsObject, Keys.USERINFO.NAME))
+                .nickname(getStringValue(userDetailsObject, Keys.USERINFO.NICKNAME))
+                .email(getStringValue(userDetailsObject, Keys.USERINFO.EMAIL))
                 .location(null == address ? null : getStringValue(address, "street_address"))
-                .gender(AuthUserGender.getRealGender(getStringValue(userInfoObject, Keys.USERINFO.SEX)))
+                .gender(AuthUserGender.getRealGender(getStringValue(userDetailsObject, Keys.USERINFO.SEX)))
                 .token(authToken)
                 .source(source.toString())
                 .build();
@@ -155,7 +155,7 @@ public class AuthOktaRequest extends AuthDefaultRequest {
     }
 
     @Override
-    public String userInfoUrl(AuthToken authToken) {
+    public String userDetailsUrl(AuthToken authToken) {
         return String.format(source.userInfo(), config.getDomainPrefix(), config.getAuthServerId());
     }
 }
