@@ -7,9 +7,8 @@ assignees: ''
 
 ---
 
-
 ## Issue description
 
 ## Environment
 
-- Anduin Version(e.g. `2.3.0`): 
+- Anduin Version(e.g. `2.4.0`): 

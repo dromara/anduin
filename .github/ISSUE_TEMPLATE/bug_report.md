@@ -16,9 +16,10 @@ assignees: ''
 
 ## Environment
 
-- Anduin Version(e.g. `2.3.0`): 
+- Anduin Version(e.g. `2.4.0`):
 
 ### Minimal test code / Steps to reproduce the issue
+
 1.
 2.
 3.
@@ -26,7 +27,6 @@ assignees: ''
 ## What's the actual result? (including assertion message & call stack if applicable)
 
 > Be sure to provide a complete and detailed exception stack.
-
 
 ## What's the expected result?
 
