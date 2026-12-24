@@ -2,6 +2,8 @@ package org.dromara.anduin.definition;
 
 import org.apache.commons.lang3.StringUtils;
 
+import java.time.Duration;
+
 /**
  * <p>
  * State缓存接口，方便用户扩展
@@ -11,6 +13,20 @@ import org.apache.commons.lang3.StringUtils;
  * @since 1.10.0
  */
 public interface AuthStateCache {
+
+    long DEFAULT_TIMEOUT = 5;
+
+    /**
+     * 存入缓存并制定过期时间。
+     *
+     * @param key     缓存key
+     * @param value   缓存内容
+     * @param timeout 指定缓存过期时间（毫秒） {@link Duration}
+     */
+    default void set(String key, String value, Duration timeout) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
     /**
      * 存入缓存
      *
