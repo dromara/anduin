@@ -14,8 +14,6 @@ import java.time.Duration;
  */
 public class AuthDefaultStateCache implements AuthStateCache {
 
-    private static final long DEFAULT_TIMEOUT = 5;
-
     private final Cache<String, String> cache;
     /**
      * 默认缓存过期时间：5分钟

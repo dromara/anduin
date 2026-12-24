@@ -205,10 +205,6 @@ class AuthClientTest {
             return entries.get(key);
         }
 
-        public boolean containsKey(String key) {
-            return entries.containsKey(key);
-        }
-
         public void expire(String key) {
             entries.remove(key);
         }

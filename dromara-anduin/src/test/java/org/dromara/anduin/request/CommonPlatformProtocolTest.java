@@ -342,11 +342,6 @@ class CommonPlatformProtocolTest {
         }
 
         @Override
-        public boolean containsKey(String key) {
-            return values.containsKey(key);
-        }
-
-        @Override
         public void expire(String key) {
             values.remove(key);
         }

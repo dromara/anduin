@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.dromara.anduin</groupId>
+        <artifactId>anduin</artifactId>
+        <version>2.4.0</version>
+    </parent>
+
+    <artifactId>dromara-anduin-spring-boot-starter</artifactId>
+    <name>${project.artifactId}</name>
+
+    <description>
+        Dromara Anduin 第三方授权登录的工具类库自动配置 Spring Boot Starter。
+    </description>
+
+    <url>https://github.com/dromara/anduin</url>
+
+    <licenses>
+        <license>
+            <name>MIT</name>
+            <url>https://gitee.com/dromara/anduin/blob/master/LICENSE</url>
+        </license>
+    </licenses>
+
+    <scm>
+        <connection>scm:git:https://github.com/dromara/anduin.git</connection>
+        <developerConnection>scm:git:https://github.com/dromara/anduin.git</developerConnection>
+        <url>hhttps://github.com/dromara/anduin</url>
+    </scm>
+
+    <developers>
+        <developer>
+            <id>herodotus-ecosystem</id>
+            <name>码匠君</name>
+            <email>herodotus@aliyun.com</email>
+            <organization>Dromara</organization>
+            <organizationUrl>https://github.com/dante-compass</organizationUrl>
+        </developer>
+        <developer>
+            <id>shimingxy</id>
+            <name>MaxKey</name>
+            <organization>Dromara</organization>
+            <organizationUrl>https://github.com/shimingxy</organizationUrl>
+        </developer>
+        <developer>
+            <id>AprilWind123</id>
+            <name>AprilWind</name>
+            <email>2100166581@qq.com</email>
+            <url>https://gitee.com/AprilWind123</url>
+        </developer>
+    </developers>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.dromara.anduin</groupId>
+            <artifactId>dromara-anduin</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-data-redis</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+    </dependencies>
+
+</project>
