@@ -1,3 +1,9 @@
+## 2.5.0
+
+- [新增] 增加 dromara-anduin-spring-boot-starter 模块, 便于 Spring Boot 环境集成。fix：#IL5H0M
+- [升级] alipay-sdk-java 版本升级至 4.40.1120.ALL
+- [优化] 进一步精细化依赖传递配置，去除必要依赖的 <scope>provided</scope> 配置，变更为可传递依赖。
+
 ## 2.4.0
 
 - [重构] Scope 枚举类中 isDefault 属性名统一修改为 defaulted，避免枚举类中同时出现 isDefault 属性和 isDefault() 方法

@@ -8,7 +8,7 @@ package org.dromara.anduin.autoconfigure.properties;
  */
 public enum AnduinCacheType {
     /**
-     * Anduin 内置 Cache。(Caffeine)
+     * Anduin 内置 Caffeine Cache。
      */
     DEFAULT,
     /**

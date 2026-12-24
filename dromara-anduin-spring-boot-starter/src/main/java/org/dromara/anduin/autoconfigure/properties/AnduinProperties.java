@@ -25,6 +25,9 @@ public class AnduinProperties {
      */
     private String alipayPublicKey;
 
+    /**
+     * Anduin 缓存配置
+     */
     private Cache cache = new Cache();
 
     /**

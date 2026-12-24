@@ -11,4 +11,4 @@ assignees: ''
 
 ## Environment
 
-- Anduin Version(e.g. `2.4.0`): 
+- Anduin Version(e.g. `2.5.0`): 
