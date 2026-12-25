@@ -1457,7 +1457,7 @@ public enum AuthDefaultSource implements AuthSource {
 
         @Override
         public Class<? extends AuthDefaultRequest> getTargetClass() {
-            return AuthProginnRequest.class;
+            return AuthAfDianRequest.class;
         }
     },
 

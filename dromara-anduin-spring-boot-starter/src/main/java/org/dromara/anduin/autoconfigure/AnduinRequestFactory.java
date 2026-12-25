@@ -15,6 +15,8 @@ import org.dromara.anduin.utils.AuthStateUtils;
 
 import java.net.InetSocketAddress;
 import java.net.Proxy;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -95,6 +97,7 @@ public class AnduinRequestFactory {
             case JD -> new AuthJdRequest(authConfig, authStateCache);
             case ALIYUN -> new AuthAliyunRequest(authConfig, authStateCache);
             case XMLY -> new AuthXmlyRequest(authConfig, authStateCache);
+            case AFDIAN -> new AuthAfDianRequest(authConfig, authStateCache);
             default -> null;
         };
     }
@@ -155,5 +158,14 @@ public class AnduinRequestFactory {
      */
     public String getAuthorizeUrl(String source) {
         return getAuthorizeUrl(source, AuthStateUtils.createState());
+    }
+
+    /**
+     * 返回当前 Oauth 列表
+     *
+     * @return Oauth 列表
+     */
+    public List<String> oauthList() {
+        return new ArrayList<>(anduinProperties.getConfigs().keySet());
     }
 }
