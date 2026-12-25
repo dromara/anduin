@@ -1,3 +1,9 @@
+## 2.6.0
+
+- [修复] 修复爱发电请求地址和请求对象配置错误。PR by handy
+- [新增] AnduinRequestFactory 新增获取所有已配置认证列表方法
+- [优化] 优化 AnduinRequestFactory 获取已配置认证列表方法，增加空值保护逻辑。 
+
 ## 2.5.0
 
 - [新增] 增加 dromara-anduin-spring-boot-starter 模块, 便于 Spring Boot 环境集成。fix：#IL5H0M
