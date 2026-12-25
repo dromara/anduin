@@ -17,6 +17,7 @@ import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -33,6 +34,15 @@ public class AnduinRequestFactory {
     public AnduinRequestFactory(AnduinProperties anduinProperties, AuthStateCache authStateCache) {
         this.anduinProperties = anduinProperties;
         this.authStateCache = authStateCache;
+    }
+
+    /**
+     * 获取认证配置
+     *
+     * @return {@link Optional}
+     */
+    private Optional<Map<String, AuthConfig>> getAuthConfigs() {
+        return Optional.ofNullable(anduinProperties.getConfigs());
     }
 
     private void processHttpProxy(AuthDefaultSource authDefaultSource, AuthConfig authConfig, AnduinProperties.Proxy proxyProperties) {
@@ -109,8 +119,7 @@ public class AnduinRequestFactory {
      * @return 认证请求对象 {@link Optional<AuthRequest>}
      */
     private Optional<AuthRequest> getAuthRequest(AuthDefaultSource source) {
-        return Optional
-                .ofNullable(anduinProperties.getConfigs())
+        return getAuthConfigs()
                 .filter(MapUtils::isNotEmpty)
                 .map(data -> data.get(source.name()))
                 .map(config -> getAuthRequest(source, config));
@@ -166,6 +175,10 @@ public class AnduinRequestFactory {
      * @return Oauth 列表
      */
     public List<String> oauthList() {
-        return new ArrayList<>(anduinProperties.getConfigs().keySet());
+        return getAuthConfigs()
+                .filter(MapUtils::isNotEmpty)
+                .map(Map::keySet)
+                .map(ArrayList::new)
+                .orElse(new ArrayList<>());
     }
 }
